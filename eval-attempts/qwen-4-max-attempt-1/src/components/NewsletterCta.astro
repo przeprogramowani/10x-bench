@@ -1,0 +1,48 @@
+---
+const items = ['3 rekomendacje techniczne', '2 rekomendacje rozwojowe', '1 bonus niespodzianka'];
+---
+
+<section class="container-page py-16 sm:py-20" aria-labelledby="newsletter-heading">
+  <div class="card-surface relative overflow-hidden p-8 sm:p-12">
+    <div
+      class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-600/20 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="relative grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent-400">
+          Newsletter
+        </p>
+        <h2 id="newsletter-heading" class="mt-2 font-display text-3xl font-bold text-white">
+          Przeprogramowany Newsletter
+        </h2>
+        <p class="mt-3 max-w-xl text-slate-400">
+          Co tydzień w piątek porcja wartościowych treści w formacie 3-2-1.
+          Bez spamu — tylko to, co naprawdę warto przeczytać.
+        </p>
+        <ul class="mt-5 flex flex-wrap gap-3">
+          {
+            items.map((item) => (
+              <li class="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-slate-200">
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="flex flex-col items-start gap-3 lg:items-end">
+        <a
+          href="https://przeprogramowani.substack.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="focus-ring inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent-500 to-brand-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-accent-500/25 transition hover:brightness-110"
+        >
+          Zapisz się za darmo
+          <span aria-hidden="true">→</span>
+        </a>
+        <p class="text-xs text-slate-500">Dołącz do tysięcy czytelników co piątek</p>
+      </div>
+    </div>
+  </div>
+</section>

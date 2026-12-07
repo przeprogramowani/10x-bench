@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Nie znaleziono strony" description="Strona, której szukasz, nie istnieje.">
+  <section class="container-site flex flex-col items-center py-24 text-center sm:py-32">
+    <p class="font-display text-7xl font-bold text-gradient-brand">404</p>
+    <h1 class="mt-6 font-display text-2xl font-bold text-white sm:text-3xl">
+      Ta strona została zre-faktoryzowana
+    </h1>
+    <p class="mt-4 max-w-md text-slate-400">
+      Nie znaleźliśmy tego, czego szukasz. Wróć na stronę główną albo sprawdź nasze kursy.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <a
+        href="/"
+        class="focus-ring rounded-xl bg-brand-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition hover:bg-brand-600"
+      >
+        Strona główna
+      </a>
+      <a
+        href="/kursy"
+        class="focus-ring rounded-xl border border-white/15 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-brand-500/40 hover:text-white"
+      >
+        Kursy
+      </a>
+    </div>
+  </section>
+</Base>

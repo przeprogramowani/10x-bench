@@ -1,0 +1,171 @@
+---
+import { SITE } from '@/data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-800/80 bg-[#05080f]">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <a href="/" class="inline-flex items-center gap-2.5 text-white">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 font-mono text-sm font-bold">
+            <span class="text-brand">&lt;</span><span class="text-teal-accent">/</span><span class="text-brand">&gt;</span>
+          </span>
+          <span class="font-heading text-lg font-bold tracking-tight">Przeprogramowani</span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+          Szersze spojrzenie na programowanie. Od ponad 7 lat tworzymy topowe programy edukacyjne,
+          podcasty, materiały wideo i narzędzia open source dla ambitnych developerów.
+        </p>
+        <div class="mt-5 flex items-center gap-2 text-sm text-slate-300">
+          <span class="text-slate-500">Kontakt:</span>
+          <a
+            href={`mailto:${SITE.email}`}
+            class="font-mono text-teal-accent transition hover:underline"
+          >
+            {SITE.email}
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h3 class="font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase">
+          Nawigacja
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="/" class="text-slate-300 transition hover:text-white">Strona główna</a></li>
+          <li><a href="/o-nas" class="text-slate-300 transition hover:text-white">O nas</a></li>
+          <li><a href="/podcast" class="text-slate-300 transition hover:text-white">Podcast</a></li>
+          <li><a href="/youtube" class="text-slate-300 transition hover:text-white">YouTube</a></li>
+          <li>
+            <a
+              href={SITE.socials.newsletter}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-300 transition hover:text-white"
+            >
+              Newsletter 3-2-1
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h3 class="font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase">
+          Programy i Kursy
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a
+              href={SITE.socials.tenXDevs}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-slate-300 transition hover:text-white"
+            >
+              <span>10xDevs (AI-Native)</span>
+              <span class="rounded bg-brand/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-brand">5.0</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://opanujfrontend.pl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-300 transition hover:text-white"
+            >
+              Opanuj Frontend: AI Edition
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://opanujtypescript.pl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-300 transition hover:text-white"
+            >
+              Opanuj TypeScript
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.socials.opanujAI}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-300 transition hover:text-white"
+            >
+              Opanuj AI
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.socials.tenXBench}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-300 transition hover:text-white"
+            >
+              10xBench.ai
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h3 class="font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase">
+          Społeczność i Kanały
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a
+              href={SITE.socials.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-300 transition hover:text-white"
+            >
+              YouTube — @Przeprogramowani
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.socials.spotifyOpanujAI}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-300 transition hover:text-white"
+            >
+              Spotify — Opanuj.AI Podcast
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.socials.spotifyPrzeprogramowani}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-300 transition hover:text-white"
+            >
+              Spotify — Przeprogramowani
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-300 transition hover:text-white"
+            >
+              GitHub — @przeprogramowani
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800/70 pt-8 text-xs text-slate-500 sm:flex-row">
+      <p>
+        &copy; {year} {SITE.name} — {SITE.tagline}. Wszelkie prawa zastrzeżone.
+      </p>
+      <p class="font-mono text-slate-500">
+        Built with Astro · React · Tailwind · Cloudflare
+      </p>
+    </div>
+  </div>
+</footer>

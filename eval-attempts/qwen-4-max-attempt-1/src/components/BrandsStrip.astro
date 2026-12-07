@@ -1,0 +1,31 @@
+---
+const brands = [
+  'Huuuge Games',
+  'SmartRecruiters',
+  'Autodesk',
+  'Callstack',
+  'Future Processing',
+  'edrone',
+  'Xfive',
+  'Euvic',
+  'Strabag',
+  'Nutridome',
+];
+---
+
+<section class="border-y border-white/5 bg-ink-900/60 py-10" aria-label="Zaufali nam">
+  <div class="container-page">
+    <p class="text-center font-mono text-xs font-semibold uppercase tracking-[0.25em] text-slate-500">
+      Zaufali nam · 7 lat na rynku edukacji technologicznej
+    </p>
+    <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+      {
+        brands.map((brand) => (
+          <li class="font-display text-sm font-semibold uppercase tracking-wide text-slate-500 transition hover:text-slate-300 sm:text-base">
+            {brand}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

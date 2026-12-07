@@ -1,0 +1,34 @@
+---
+import { BRANDS } from '../lib/site.ts';
+
+const doubled = [...BRANDS, ...BRANDS];
+---
+
+<section aria-label="Firmy, które nam zaufały" class="border-y border-white/5 bg-ink-900/40 py-12">
+  <div class="container-site">
+    <p class="text-center font-display text-sm font-semibold uppercase tracking-[0.25em] text-slate-500">
+      Zaufali nam
+    </p>
+    <div class="relative mt-8 overflow-hidden" style="mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);">
+      <ul class="animate-marquee flex w-max items-center gap-14">
+        {
+          doubled.map((brand, i) => (
+            <li class="flex shrink-0 items-center" aria-hidden={i >= BRANDS.length ? 'true' : undefined}>
+              <img
+                src={`/img/brands/${brand.file}`}
+                alt={i < BRANDS.length ? brand.name : ''}
+                loading="lazy"
+                width="120"
+                height="40"
+                class="h-9 w-auto max-w-32 object-contain opacity-60 brightness-0 invert transition hover:opacity-100"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <p class="mt-8 text-center text-sm text-slate-500">
+      <span class="font-display font-semibold text-white">7 lat</span> na rynku edukacji technologicznej
+    </p>
+  </div>
+</section>

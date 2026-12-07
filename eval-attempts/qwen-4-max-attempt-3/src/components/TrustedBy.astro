@@ -1,0 +1,20 @@
+---
+import { BRANDS, SITE } from '../data/site';
+---
+
+<section class="border-y border-white/5 bg-night-900/40">
+  <div class="container-page py-10">
+    <p class="text-center text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">
+      Zaufali nam · {SITE.yearsOnMarket} lat na rynku edukacji technologicznej
+    </p>
+    <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+      {
+        BRANDS.map((brand) => (
+          <li class="font-display text-sm font-semibold tracking-wide text-slate-500 transition hover:text-slate-300 sm:text-base">
+            {brand}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

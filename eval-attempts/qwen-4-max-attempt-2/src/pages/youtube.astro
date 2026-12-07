@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VideoCard from '../components/VideoCard.tsx';
+import Icon from '../components/Icon.astro';
+import { VIDEOS, YT_CHANNEL } from '../data/videos';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`YouTube — ${SITE.domain}`}
+  description="Najnowsze filmy z kanału YouTube Przeprogramowani: AI w praktyce, inżynieria oprogramowania, fragmenty kursów 10xDevs i rozmowy z ekspertami."
+>
+  <section class="relative overflow-hidden">
+    <div class="bg-grid mask-fade-b absolute inset-0" aria-hidden="true"></div>
+    <div
+      class="absolute -top-32 left-1/2 h-[380px] w-[640px] -translate-x-1/2 rounded-full bg-ember-500/12 blur-[120px]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="container-px relative py-16 sm:py-20">
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <div>
+          <p class="eyebrow reveal text-ember-400">YouTube</p>
+          <h1
+            class="reveal mt-4 max-w-2xl font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl"
+          >
+            Filmy dla nowoczesnych
+            <span class="text-gradient-ember">programistów</span>
+          </h1>
+          <p class="reveal mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">
+            {YT_CHANNEL.description}
+          </p>
+        </div>
+        <a
+          href={YT_CHANNEL.subscribeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn reveal bg-[#ff0033] text-white hover:brightness-110 hover:shadow-lg hover:shadow-red-500/25"
+        >
+          <Icon name="youtube" class="h-5 w-5" />
+          Subskrybuj kanał
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-px pb-16">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {VIDEOS.map((video) => <VideoCard client:visible video={video} />)}
+    </div>
+  </section>
+
+  <section class="container-px pb-20">
+    <div
+      class="reveal flex flex-col items-center justify-between gap-6 rounded-3xl border border-white/8 bg-night-900 p-8 sm:flex-row sm:p-10"
+    >
+      <div class="flex items-center gap-5">
+        <span
+          class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[#ff0033]/15 text-[#ff4d6d]"
+        >
+          <Icon name="youtube" class="h-7 w-7" />
+        </span>
+        <div>
+          <h2 class="font-display text-xl font-bold text-white">Nie przegap nowych filmów</h2>
+          <p class="mt-1 text-sm text-zinc-400">
+            Nowe materiały co tydzień — AI w praktyce, fragmenty 10xDevs i Demo Day.
+          </p>
+        </div>
+      </div>
+      <a
+        href={YT_CHANNEL.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-ghost shrink-0"
+      >
+        Zobacz kanał
+        <Icon name="external" class="h-4 w-4" />
+      </a>
+    </div>
+  </section>
+</BaseLayout>

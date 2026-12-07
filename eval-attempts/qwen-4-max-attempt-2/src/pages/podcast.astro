@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PodcastShows from '../components/PodcastShows.tsx';
+import Icon from '../components/Icon.astro';
+import { SHOWS } from '../data/podcasts';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`Podcast — ${SITE.domain}`}
+  description="Słuchaj podcastów Przeprogramowanych: Opanuj.AI Podcast o sztucznej inteligencji oraz Przeprogramowani ft. Gość — rozmowy dla głodnych wiedzy."
+>
+  <section class="relative overflow-hidden">
+    <div class="bg-grid mask-fade-b absolute inset-0" aria-hidden="true"></div>
+    <div
+      class="absolute -top-32 left-1/2 h-[380px] w-[640px] -translate-x-1/2 rounded-full bg-pulse-500/15 blur-[120px]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="container-px relative py-16 sm:py-20">
+      <p class="eyebrow reveal text-pulse-300">Podcasty</p>
+      <h1
+        class="reveal mt-4 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl"
+      >
+        Słuchaj naszych podcastów
+        <span class="text-gradient-ai">o technologii, AI i programowaniu</span>
+      </h1>
+      <p class="reveal mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">
+        Dwa formaty, jedna misja: szersze spojrzenie na programowanie. Wybierz podcast i nadrabiaj
+        najnowsze odcinki — prosto z Twojej ulubionej platformy.
+      </p>
+      <div class="reveal mt-8 flex flex-wrap gap-6 font-mono text-xs text-zinc-500">
+        <span class="inline-flex items-center gap-2">
+          <Icon name="mic" class="h-4 w-4 text-pulse-300" />
+          7800+ słuchaczy łącznie
+        </span>
+        <span class="inline-flex items-center gap-2">
+          <Icon name="headphones" class="h-4 w-4 text-ember-300" />
+          Spotify · Apple Podcasts · RSS
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-px pb-20">
+    <PodcastShows client:load shows={SHOWS} />
+  </section>
+</BaseLayout>

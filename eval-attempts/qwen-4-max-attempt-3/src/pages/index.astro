@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import TrustedBy from '../components/TrustedBy.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CourseCard from '../components/CourseCard.astro';
+import NewsletterCta from '../components/NewsletterCta.astro';
+import LatestPodcast from '../components/LatestPodcast';
+import LatestVideos from '../components/LatestVideos';
+import { standardCourses } from '../data/courses';
+import { SITE } from '../data/site';
+import { getOpanujEpisodes, getYouTubeVideos } from '../lib/feeds';
+
+const [episodes, videos] = await Promise.all([getOpanujEpisodes(3), getYouTubeVideos()]);
+const latestVideos = videos.filter((v) => v.kind === 'video').slice(0, 3);
+---
+
+<Base title={`${SITE.name} — ${SITE.tagline}`}>
+  <Hero />
+  <TrustedBy />
+
+  <section id="kursy" class="container-page py-16 sm:py-20">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading
+        eyebrow="Kursy i programy"
+        title="Edukacja technologiczna w epoce AI"
+        subtitle="Topowe programy edukacyjne dla ambitnych programistów i świadome korzystanie z potencjału Generative AI."
+      />
+      <a href="/kursy" class="btn-ghost shrink-0">Porównaj programy</a>
+    </div>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {standardCourses.map((course) => <CourseCard course={course} />)}
+    </div>
+  </section>
+
+  <section class="border-t border-white/5 bg-night-900/30">
+    <div class="container-page py-16 sm:py-20">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHeading
+          eyebrow="Podcast"
+          title="Najnowsze odcinki Opanuj.AI"
+          subtitle="Przemek i Marcin o modelach, narzędziach i pracy z AI. Ponad 4000 słuchaczy."
+        />
+        <a href="/podcast" class="btn-ghost shrink-0">Wszystkie odcinki</a>
+      </div>
+      <div class="mt-10">
+        <LatestPodcast client:visible episodes={episodes} />
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-16 sm:py-20">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading
+        eyebrow="YouTube"
+        title="Filmy i podcasty"
+        subtitle="Rozwój nowoczesnego programisty — deep-dive'y, webinary i rozmowy o AI w praktyce."
+      />
+      <a href="/youtube" class="btn-ghost shrink-0">Zobacz wszystkie</a>
+    </div>
+    <div class="mt-10">
+      <LatestVideos client:visible videos={latestVideos} />
+    </div>
+  </section>
+
+  <NewsletterCta />
+</Base>

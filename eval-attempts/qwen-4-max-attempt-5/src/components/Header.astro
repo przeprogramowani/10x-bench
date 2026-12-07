@@ -1,0 +1,48 @@
+---
+import { NAV_LINKS } from '../lib/site.ts';
+import MobileMenu from './MobileMenu.tsx';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="sticky top-0 z-50 border-b border-white/5 bg-ink-950/85 backdrop-blur-md">
+  <div class="container-site flex h-16 items-center justify-between gap-4">
+    <a href="/" class="focus-ring flex items-center gap-2 rounded-lg" aria-label="Przeprogramowani — strona główna">
+      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-grape-500 font-display text-sm font-bold text-white">
+        &lt;/&gt;
+      </span>
+      <span class="font-display text-lg font-semibold tracking-tight text-white">
+        Przeprogramowani
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Nawigacja główna">
+      {
+        NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            aria-current={currentPath === link.href ? 'page' : undefined}
+            class:list={[
+              'focus-ring rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+              currentPath === link.href
+                ? 'bg-white/5 text-brand-400'
+                : 'text-slate-300 hover:bg-white/5 hover:text-white',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href="https://10xdevs.pl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="focus-ring ml-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-brand-500/25 transition hover:bg-brand-600"
+      >
+        10xDevs ↗
+      </a>
+    </nav>
+
+    <MobileMenu client:load currentPath={currentPath} />
+  </div>
+</header>

@@ -1,0 +1,233 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CourseCard from '../components/CourseCard.astro';
+import EpisodeCard from '../components/EpisodeCard.astro';
+import VideoCard from '../components/VideoCard.astro';
+import NewsletterCta from '../components/NewsletterCta.astro';
+import BrandsStrip from '../components/BrandsStrip.astro';
+import { getVideos, getAllEpisodes } from '../lib/content';
+import { SHOWS, type ShowSlug } from '../lib/shows';
+
+const [videos, allEpisodes] = await Promise.all([getVideos(3), getAllEpisodes(2)]);
+
+const latestEpisodes = (
+  Object.entries(allEpisodes) as [ShowSlug, typeof allEpisodes.opanujai][]
+)
+  .flatMap(([show, episodes]) => episodes.map((episode) => ({ episode, show })))
+  .sort((a, b) => +new Date(b.episode.published) - +new Date(a.episode.published))
+  .slice(0, 4);
+
+const heroStats = [
+  { value: '8100+', label: 'absolwentów' },
+  { value: '5/5', label: 'średnia ocena' },
+  { value: '5+1', label: 'tygodni programu' },
+  { value: '2027', label: 'wiosną start 5.0' },
+];
+---
+
+<Base
+  title="Przeprogramowani — Szersze spojrzenie na programowanie"
+  description="Kursy i szkolenia dla programistów: 10xDevs, Opanuj Frontend i Opanuj TypeScript. Podcasty, YouTube i newsletter o technologii, AI i rozwoju w epoce sztucznej inteligencji."
+>
+  <!-- HERO: 10xDevs -->
+  <section class="relative overflow-hidden" aria-labelledby="hero-heading">
+    <div
+      class="pointer-events-none absolute inset-0"
+      aria-hidden="true"
+    >
+      <div class="absolute -top-40 left-1/2 h-[32rem] w-[52rem] -translate-x-1/2 rounded-full bg-brand-600/20 blur-3xl animate-glow"></div>
+      <div class="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-accent-500/10 blur-3xl"></div>
+    </div>
+
+    <div class="container-page relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr]">
+      <div class="animate-fade-up">
+        <p class="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-1.5 text-xs font-semibold text-brand-300">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-accent-400"></span>
+          </span>
+          Bestseller Przeprogramowanych · kolejna edycja wiosną 2027
+        </p>
+
+        <h1 id="hero-heading" class="mt-6 font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+          10xDevs:<br />
+          <span class="text-gradient">AI-Native Software Engineering</span>
+        </h1>
+
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-400">
+          Nowe oblicze programowania z wykorzystaniem Generatywnego AI.
+          Techniki i narzędzia, które pozwalają świadomie stosować AI w całym
+          cyklu wytwarzania oprogramowania — od researchu, przez architekturę,
+          aż po produkcję.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="https://10xdevs.pl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="focus-ring inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 px-7 py-3.5 text-base font-semibold text-white shadow-xl shadow-brand-600/30 transition hover:brightness-110"
+          >
+            Dołącz do listy oczekujących
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="#kursy"
+            class="focus-ring inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-base font-semibold text-white transition hover:border-brand-500/50 hover:bg-brand-500/10"
+          >
+            Poznaj nasze kursy
+          </a>
+        </div>
+
+        <dl class="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
+          {
+            heroStats.map((stat) => (
+              <div class="flex flex-col-reverse">
+                <dt class="text-xs uppercase tracking-wide text-slate-500">{stat.label}</dt>
+                <dd class="font-display text-2xl font-bold text-white">{stat.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="relative animate-fade-up">
+        <div class="card-surface overflow-hidden border-brand-500/30 shadow-2xl shadow-brand-600/20">
+          <img
+            src="/img/10xdevs-hero.webp"
+            alt="10xDevs — AI-Native Software Engineering, prowadzący kurs Przemek Smyrdek i Marcin Czarkowski"
+            width="900"
+            height="600"
+            fetchpriority="high"
+            decoding="async"
+            class="w-full object-cover"
+          />
+          <div class="flex items-center justify-between gap-3 border-t border-white/10 bg-ink-900/80 px-5 py-4">
+            <p class="font-mono text-xs text-slate-400">
+              <span class="text-accent-400">$</span> 10x get m1l1
+              <span class="text-slate-600">·</span> Claude Code · Cursor · Codex
+            </p>
+            <a
+              href="https://10xdevs.pl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="focus-ring shrink-0 rounded text-xs font-semibold text-brand-300 hover:text-brand-400"
+            >
+              10xdevs.pl ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <BrandsStrip />
+
+  <!-- KURSY -->
+  <section id="kursy" class="container-page scroll-mt-20 py-16 sm:py-24" aria-labelledby="kursy-heading">
+    <SectionHeading
+      eyebrow="Edukacja technologiczna w epoce AI"
+      title="Topowe programy dla ambitnych programistów"
+      description="Trzy ścieżki rozwoju — od świadomej pracy z AI, przez kompletny frontend, po ekspercki TypeScript. Każdy program to praktyka, mentorzy i społeczność."
+    />
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <CourseCard
+        featured
+        tag="AI · Bestseller"
+        title="10xDevs"
+        description="AI-Native Software Engineering. Powtarzalny proces pracy z agentami AI w całym cyklu wytwarzania oprogramowania — bez zgadywania, halucynacji i chaosu."
+        highlights={[
+          'Context Engineering i pełny 10xWorkflow',
+          'AI-First MVP: od kodu po produkcję (Docker + Cloudflare)',
+          'Cursor, Claude Code, MCP i praca zespołowa z AI',
+        ]}
+        href="https://10xdevs.pl"
+        cta="Dołącz do listy oczekujących"
+        image="/img/10xdevs-hero.webp"
+        imageAlt="Okładka programu 10xDevs"
+      />
+      <CourseCard
+        tag="Frontend"
+        tagClass="bg-accent-500/15 text-accent-300 border-accent-500/30"
+        title="Opanuj Frontend: AI Edition"
+        description="Zostań nowoczesnym frontend developerem. 10 tygodni, 5 modułów i prawie 400 absolwentów czterech edycji — z codziennym wsparciem seniorów."
+        highlights={[
+          'Wzorce, testowanie (Vitest, Playwright) i jakość kodu',
+          'CI/CD z GitHub Actions, wdrożenia i monitoring',
+          'Architektura, design systemy i mikrofrontendy',
+        ]}
+        href="https://www.opanujfrontend.pl"
+        cta="Poznaj program"
+        image="/img/kurs-ofe.png"
+        imageAlt="Okładka kursu Opanuj Frontend: AI Edition"
+      />
+      <CourseCard
+        tag="TypeScript"
+        tagClass="bg-blue-500/15 text-blue-300 border-blue-500/30"
+        title="Opanuj TypeScript"
+        description="Frontend Pro: buduj niezawodne aplikacje z TypeScript 5 i React 19. Generyki, zaawansowane typowanie i ponad 40 praktycznych ćwiczeń."
+        highlights={[
+          'Typy generyczne, mapowane i warunkowe w praktyce',
+          'Wzorce typowania komponentów i hooków Reacta',
+          'Ekosystem: SWR, React Query, Zod, tRPC i Astro 5',
+        ]}
+        href="https://www.opanujtypescript.pl"
+        cta="Poznaj program"
+        image="/img/kurs-ots.jpg"
+        imageAlt="Okładka kursu Opanuj TypeScript"
+      />
+    </div>
+  </section>
+
+  <!-- PODCAST -->
+  <section class="border-t border-white/5 bg-ink-900/40 py-16 sm:py-24" aria-labelledby="podcast-heading">
+    <div class="container-page">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading
+          eyebrow="Podcasty"
+          title="Słuchaj najnowszych odcinków"
+          description="Opanuj.AI Podcast i Przeprogramowani ft. Gość — technologia, AI i rozmowy dla głodnych wiedzy."
+        />
+        <a
+          href="/podcast/"
+          class="focus-ring rounded-lg border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-brand-500/50 hover:bg-brand-500/10"
+        >
+          Wszystkie odcinki →
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-4 lg:grid-cols-2">
+        {
+          latestEpisodes.map(({ episode, show }) => (
+            <EpisodeCard episode={episode} showName={SHOWS[show].name} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- YOUTUBE -->
+  <section class="container-page py-16 sm:py-24" aria-labelledby="youtube-heading">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <SectionHeading
+        eyebrow="YouTube"
+        title="Filmy i podcasty wideo"
+        description="Rozwój nowoczesnego programisty — nowości ze świata IT, techniki pracy i nauki oraz programowanie z AI."
+      />
+      <a
+        href="/youtube/"
+        class="focus-ring rounded-lg border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-brand-500/50 hover:bg-brand-500/10"
+      >
+        Wszystkie filmy →
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {videos.map((video) => <VideoCard video={video} />)}
+    </div>
+  </section>
+
+  <NewsletterCta />
+</Base>

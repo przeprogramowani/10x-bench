@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import { FOUNDERS, MISSION, VALUES, STATS } from '../data/team';
+import { BRANDS, SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`O nas — ${SITE.domain}`}
+  description="Przeprogramowani to miejsce, w którym programowanie spotyka się z rozwojem osobistym. Poznaj Przemka Smyrdka i Marcina Czarkowskiego oraz misję projektu."
+>
+  <!-- Intro -->
+  <section class="relative overflow-hidden">
+    <div class="bg-grid mask-fade-b absolute inset-0" aria-hidden="true"></div>
+    <div
+      class="absolute -top-32 left-1/2 h-[380px] w-[640px] -translate-x-1/2 rounded-full bg-ember-500/12 blur-[120px]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="container-px relative py-16 sm:py-20">
+      <p class="eyebrow reveal text-ember-400">O nas</p>
+      <h1
+        class="reveal mt-4 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl"
+      >
+        {MISSION.heading}
+      </h1>
+      <p class="reveal mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">{MISSION.lead}</p>
+      <p class="reveal mt-4 max-w-2xl text-base leading-relaxed text-zinc-500">{MISSION.body}</p>
+    </div>
+  </section>
+
+  <!-- Założyciele -->
+  <section class="container-px pb-16 sm:pb-20">
+    <div class="grid gap-6 lg:grid-cols-2">
+      {
+        FOUNDERS.map((founder) => (
+          <article class="card reveal group overflow-hidden transition-all duration-300 hover:border-ember-400/30 hover:shadow-xl hover:shadow-ember-500/5">
+            <div class="grid gap-0 sm:grid-cols-[200px_1fr]">
+              <div class="relative bg-linear-to-b from-night-800 to-night-900 p-6 pb-0 sm:pb-0">
+                <img
+                  src={founder.photo}
+                  alt={founder.name}
+                  width="511"
+                  height="634"
+                  decoding="async"
+                  class="mx-auto h-52 w-auto object-contain object-bottom drop-shadow-xl sm:h-full sm:max-h-72"
+                />
+              </div>
+              <div class="p-6 sm:p-7">
+                <h2 class="font-display text-2xl font-bold text-white">{founder.name}</h2>
+                <p class="mt-1 font-mono text-xs text-ember-300">{founder.role}</p>
+                <p class="mt-4 text-sm leading-relaxed text-zinc-400">{founder.bio}</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  {founder.highlights.map((highlight) => (
+                    <span class="rounded-md border border-white/8 bg-white/4 px-2 py-1 font-mono text-[11px] text-zinc-400">
+                      {highlight}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href={founder.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-zinc-300 transition-colors hover:text-frost-300"
+                >
+                  <Icon name="linkedin" class="h-4 w-4" />
+                  LinkedIn
+                  <Icon name="external" class="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Wartości -->
+  <section class="border-y border-white/5 bg-night-900/40 py-16 sm:py-20">
+    <div class="container-px">
+      <SectionHeading
+        eyebrow="Jak działamy"
+        title="Cztery zasady, które nas prowadzą"
+        accent="pulse"
+      />
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {
+          VALUES.map((value) => (
+            <div class="card reveal p-6 transition-colors duration-300 hover:border-pulse-400/30">
+              <span class="grid h-11 w-11 place-items-center rounded-xl border border-pulse-400/25 bg-pulse-500/10 text-pulse-300">
+                <Icon name={value.icon} class="h-5 w-5" />
+              </span>
+              <h3 class="mt-4 font-display text-lg font-bold text-white">{value.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">{value.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Liczby -->
+  <section class="container-px py-16 sm:py-20">
+    <dl class="reveal grid grid-cols-2 gap-6 lg:grid-cols-4">
+      {
+        STATS.map((stat) => (
+          <div class="card p-6 text-center">
+            <dd class="text-gradient-ember font-display text-3xl font-bold sm:text-4xl">{stat.value}</dd>
+            <dt class="mt-2 text-xs leading-relaxed text-zinc-500">{stat.label}</dt>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- Zaufali nam -->
+  <section class="border-t border-white/5 bg-night-900/40 py-16 sm:py-20">
+    <div class="container-px">
+      <SectionHeading
+        eyebrow="Zaufali nam"
+        title="Współpracujemy z najlepszymi"
+        description="Szkolimy zespoły i tworzymy treści dla firm, które budują nowoczesne produkty — od scale-upów po globalne korporacje."
+        center
+      />
+      <ul class="reveal mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {
+          BRANDS.map((brand) => (
+            <li class="grid place-items-center rounded-xl border border-white/6 bg-night-900/80 px-4 py-5 text-center font-display text-sm font-semibold text-zinc-500 transition-colors hover:border-white/15 hover:text-zinc-200">
+              {brand}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section class="container-px py-16 sm:py-20">
+    <div
+      class="reveal relative overflow-hidden rounded-3xl border border-white/8 bg-night-900 p-8 text-center sm:p-12"
+    >
+      <div
+        class="absolute -top-24 left-1/2 h-64 w-[480px] -translate-x-1/2 rounded-full bg-ember-500/12 blur-[100px]"
+        aria-hidden="true"
+      >
+      </div>
+      <div class="relative">
+        <p class="eyebrow text-ember-400">Współpraca</p>
+        <h2 class="mt-3 font-display text-3xl font-bold text-white">
+          Chcesz nawiązać współpracę?
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-zinc-400">
+          Szkolenia dla zespołów, warsztaty AI, patronaty i projekty edukacyjne — napisz do nas,
+          odpowiadamy szybko.
+        </p>
+        <a href={`mailto:${SITE.email}`} class="btn btn-primary mt-7">
+          <Icon name="mail" class="h-4 w-4" />
+          {SITE.email}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

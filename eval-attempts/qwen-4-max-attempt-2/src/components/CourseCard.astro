@@ -1,0 +1,113 @@
+---
+import Icon from './Icon.astro';
+import type { Course } from '../data/courses';
+
+interface Props {
+  course: Course;
+}
+
+const { course } = Astro.props;
+
+const accents = {
+  violet: {
+    bar: 'from-pulse-500 via-pulse-400 to-frost-400',
+    hover: 'hover:border-pulse-400/40 hover:shadow-pulse-500/10',
+    tagline: 'text-pulse-300',
+    chip: 'border-pulse-400/25 bg-pulse-500/10 text-pulse-300',
+    check: 'text-pulse-400',
+    link: 'text-pulse-300 hover:text-pulse-400',
+    badge: 'border-pulse-400/30 bg-pulse-500/15 text-pulse-300',
+  },
+  ember: {
+    bar: 'from-ember-500 via-ember-400 to-amber-300',
+    hover: 'hover:border-ember-400/40 hover:shadow-ember-500/10',
+    tagline: 'text-ember-300',
+    chip: 'border-ember-400/25 bg-ember-500/10 text-ember-300',
+    check: 'text-ember-400',
+    link: 'text-ember-300 hover:text-ember-400',
+    badge: 'border-ember-400/30 bg-ember-500/15 text-ember-300',
+  },
+  frost: {
+    bar: 'from-frost-500 via-frost-400 to-sky-300',
+    hover: 'hover:border-frost-400/40 hover:shadow-frost-500/10',
+    tagline: 'text-frost-300',
+    chip: 'border-frost-400/25 bg-frost-500/10 text-frost-300',
+    check: 'text-frost-400',
+    link: 'text-frost-300 hover:text-frost-400',
+    badge: 'border-frost-400/30 bg-frost-500/15 text-frost-300',
+  },
+}[course.accent];
+---
+
+<article
+  class:list={[
+    'card reveal group relative flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl',
+    accents.hover,
+  ]}
+>
+  <div class:list={['h-1 w-full bg-linear-to-r', accents.bar]} aria-hidden="true"></div>
+
+  <div class="flex flex-1 flex-col p-6 sm:p-7">
+    <div class="flex items-center justify-between gap-3">
+      <span class:list={['whitespace-nowrap rounded-full border px-3 py-1 font-mono text-[11px] font-medium', accents.chip]}>
+        {course.edition}
+      </span>
+      {
+        course.badge && (
+          <span class:list={['inline-flex items-center gap-1 rounded-full border px-3 py-1 font-mono text-[11px] font-medium', accents.badge]}>
+            <Icon name="star" class="h-3 w-3" />
+            {course.badge}
+          </span>
+        )
+      }
+    </div>
+
+    <h3 class="mt-5 font-display text-2xl font-bold text-white">{course.name}</h3>
+    <p class:list={['mt-1 text-sm font-medium', accents.tagline]}>{course.tagline}</p>
+    <p class="mt-3 text-sm leading-relaxed text-zinc-400">{course.description}</p>
+
+    <ul class="mt-5 space-y-2.5">
+      {
+        course.features.map((feature) => (
+          <li class="flex items-start gap-2.5 text-sm text-zinc-300">
+            <Icon name="check" class:list={['mt-0.5 h-4 w-4 shrink-0', accents.check]} />
+            {feature}
+          </li>
+        ))
+      }
+    </ul>
+
+    <dl class="mt-6 grid grid-cols-3 gap-2 rounded-xl border border-white/6 bg-night-950/60 p-4">
+      {
+        course.stats.map((stat) => (
+          <div class="text-center">
+            <dd class="font-display text-lg font-bold text-white">{stat.value}</dd>
+            <dt class="mt-0.5 text-[11px] leading-tight text-zinc-500">{stat.label}</dt>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="mt-5 flex flex-wrap gap-1.5">
+      {
+        course.tags.map((tag) => (
+          <span class="rounded-md border border-white/8 bg-white/4 px-2 py-1 font-mono text-[11px] text-zinc-400">
+            {tag}
+          </span>
+        ))
+      }
+    </div>
+
+    <div class="mt-auto pt-6">
+      <a
+        href={course.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class:list={['inline-flex items-center gap-2 text-sm font-semibold transition-colors', accents.link]}
+      >
+        {course.cta}
+        <Icon name="arrow-right" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+      </a>
+    </div>
+  </div>
+</article>

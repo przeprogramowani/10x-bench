@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import NewsletterCta from '../components/NewsletterCta.astro';
+import PodcastTabs from '../components/PodcastTabs';
+import { SHOWS, FT_GOSC_SNAPSHOT } from '../data/podcasts';
+import { getOpanujEpisodes } from '../lib/feeds';
+
+const opanujEpisodes = await getOpanujEpisodes(6);
+const shows = [
+  { ...SHOWS[0], episodes: opanujEpisodes },
+  { ...SHOWS[1], episodes: FT_GOSC_SNAPSHOT },
+];
+---
+
+<Base
+  title="Podcasty — Przeprogramowani"
+  description="Opanuj.AI Podcast i Przeprogramowani ft. Gość — najnowsze odcinki o AI, technologii, karierze i rozwoju programistów."
+  image="/img/podcast/opanuj-ai.jpg"
+>
+  <section class="relative overflow-hidden border-b border-white/5">
+    <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="container-page relative py-16 sm:py-20">
+      <SectionHeading
+        eyebrow="Podcasty"
+        title="Słuchaj naszych podcastów"
+        subtitle="O technologii, AI i programowaniu. Ponad 7800 słuchaczy łącznie — dołącz do nich na swojej ulubionej platformie."
+      />
+    </div>
+  </section>
+
+  <section class="container-page py-14 sm:py-16">
+    <PodcastTabs client:load shows={shows} />
+  </section>
+
+  <NewsletterCta />
+</Base>

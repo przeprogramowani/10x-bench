@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import VideoGrid from '../components/VideoGrid.tsx';
+import { getVideos } from '../lib/content';
+
+const videos = await getVideos(15);
+const channelUrl = 'https://www.youtube.com/c/przeprogramowani';
+---
+
+<Base
+  title="YouTube — Przeprogramowani"
+  description="Najnowsze filmy z kanału Przeprogramowani: nowości ze świata IT, programowanie z AI, techniki skutecznej pracy i nauki."
+>
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-32 left-1/2 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-brand-600/15 blur-3xl" aria-hidden="true"></div>
+    <div class="container-page relative py-16 sm:py-20">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brand-400">YouTube</p>
+      <h1 class="mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+        Kanał dla programistów, którzy stawiają na własny rozwój
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-400">
+        Opowiadamy o nowościach ze świata IT, technikach skutecznej pracy i nauki
+        oraz programowaniu z AI. Kliknij miniaturę, żeby obejrzeć film bez
+        opuszczania strony.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a
+          href={channelUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="focus-ring inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-red-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-red-600/25 transition hover:brightness-110"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.3 31.3 0 000 12a31.3 31.3 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.3 31.3 0 0024 12a31.3 31.3 0 00-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z" />
+          </svg>
+          Subskrybuj kanał
+        </a>
+        <a
+          href="/podcast/"
+          class="focus-ring inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:border-brand-500/50 hover:bg-brand-500/10"
+        >
+          Wolę słuchać — podcasty →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-white/5 bg-ink-900/40 py-16" aria-labelledby="videos-heading">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Ostatnie filmy"
+        title="Świeże materiały z kanału"
+        description="Lista pobierana z oficjalnego feedu kanału przy każdym buildzie strony."
+      />
+      <div class="mt-10">
+        <VideoGrid client:visible videos={videos} />
+      </div>
+
+      <div class="mt-12 text-center">
+        <a
+          href={`${channelUrl}/videos`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="focus-ring inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:border-brand-500/50 hover:bg-brand-500/10"
+        >
+          Zobacz wszystkie filmy na YouTube
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,331 @@
+---
+import '../styles/global.css';
+import MobileNav from '../components/MobileNav';
+import { NAV_ITEMS, SITE_CONFIG } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+  description = SITE_CONFIG.description,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://przeprogramowani.pl').toString();
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_CONFIG.name,
+  url: 'https://przeprogramowani.pl',
+  description: SITE_CONFIG.description,
+  founders: [
+    { '@type': 'Person', name: 'Przemek Smyrdek' },
+    { '@type': 'Person', name: 'Marcin Czarkowski' },
+  ],
+  sameAs: [
+    SITE_CONFIG.socials.youtube,
+    SITE_CONFIG.socials.spotifyMain,
+    SITE_CONFIG.socials.spotifyAi,
+    SITE_CONFIG.socials.substack,
+    SITE_CONFIG.socials.facebook,
+    SITE_CONFIG.socials.instagram,
+  ],
+};
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content={SITE_CONFIG.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <!-- Fonts: Sora (Display), Inter (Body), JetBrains Mono (Code/Meta) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+  </head>
+
+  <body class="flex min-h-screen flex-col bg-canvas text-zinc-100 antialiased selection:bg-brand/30 selection:text-white">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Przejdź do głównej treści
+    </a>
+
+    <!-- Top Announcement Bar -->
+    <div class="relative z-50 border-b border-white/5 bg-zinc-950/90 text-xs sm:text-sm">
+      <div class="mx-auto flex max-w-screen-xl items-center justify-center gap-2.5 px-4 py-2 text-center">
+        <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-ai opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-ai"></span>
+        </span>
+        <p class="text-zinc-300">
+          <strong class="font-semibold text-white">10xDevs 5.0</strong> — AI-Native Software Engineering.
+          <a
+            href="https://10xdevs.pl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ml-1.5 font-semibold text-ai underline-offset-4 transition hover:text-white hover:underline"
+          >
+            Dołącz do listy oczekujących &rarr;
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-canvas/80 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-screen-xl items-center justify-between px-4 py-3.5 sm:px-6">
+        <!-- Brand Mark -->
+        <a href="/" class="group flex items-center gap-2.5 focus:outline-none">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 font-mono text-sm font-bold text-brand transition group-hover:border-brand/60 group-hover:bg-brand/20">
+            &lt;/&gt;
+          </span>
+          <div class="flex flex-col leading-none">
+            <span class="font-heading text-base font-bold tracking-tight text-white">
+              Przeprogramowani
+            </span>
+            <span class="mt-0.5 hidden text-[11px] text-zinc-400 sm:block">
+              Szersze spojrzenie na programowanie
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Nawigacja główna" class="hidden items-center gap-1 md:flex">
+          {
+            NAV_ITEMS.map((item) => {
+              const isActive =
+                item.href === '/'
+                  ? currentPath === '/'
+                  : currentPath.startsWith(item.href);
+              return (
+                <a
+                  href={item.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  class:list={[
+                    'rounded-lg px-3.5 py-2 text-sm font-medium transition',
+                    isActive
+                      ? 'bg-white/10 text-white'
+                      : 'text-zinc-400 hover:bg-white/5 hover:text-white',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              );
+            })
+          }
+          <a
+            href="/#kursy"
+            class="rounded-lg px-3.5 py-2 text-sm font-medium text-zinc-400 transition hover:bg-white/5 hover:text-white"
+          >
+            Kursy
+          </a>
+        </nav>
+
+        <!-- Right CTA + Mobile Menu -->
+        <div class="flex items-center gap-3">
+          <a
+            href="https://10xdevs.pl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand/20 transition hover:bg-brand-hover md:inline-flex"
+          >
+            <span>10xDevs</span>
+            <svg
+              class="h-3.5 w-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+
+          <MobileNav client:load items={NAV_ITEMS} currentPath={currentPath} />
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-24 border-t border-white/10 bg-zinc-950/80">
+      <div class="mx-auto max-w-screen-xl px-4 py-14 sm:px-6">
+        <div class="grid gap-10 md:grid-cols-12">
+          <!-- Brand Column -->
+          <div class="md:col-span-5">
+            <a href="/" class="inline-flex items-center gap-2.5">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 font-mono text-sm font-bold text-brand">
+                &lt;/&gt;
+              </span>
+              <span class="font-heading text-lg font-bold text-white">Przeprogramowani.pl</span>
+            </a>
+            <p class="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
+              Łączymy świat programowania, sztucznej inteligencji, biznesu i rozwoju osobistego. Od
+              ponad 7 lat pomagamy programistom patrzeć szerzej na tworzenie oprogramowania.
+            </p>
+            <p class="mt-4 text-sm text-zinc-400">
+              Kontakt:{' '}
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                class="font-medium text-white underline-offset-4 hover:text-brand-hover hover:underline"
+              >
+                {SITE_CONFIG.email}
+              </a>
+            </p>
+          </div>
+
+          <!-- Navigation -->
+          <div class="md:col-span-2">
+            <h3 class="font-heading text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              Nawigacja
+            </h3>
+            <ul class="mt-4 space-y-2.5 text-sm">
+              <li><a href="/" class="text-zinc-300 transition hover:text-white">Start</a></li>
+              <li><a href="/o-nas" class="text-zinc-300 transition hover:text-white">O nas</a></li>
+              <li><a href="/podcast" class="text-zinc-300 transition hover:text-white">Podcast</a></li>
+              <li><a href="/youtube" class="text-zinc-300 transition hover:text-white">YouTube</a></li>
+            </ul>
+          </div>
+
+          <!-- Courses -->
+          <div class="md:col-span-3">
+            <h3 class="font-heading text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              Kursy i programy
+            </h3>
+            <ul class="mt-4 space-y-2.5 text-sm">
+              <li>
+                <a
+                  href="https://10xdevs.pl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-zinc-300 transition hover:text-white"
+                >
+                  10xDevs — Programuj z AI
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://opanujfrontend.pl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-zinc-300 transition hover:text-white"
+                >
+                  Opanuj Frontend: AI Edition
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://opanujtypescript.pl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-zinc-300 transition hover:text-white"
+                >
+                  Opanuj TypeScript
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://10xbench.ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-zinc-300 transition hover:text-white"
+                >
+                  10xBench.ai
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Community -->
+          <div class="md:col-span-2">
+            <h3 class="font-heading text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              Społeczność
+            </h3>
+            <ul class="mt-4 space-y-2.5 text-sm">
+              <li>
+                <a
+                  href={SITE_CONFIG.socials.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-zinc-300 transition hover:text-white"
+                >
+                  YouTube
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.socials.spotifyAi}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-zinc-300 transition hover:text-white"
+                >
+                  Spotify (Opanuj.AI)
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.socials.substack}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-zinc-300 transition hover:text-white"
+                >
+                  Newsletter 3-2-1
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-zinc-300 transition hover:text-white"
+                >
+                  GitHub
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-zinc-500 sm:flex-row">
+          <p>&copy; {new Date().getFullYear()} Przeprogramowani.pl — Szersze spojrzenie na programowanie.</p>
+          <p class="font-mono text-[11px] text-zinc-500">
+            Built with Astro · React · Tailwind · Cloudflare
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

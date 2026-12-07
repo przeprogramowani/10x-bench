@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CourseCard from '../components/CourseCard.astro';
+import EpisodeCard from '../components/EpisodeCard.astro';
+import Brands from '../components/Brands.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { getContent } from '../lib/content.ts';
+import { COURSES, formatDate, formatViews } from '../lib/site.ts';
+
+const content = await getContent();
+const latestEpisodes = content.episodes.filter((e) => e.show === 'opanuj-ai').slice(0, 3);
+const latestVideos = content.videos.slice(0, 3);
+---
+
+<Base>
+  <Hero />
+
+  <!-- Kursy -->
+  <section id="kursy" class="container-site py-16 sm:py-20">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading
+        eyebrow="Kursy"
+        title="Edukacja technologiczna w epoce AI"
+        lead="Topowe programy edukacyjne dla ambitnych programistów i świadome korzystanie z potencjału Generative AI."
+      />
+      <a href="/kursy" class="focus-ring rounded-lg text-sm font-semibold text-brand-400 transition hover:text-brand-300">
+        Wszystkie kursy →
+      </a>
+    </div>
+    <div class="mt-10 grid gap-6 lg:grid-cols-3">
+      {COURSES.map((course) => <CourseCard course={course} />)}
+    </div>
+  </section>
+
+  <!-- Podcast -->
+  <section class="border-t border-white/5 bg-ink-900/30 py-16 sm:py-20">
+    <div class="container-site">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHeading
+          eyebrow="Podcast"
+          title="Opanuj.AI Podcast"
+          lead="Najnowsze odcinki o AI w pracy programisty. Ponad 4000 słuchaczy."
+        />
+        <a href="/podcast" class="focus-ring rounded-lg text-sm font-semibold text-brand-400 transition hover:text-brand-300">
+          Wszystkie odcinki →
+        </a>
+      </div>
+      <div class="mt-10 grid gap-4 lg:grid-cols-3">
+        {latestEpisodes.map((episode) => <EpisodeCard episode={episode} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- YouTube -->
+  <section class="container-site py-16 sm:py-20">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading
+        eyebrow="YouTube"
+        title="Filmy i podcasty"
+        lead="Rozwój nowoczesnego programisty — najnowsze filmy z naszego kanału."
+      />
+      <a href="/youtube" class="focus-ring rounded-lg text-sm font-semibold text-brand-400 transition hover:text-brand-300">
+        Wszystkie filmy →
+      </a>
+    </div>
+    <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        latestVideos.map((video) => (
+          <li>
+            <a
+              href={video.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-surface focus-ring group block overflow-hidden transition hover:border-brand-500/40 hover:bg-ink-850"
+            >
+              <div class="relative aspect-video overflow-hidden">
+                <img
+                  src={video.thumbnail}
+                  alt=""
+                  loading="lazy"
+                  width="480"
+                  height="360"
+                  class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                />
+                <span class="absolute inset-0 flex items-center justify-center bg-black/25 opacity-0 transition group-hover:opacity-100">
+                  <span class="flex h-14 w-14 items-center justify-center rounded-full bg-brand-500 shadow-lg shadow-brand-500/40">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                </span>
+              </div>
+              <div class="p-4">
+                <h3 class="line-clamp-2 font-display text-sm font-semibold leading-snug text-white transition group-hover:text-brand-300">
+                  {video.title}
+                </h3>
+                <p class="mt-2 text-xs text-slate-500">
+                  <time datetime={video.published}>{formatDate(video.published)}</time>
+                  {video.views > 0 && <> · {formatViews(video.views)}</>}
+                </p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <Brands />
+  <Newsletter />
+</Base>

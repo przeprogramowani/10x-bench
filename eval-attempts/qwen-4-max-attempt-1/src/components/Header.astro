@@ -1,0 +1,54 @@
+---
+import MobileMenu from './MobileMenu.tsx';
+
+const navLinks = [
+  { href: '/o-nas/', label: 'O nas' },
+  { href: '/podcast/', label: 'Podcast' },
+  { href: '/youtube/', label: 'YouTube' },
+  { href: '/#kursy', label: 'Kursy' },
+];
+
+const pathname = Astro.url.pathname;
+const isActive = (href: string) =>
+  href.startsWith('/#') ? false : pathname === href || pathname === href.replace(/\/$/, '');
+---
+
+<header class="sticky top-0 z-50 border-b border-white/5 bg-ink-950/80 backdrop-blur-md">
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a href="/" class="focus-ring flex items-center gap-2 rounded-lg" aria-label="Przeprogramowani — strona główna">
+      <span class="font-mono text-lg font-semibold text-brand-400">&lt;/&gt;</span>
+      <span class="font-display text-lg font-semibold tracking-tight text-white">
+        Przeprogramowani
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Nawigacja główna">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+            class:list={[
+              'focus-ring rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+              isActive(link.href)
+                ? 'text-white bg-white/10'
+                : 'text-slate-300 hover:text-white hover:bg-white/5',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href="https://10xdevs.pl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="focus-ring ml-2 rounded-lg bg-gradient-to-r from-brand-600 to-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:brightness-110"
+      >
+        10xDevs ↗
+      </a>
+    </nav>
+
+    <MobileMenu client:load links={navLinks} />
+  </div>
+</header>

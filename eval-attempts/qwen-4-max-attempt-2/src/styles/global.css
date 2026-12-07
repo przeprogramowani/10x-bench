@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", monospace;
+
+  --color-night-950: #07070d;
+  --color-night-900: #0b0b13;
+  --color-night-800: #12121d;
+  --color-night-700: #1b1b2a;
+  --color-night-600: #262637;
+
+  --color-ember-300: #ffc9a3;
+  --color-ember-400: #ffa066;
+  --color-ember-500: #ff7a2f;
+  --color-ember-600: #ef5f10;
+
+  --color-pulse-300: #c9b8ff;
+  --color-pulse-400: #a98fff;
+  --color-pulse-500: #8b5cf6;
+  --color-pulse-600: #7c3aed;
+
+  --color-frost-300: #9ee6ff;
+  --color-frost-400: #5fd4ff;
+  --color-frost-500: #22b8f0;
+
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out 1s infinite;
+  --animate-glow: glow 6s ease-in-out infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes glow {
+    0%,
+    100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 0.95;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-night-950 font-sans text-zinc-200 antialiased;
+  }
+
+  ::selection {
+    @apply bg-ember-500/30 text-white;
+  }
+}
+
+/* Layout helpers */
+@layer components {
+  .container-px {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.28em];
+  }
+
+  /* Cards & buttons */
+  .card {
+    @apply rounded-2xl border border-white/8 bg-night-900/80;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-linear-to-r from-ember-500 to-amber-400 text-night-950 hover:brightness-110 hover:shadow-lg hover:shadow-ember-500/25;
+  }
+
+  .btn-violet {
+    @apply bg-linear-to-r from-pulse-500 to-frost-500 text-white hover:brightness-110 hover:shadow-lg hover:shadow-pulse-500/25;
+  }
+
+  .btn-ghost {
+    @apply border border-white/12 bg-white/4 text-zinc-100 hover:border-white/25 hover:bg-white/8;
+  }
+}
+
+/* Decorative backgrounds */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+.mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+.text-gradient-ember {
+  @apply bg-linear-to-r from-ember-300 via-ember-400 to-ember-500 bg-clip-text text-transparent;
+}
+
+.text-gradient-ai {
+  @apply bg-linear-to-r from-pulse-300 via-pulse-400 to-frost-400 bg-clip-text text-transparent;
+}
+
+/* Scroll reveal — progressive enhancement: treść jest zawsze widoczna,
+   animujemy wyłącznie przesunięcie elementów poniżej foldu (bez opacity),
+   więc zrzuty pełnej strony i brak JS nie ukrywają treści. */
+.reveal {
+  transition: transform 0.7s ease;
+}
+
+.reveal.reveal-pending {
+  transform: translateY(18px);
+}
+
+.reveal.reveal-pending.is-visible {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal.reveal-pending {
+    transform: none;
+    transition: none;
+  }
+  .animate-marquee,
+  .animate-float,
+  .animate-float-slow,
+  .animate-glow {
+    animation: none;
+  }
+}

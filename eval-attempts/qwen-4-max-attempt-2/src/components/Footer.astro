@@ -1,0 +1,120 @@
+---
+import Icon from './Icon.astro';
+import { SITE, SOCIALS } from '../data/site';
+
+const year = new Date().getFullYear();
+
+const navigation = [
+  { label: 'O nas', href: '/o-nas' },
+  { label: 'Kursy', href: '/#kursy' },
+  { label: 'Podcast', href: '/podcast' },
+  { label: 'YouTube', href: '/youtube' },
+  { label: 'Newsletter', href: '/#newsletter' },
+];
+
+const programs = [
+  { label: '10xDevs', href: 'https://10xdevs.pl' },
+  { label: 'Opanuj Frontend', href: 'https://www.opanujfrontend.pl' },
+  { label: 'Opanuj TypeScript', href: 'https://www.opanujtypescript.pl' },
+  { label: 'Opanuj.AI', href: 'https://opanuj.ai' },
+];
+
+const socials = [
+  { label: 'YouTube', href: SOCIALS.youtube, icon: 'youtube' },
+  { label: 'Facebook', href: SOCIALS.facebook, icon: 'facebook' },
+  { label: 'Instagram', href: SOCIALS.instagram, icon: 'instagram' },
+  { label: 'LinkedIn', href: SOCIALS.linkedin, icon: 'linkedin' },
+];
+---
+
+<footer class="border-t border-white/5 bg-night-900/60">
+  <div class="container-px grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+    <div>
+      <a href="/" class="flex items-center gap-2.5">
+        <span
+          class="grid h-9 w-9 place-items-center rounded-lg bg-linear-to-br from-ember-400 to-ember-600 font-mono text-sm font-bold text-night-950"
+        >
+          &lt;/&gt;
+        </span>
+        <span class="font-display text-lg font-semibold text-white">Przeprogramowani</span>
+      </a>
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-zinc-400">
+        {SITE.tagline}. Edukacja technologiczna w epoce AI — kursy, podcasty i narzędzia dla
+        programistów, którzy patrzą szerzej.
+      </p>
+      <div class="mt-5 flex gap-2.5">
+        {
+          socials.map((social) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              class="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/4 text-zinc-400 transition-colors hover:border-ember-400/40 hover:text-ember-300"
+            >
+              <Icon name={social.icon} class="h-4 w-4" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <nav aria-label="Nawigacja w stopce">
+      <h3 class="eyebrow text-zinc-500">Nawigacja</h3>
+      <ul class="mt-4 space-y-2.5">
+        {
+          navigation.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-zinc-400 transition-colors hover:text-white">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav aria-label="Programy edukacyjne">
+      <h3 class="eyebrow text-zinc-500">Programy</h3>
+      <ul class="mt-4 space-y-2.5">
+        {
+          programs.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm text-zinc-400 transition-colors hover:text-white"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <h3 class="eyebrow text-zinc-500">Kontakt</h3>
+      <p class="mt-4 text-sm leading-relaxed text-zinc-400">
+        Chcesz nawiązać współpracę lub zorganizować szkolenie dla zespołu?
+      </p>
+      <a
+        href={`mailto:${SITE.email}`}
+        class="mt-3 inline-flex items-center gap-2 text-sm font-medium text-ember-300 transition-colors hover:text-ember-400"
+      >
+        <Icon name="mail" class="h-4 w-4" />
+        {SITE.email}
+      </a>
+    </div>
+  </div>
+
+  <div class="border-t border-white/5">
+    <div
+      class="container-px flex flex-col items-center justify-between gap-3 py-6 text-xs text-zinc-500 sm:flex-row"
+    >
+      <p>© {year} {SITE.domain} — {SITE.tagline}</p>
+      <p class="font-mono">Astro · React · Tailwind · Cloudflare</p>
+    </div>
+  </div>
+</footer>

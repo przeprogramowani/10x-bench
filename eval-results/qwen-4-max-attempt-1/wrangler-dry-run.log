@@ -1,0 +1,66 @@
+$ npm ci --no-audit --no-fundnpm warn deprecated tsconfck@3.1.6: unmaintained
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 419 packages in 4s
+npm warn install-scripts 5 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   sharp@0.34.5 (install: node install/check.js || npm run build)
+npm warn install-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0]$ npm run build
+> przeprogramowani-website@1.0.0 build
+> astro build
+
+22:19:00 [content] Syncing content
+22:19:00 [content] Synced content
+22:19:00 [types] Generated 75ms
+22:19:00 [build] output: "static"
+22:19:00 [build] mode: "static"
+22:19:00 [build] directory: /private/var/folders/6b/ksxb7zsj41g2rv611f9b94gm0000gn/T/10xbench-deploy-9uCZzn/site/dist/
+22:19:00 [build] Collecting build info...
+22:19:00 [build] ✓ Completed in 87ms.
+22:19:00 [build] Building static entrypoints...
+22:19:00 [vite] ✓ built in 252ms
+22:19:00 [build] ✓ Completed in 264ms.
+
+ building client (vite) 
+22:19:00 [vite] transforming...
+22:19:01 [vite] ✓ 34 modules transformed.
+22:19:01 [vite] rendering chunks...
+22:19:01 [vite] computing gzip size...
+22:19:01 [vite] dist/_astro/format.stDdQb7L.js         0.52 kB │ gzip:  0.34 kB
+22:19:01 [vite] dist/_astro/jsx-runtime.D_zvdyIk.js    0.73 kB │ gzip:  0.46 kB
+22:19:01 [vite] dist/_astro/MobileMenu.BajOm1jr.js     1.81 kB │ gzip:  0.96 kB
+22:19:01 [vite] dist/_astro/PodcastTabs.Bc33rH-e.js    3.50 kB │ gzip:  1.58 kB
+22:19:01 [vite] dist/_astro/VideoGrid.CZqbbdOj.js      3.67 kB │ gzip:  1.58 kB
+22:19:01 [vite] dist/_astro/index.DLkBFFtG.js          8.20 kB │ gzip:  3.17 kB
+22:19:01 [vite] dist/_astro/client.C5RI7xnT.js       215.57 kB │ gzip: 67.09 kB
+22:19:01 [vite] ✓ built in 194ms
+
+ generating static routes 
+22:19:01 ▶ src/pages/404.astro
+22:19:01   └─ /404.html (+6ms) 
+22:19:01 ▶ src/pages/index.astro
+22:19:01   └─ /index.html (+148ms) 
+22:19:01 ▶ src/pages/o-nas.astro
+22:19:01   └─ /o-nas/index.html (+1ms) 
+22:19:01 ▶ src/pages/podcast.astro
+22:19:01   └─ /podcast/index.html (+40ms) 
+22:19:01 ▶ src/pages/youtube.astro
+22:19:01   └─ /youtube/index.html (+26ms) 
+22:19:01 ✓ Completed in 232ms.
+
+22:19:01 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+22:19:01 [build] 5 page(s) built in 785ms
+22:19:01 [build] Complete!
+[exit 0]$ "/var/folders/6b/ksxb7zsj41g2rv611f9b94gm0000gn/T/10xbench-wrangler-4.146.0/node_modules/.bin/wrangler" deploy --dry-run --outdir "/var/folders/6b/ksxb7zsj41g2rv611f9b94gm0000gn/T/10xbench-deploy-9uCZzn/out"
+ ⛅️ wrangler 4.146.0 (update available 4.171.1)
+───────────────────────────────────────────────
+✨ Read 29 files from the assets directory /private/var/folders/6b/ksxb7zsj41g2rv611f9b94gm0000gn/T/10xbench-deploy-9uCZzn/site/dist
+Total Upload: 0.34 KiB / gzip: 0.24 KiB
+No bindings found.
+--dry-run: exiting now.
+[exit 0]

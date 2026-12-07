@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsletterCta from '../components/NewsletterCta.astro';
+import VideoGrid from '../components/VideoGrid.tsx';
+import { SITE } from '../data/site';
+import videos from '../data/videos.json';
+---
+
+<Base
+  title="YouTube — Przeprogramowani"
+  description="Najnowsze filmy Przeprogramowanych na YouTube: AI w praktyce, frontend, TypeScript i rozmowy z ekspertami branży IT."
+>
+  <section class="relative overflow-hidden pb-12 pt-32 sm:pt-36">
+    <div class="pointer-events-none absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-red-500/10 blur-3xl" aria-hidden="true"></div>
+    <div class="wrap relative">
+      <p class="text-sm font-semibold uppercase tracking-widest text-brand-400">YouTube</p>
+      <h1 class="mt-4 font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+        Oglądaj Przeprogramowanych
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-400">
+        AI w praktyce, nowoczesny frontend, TypeScript i rozmowy z ekspertami.
+        Kliknij film, żeby obejrzeć go bez wychodzenia ze strony.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href={SITE.youtube} target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Subskrybuj kanał
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+        </a>
+        <span class="chip">21k+ subskrypcji</span>
+        <span class="chip">{videos.length} najnowszych filmów</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap pb-20">
+    <VideoGrid client:visible videos={videos} />
+    <div class="mt-12 text-center">
+      <a href={`${SITE.youtube}/videos`} target="_blank" rel="noopener noreferrer" class="btn-ghost">
+        Zobacz wszystkie filmy na YouTube
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <NewsletterCta />
+</Base>

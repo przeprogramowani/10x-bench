@@ -1,0 +1,59 @@
+---
+import { formatDate } from '../data/site';
+
+export interface Episode {
+  title: string;
+  url: string;
+  publishedAt: string;
+  duration: string | null;
+  description: string;
+  image: string | null;
+  audioUrl: string | null;
+}
+
+interface Props {
+  episode: Episode;
+  showName?: string;
+}
+const { episode, showName } = Astro.props;
+---
+
+<article class="card group flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1">
+  <a href={episode.url} target="_blank" rel="noopener noreferrer" class="relative block aspect-[16/9] overflow-hidden bg-ink-800">
+    {episode.image && (
+      <img
+        src={episode.image}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+    )}
+    <span class="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent"></span>
+    {episode.duration && (
+      <span class="absolute bottom-3 right-3 rounded-md bg-ink-950/85 px-2 py-1 font-mono text-xs font-medium text-white">
+        {episode.duration}
+      </span>
+    )}
+    <span class="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 text-white shadow-lg shadow-brand-500/30 transition-transform duration-300 group-hover:scale-110" aria-hidden="true">
+      <svg class="ml-0.5 h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    </span>
+  </a>
+
+  <div class="flex flex-1 flex-col p-5">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+      {showName && <span class="font-medium text-accent-400">{showName}</span>}
+      <time datetime={episode.publishedAt}>{formatDate(episode.publishedAt)}</time>
+    </div>
+    <h3 class="mt-2 font-display text-base font-semibold leading-snug text-white">
+      <a href={episode.url} target="_blank" rel="noopener noreferrer" class="line-clamp-2 transition-colors hover:text-brand-300">
+        {episode.title}
+      </a>
+    </h3>
+    <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-400">{episode.description}</p>
+    <a href={episode.url} target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-brand-400 transition-colors hover:text-brand-300">
+      Słuchaj odcinka
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+    </a>
+  </div>
+</article>

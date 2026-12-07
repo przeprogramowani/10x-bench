@@ -1,0 +1,59 @@
+---
+import Icon from './Icon.astro';
+import MobileMenu from './MobileMenu.tsx';
+import { NAV_LINKS, SITE } from '../data/site';
+
+const pathname = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href.includes('#')) return false;
+  return pathname === href || (href !== '/' && pathname.startsWith(href));
+}
+---
+
+<header class="sticky top-0 z-50 border-b border-white/5 bg-night-950/85 backdrop-blur-xl">
+  <div class="container-px flex h-16 items-center justify-between gap-4">
+    <a href="/" class="group flex shrink-0 items-center gap-2.5" aria-label={`${SITE.name}.pl — strona główna`}>
+      <span
+        class="grid h-9 w-9 place-items-center rounded-lg bg-linear-to-br from-ember-400 to-ember-600 font-mono text-sm font-bold text-night-950 shadow-lg shadow-ember-500/20 transition-transform duration-200 group-hover:scale-105"
+      >
+        &lt;/&gt;
+      </span>
+      <span class="font-display text-lg font-semibold tracking-tight text-white">
+        Przeprogramowani
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Nawigacja główna">
+      {
+        NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+              isActive(link.href)
+                ? 'bg-white/8 text-white'
+                : 'text-zinc-400 hover:bg-white/5 hover:text-white',
+            ]}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="https://10xdevs.pl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-violet hidden !px-4 !py-2 sm:inline-flex"
+      >
+        <Icon name="sparkles" class="h-4 w-4" />
+        10xDevs
+      </a>
+      <MobileMenu client:load links={NAV_LINKS} />
+    </div>
+  </div>
+</header>

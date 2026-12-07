@@ -1,0 +1,83 @@
+---
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: 'Projekt',
+    links: [
+      { href: '/o-nas/', label: 'O nas' },
+      { href: '/podcast/', label: 'Podcast' },
+      { href: '/youtube/', label: 'YouTube' },
+      { href: '/#kursy', label: 'Kursy' },
+    ],
+  },
+  {
+    title: 'Programy',
+    links: [
+      { href: 'https://10xdevs.pl', label: '10xDevs' },
+      { href: 'https://www.opanujfrontend.pl', label: 'Opanuj Frontend' },
+      { href: 'https://www.opanujtypescript.pl', label: 'Opanuj TypeScript' },
+      { href: 'https://opanuj.ai', label: 'Opanuj AI' },
+    ],
+  },
+  {
+    title: 'Społeczność',
+    links: [
+      { href: 'https://przeprogramowani.substack.com', label: 'Newsletter 3-2-1' },
+      { href: 'https://www.youtube.com/c/przeprogramowani', label: 'Kanał YouTube' },
+      { href: 'https://facebook.com/przeprogramowani', label: 'Facebook' },
+      { href: 'https://instagram.com/przeprogramowani', label: 'Instagram' },
+    ],
+  },
+];
+---
+
+<footer class="border-t border-white/5 bg-ink-900">
+  <div class="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-5">
+    <div class="lg:col-span-2">
+      <a href="/" class="focus-ring inline-flex items-center gap-2 rounded-lg">
+        <span class="font-mono text-lg font-semibold text-brand-400">&lt;/&gt;</span>
+        <span class="font-display text-lg font-semibold text-white">Przeprogramowani</span>
+      </a>
+      <p class="mt-3 max-w-xs text-sm leading-relaxed text-slate-400">
+        Szersze spojrzenie na programowanie. Łączymy świat technologii, biznesu
+        i rozwoju osobistego — od 2019 roku.
+      </p>
+      <a
+        href="mailto:kontakt@przeprogramowani.pl"
+        class="focus-ring mt-4 inline-block rounded-lg text-sm font-medium text-brand-300 hover:text-brand-400"
+      >
+        kontakt@przeprogramowani.pl
+      </a>
+    </div>
+
+    {
+      columns.map((column) => (
+        <nav aria-label={column.title}>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500">
+            {column.title}
+          </h3>
+          <ul class="mt-4 space-y-2.5">
+            {column.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="focus-ring rounded text-sm text-slate-300 transition hover:text-white"
+                  {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+  <div class="border-t border-white/5">
+    <div class="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-slate-500 sm:flex-row">
+      <p>© {year} Przeprogramowani.pl — Szersze spojrzenie na programowanie</p>
+      <p class="font-mono">Astro · React · Tailwind · Cloudflare</p>
+    </div>
+  </div>
+</footer>

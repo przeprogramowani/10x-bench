@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import BrandMarquee from '../components/BrandMarquee.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CourseCard from '../components/CourseCard.astro';
+import EcosystemCard from '../components/EcosystemCard.astro';
+import EpisodeCard from '../components/EpisodeCard.tsx';
+import VideoCard from '../components/VideoCard.tsx';
+import NewsletterCta from '../components/NewsletterCta.astro';
+import Icon from '../components/Icon.astro';
+import { COURSES } from '../data/courses';
+import { ECOSYSTEM } from '../data/ecosystem';
+import { SHOWS } from '../data/podcasts';
+import { VIDEOS } from '../data/videos';
+import { SITE } from '../data/site';
+
+const latestEpisodes = SHOWS[0].episodes.slice(0, 3);
+const latestVideos = VIDEOS.slice(0, 3);
+---
+
+<BaseLayout
+  title={`${SITE.domain} — ${SITE.tagline}`}
+  description={SITE.description}
+>
+  <Hero />
+  <BrandMarquee />
+
+  <!-- Kursy -->
+  <section id="kursy" class="container-px scroll-mt-24 py-16 sm:py-24">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading
+        eyebrow="Kursy"
+        title="Programy, które budują przewagę"
+        description="Topowe programy edukacyjne dla ambitnych programistów — od frontendu i TypeScriptu po świadome korzystanie z potencjału Generative AI."
+      />
+    </div>
+    <div class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {COURSES.map((course) => <CourseCard course={course} />)}
+    </div>
+  </section>
+
+  <!-- Ekosystem -->
+  <section class="border-y border-white/5 bg-night-900/40 py-16 sm:py-24">
+    <div class="container-px">
+      <SectionHeading
+        eyebrow="Ekosystem"
+        title="Więcej niż kursy"
+        description="Narzędzia i produkty, które powstają z naszej codziennej pracy z AI — open source, benchmarki i platformy dla zespołów."
+        accent="pulse"
+      />
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {ECOSYSTEM.map((item) => <EcosystemCard item={item} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Podcast -->
+  <section class="container-px py-16 sm:py-24">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading
+        eyebrow="Podcast"
+        title="Najnowsze odcinki"
+        description="Opanuj.AI Podcast — comiesięczne podsumowanie świata AI bez hype'u, z inżynierskim kontekstem."
+      />
+      <a
+        href="/podcast"
+        class="reveal inline-flex items-center gap-2 text-sm font-semibold text-ember-300 transition-colors hover:text-ember-400"
+      >
+        Wszystkie odcinki
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+    </div>
+    <div class="mt-10 grid gap-4 lg:grid-cols-2">
+      {
+        latestEpisodes.map((episode) => (
+          <div class="reveal">
+            <EpisodeCard client:visible episode={episode} cover={SHOWS[0].cover} />
+          </div>
+        ))
+      }
+      <a
+        href="/podcast"
+        class="card reveal group flex items-center justify-center gap-3 border-dashed p-6 text-sm font-semibold text-zinc-400 transition-colors hover:border-ember-400/40 hover:text-ember-300 lg:col-span-2"
+      >
+        <Icon name="headphones" class="h-5 w-5" />
+        Poznaj oba podcasty Przeprogramowanych
+        <Icon name="arrow-right" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+      </a>
+    </div>
+  </section>
+
+  <!-- YouTube -->
+  <section class="border-t border-white/5 bg-night-900/40 py-16 sm:py-24">
+    <div class="container-px">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHeading
+          eyebrow="YouTube"
+          title="Filmy i podcasty wideo"
+          description="Rozwój nowoczesnego programisty: AI w praktyce, inżynieria oprogramowania i fragmenty kursów."
+        />
+        <a
+          href="/youtube"
+          class="reveal inline-flex items-center gap-2 text-sm font-semibold text-ember-300 transition-colors hover:text-ember-400"
+        >
+          Wszystkie filmy
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {latestVideos.map((video) => <VideoCard client:visible video={video} />)}
+      </div>
+    </div>
+  </section>
+
+  <NewsletterCta />
+</BaseLayout>

@@ -1,0 +1,237 @@
+---
+import { COURSES, TESTIMONIALS } from '../data/courses';
+
+const featuredCourses = COURSES.filter((c) => c.id === 'opanuj-frontend' || c.id === 'opanuj-typescript');
+const companionCourses = COURSES.filter((c) => c.id === '10xdevs' || c.id === 'opanuj-ai');
+
+const accentMap = {
+  cobalt: {
+    badge: 'bg-blue-50 text-blue-700 ring-blue-600/20',
+    dot: 'bg-blue-600',
+    border: 'hover:border-blue-300',
+    cta: 'bg-slate-950 text-white hover:bg-blue-600',
+    iconBg: 'bg-blue-600/10 text-blue-700',
+  },
+  emerald: {
+    badge: 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
+    dot: 'bg-emerald-600',
+    border: 'hover:border-emerald-300',
+    cta: 'bg-slate-950 text-white hover:bg-emerald-600',
+    iconBg: 'bg-emerald-600/10 text-emerald-700',
+  },
+  amber: {
+    badge: 'bg-orange-50 text-orange-800 ring-orange-600/20',
+    dot: 'bg-signal',
+    border: 'hover:border-orange-300',
+    cta: 'bg-signal text-white hover:bg-signal-dark',
+    iconBg: 'bg-signal/10 text-signal-dark',
+  },
+  violet: {
+    badge: 'bg-indigo-50 text-indigo-800 ring-indigo-600/20',
+    dot: 'bg-indigo-600',
+    border: 'hover:border-indigo-300',
+    cta: 'bg-slate-950 text-white hover:bg-indigo-600',
+    iconBg: 'bg-indigo-600/10 text-indigo-700',
+  },
+} as const;
+---
+
+<section id="kursy" class="relative scroll-mt-20 border-b border-slate-200/80 bg-paper py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Heading -->
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-signal-dark">
+          Programy edukacyjne Przeprogramowanych
+        </p>
+        <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+          Edukacja technologiczna w epoce AI
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-slate-600">
+          Autorskie, praktyczne programy dla programistów, którzy chcą budować lepsze oprogramowanie — od nowoczesnego Frontendu i TypeScriptu 5 po pełny workflow z AI.
+        </p>
+      </div>
+      <div class="inline-flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-xs">
+        <span class="font-mono text-lg font-bold text-slate-950">9 600+</span>
+        <span class="text-xs leading-tight text-slate-600">
+          programistów w naszych<br />kursach i programach
+        </span>
+      </div>
+    </div>
+
+    <!-- Primary Feature Row: Opanuj Frontend + Opanuj TypeScript -->
+    <div class="mt-12 grid gap-6 lg:grid-cols-2">
+      {
+        featuredCourses.map((course) => {
+          const style = accentMap[course.accent];
+          return (
+            <article
+              class:list={[
+                'group flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-7 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-900/5 sm:p-8',
+                style.border,
+              ]}
+            >
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <span
+                    class:list={[
+                      'inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-semibold ring-1 ring-inset',
+                      style.badge,
+                    ]}
+                  >
+                    <span class:list={['h-1.5 w-1.5 rounded-full', style.dot]} />
+                    {course.category}
+                  </span>
+                  <span class="font-mono text-xs font-medium text-slate-500">
+                    {course.badge}
+                  </span>
+                </div>
+
+                <h3 class="mt-5 font-display text-2xl font-extrabold tracking-tight text-slate-950 sm:text-[28px]">
+                  {course.title}
+                </h3>
+                <p class="mt-2 text-base font-medium text-slate-800">
+                  {course.subtitle}
+                </p>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                  {course.description}
+                </p>
+
+                <!-- Key stats pills -->
+                <div class="mt-5 flex flex-wrap gap-2">
+                  <span class="rounded-lg bg-paper-muted px-3 py-1.5 font-mono text-xs font-semibold text-slate-800">
+                    {course.duration}
+                  </span>
+                  <span class="rounded-lg bg-paper-muted px-3 py-1.5 font-mono text-xs font-semibold text-slate-800">
+                    {course.stats}
+                  </span>
+                </div>
+
+                <!-- Syllabus Highlights -->
+                <ul class="mt-6 space-y-2.5 border-t border-slate-100 pt-6 text-sm text-slate-700">
+                  {course.highlights.map((point) => (
+                    <li class="flex items-start gap-2.5">
+                      <svg
+                        class="mt-0.5 h-4 w-4 shrink-0 text-signal"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="mt-8 border-t border-slate-100 pt-6">
+                <div class="mb-5 flex flex-wrap gap-1.5">
+                  {course.stack.map((tech) => (
+                    <span class="rounded-md border border-slate-200 bg-paper px-2.5 py-1 font-mono text-[11px] text-slate-600">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href={course.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class:list={[
+                    'inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold transition-colors',
+                    style.cta,
+                  ]}
+                >
+                  <span>{course.ctaLabel}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <!-- Companion Row: 10xDevs 5.0 + Opanuj.AI -->
+    <div class="mt-6 grid gap-6 lg:grid-cols-2">
+      {
+        companionCourses.map((course) => {
+          const style = accentMap[course.accent];
+          return (
+            <article
+              class:list={[
+                'flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white/80 p-6 transition-all duration-200 hover:bg-white hover:shadow-md',
+                style.border,
+              ]}
+            >
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span
+                    class:list={[
+                      'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold ring-1 ring-inset',
+                      style.badge,
+                    ]}
+                  >
+                    <span class:list={['h-1.5 w-1.5 rounded-full', style.dot]} />
+                    {course.category}
+                  </span>
+                  <span class="font-mono text-xs text-slate-500">{course.stats}</span>
+                </div>
+                <h3 class="mt-3.5 font-display text-xl font-bold text-slate-950">
+                  {course.title}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                  {course.description}
+                </p>
+              </div>
+              <div class="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-4">
+                <div class="flex flex-wrap gap-1.5">
+                  {course.stack.slice(0, 3).map((tech) => (
+                    <span class="rounded-md bg-paper-muted px-2 py-0.5 font-mono text-[11px] text-slate-600">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href={course.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-950 transition-colors hover:text-signal-dark"
+                >
+                  <span>{course.ctaLabel}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <!-- Compact Alumni Quotes -->
+    <div class="mt-14 grid gap-4 md:grid-cols-3">
+      {
+        TESTIMONIALS.map((item) => (
+          <figure class="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-paper-muted/70 p-5">
+            <blockquote class="text-sm leading-relaxed text-slate-700">
+              „{item.quote}”
+            </blockquote>
+            <figcaption class="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3">
+              <div>
+                <div class="text-xs font-bold text-slate-950">{item.author}</div>
+                <div class="text-[11px] text-slate-500">{item.role}</div>
+              </div>
+              <span class="rounded-md bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-signal-dark ring-1 ring-slate-200">
+                {item.course}
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

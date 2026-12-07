@@ -1,0 +1,75 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import YouTubeGallery from '@/components/YouTubeGallery';
+import { getYouTubeVideos } from '@/data/feeds';
+import { SITE } from '@/data/site';
+
+const videos = await getYouTubeVideos();
+---
+
+<Layout
+  title="YouTube — Najnowsze filmy | Przeprogramowani.pl"
+  description="Oglądaj najnowsze materiały wideo z kanału YouTube @Przeprogramowani: agenci AI, 10xDevs, architektura, TypeScript oraz rozmowy z ekspertami IT."
+  canonicalPath="/youtube"
+>
+  <!-- Page Header -->
+  <section class="relative overflow-hidden border-b border-slate-800/80 bg-grid-subtle py-16 sm:py-20">
+    <div
+      class="pointer-events-none absolute -top-24 left-1/4 h-80 w-96 rounded-full bg-brand/14 blur-[120px]"
+      aria-hidden="true"
+    />
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 font-mono text-xs text-slate-400">
+        <a href="/" class="transition hover:text-white">Strona główna</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-200" aria-current="page">YouTube</span>
+      </nav>
+
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 font-mono text-xs font-semibold text-brand">
+            Kanał @Przeprogramowani
+          </span>
+          <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+            Najnowsze filmy na YouTube
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+            Praktyczne nagrania z pracy z agentami AI (Claude Code, Cursor, Codex), fragmenty
+            programu <strong class="text-white">10xDevs</strong>, relacje z konferencji i szczere
+            rozmowy o nowoczesnej inżynierii oprogramowania.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={`${SITE.socials.youtube}?sub_confirmation=1`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-hover"
+          >
+            <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+            </svg>
+            <span>Subskrybuj kanał</span>
+          </a>
+          <a
+            href={SITE.socials.youtubeVideos}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white"
+          >
+            <span>Pełne archiwum YouTube</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Video Gallery -->
+  <section class="py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <YouTubeGallery client:load videos={videos} />
+    </div>
+  </section>
+</Layout>
