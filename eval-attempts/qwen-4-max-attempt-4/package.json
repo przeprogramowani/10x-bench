@@ -1,0 +1,30 @@
+{
+  "name": "przeprogramowani-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nowoczesna strona projektu Przeprogramowani.pl — Astro + React + Tailwind, gotowa do wdrożenia na Cloudflare Pages.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "refresh": "node scripts/fetch-content.mjs",
+    "deploy": "npm run build && wrangler pages deploy dist"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.0.0",
+    "@fontsource-variable/inter": "^5.0.0",
+    "@fontsource-variable/space-grotesk": "^5.0.0",
+    "astro": "^5.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "fast-xml-parser": "^5.0.0",
+    "tailwindcss": "^4.0.0",
+    "wrangler": "^4.0.0"
+  }
+}

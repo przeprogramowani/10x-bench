@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Brands from '../components/Brands.astro';
+import { FOUNDERS, SITE } from '../lib/site.ts';
+
+const pillars = [
+  {
+    title: 'Kursy i programy',
+    description:
+      '10xDevs, Opanuj Frontend: AI Edition i Opanuj TypeScript — kohortowe programy z mentorami, społecznością i projektem zaliczeniowym.',
+    href: '/kursy',
+    icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
+  },
+  {
+    title: 'Podcasty',
+    description:
+      'Opanuj.AI Podcast — najpopularniejszy techniczny podcast o LLM w Polsce — oraz rozmowy z gośćmi w Przeprogramowani ft. Gość.',
+    href: '/podcast',
+    icon: 'M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z',
+  },
+  {
+    title: 'YouTube i artykuły',
+    description:
+      'Darmowe materiały wideo, deep-dive’y techniczne i komentarze do wydarzeń z branży — szerszy kontekst zamiast nagłówków.',
+    href: '/youtube',
+    icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z',
+  },
+  {
+    title: 'Narzędzia open source',
+    description:
+      '10xBench.ai (benchmark modeli AI), 10xCLI i 10xRules.ai — narzędzia, które powstały z naszej codziennej pracy z AI.',
+    href: 'https://10xbench.ai',
+    icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
+  },
+];
+---
+
+<Base
+  title="O nas"
+  description="Przeprogramowani to miejsce, w którym programowanie spotyka się z rozwojem osobistym. Poznaj Przemka Smyrdka i Marcina Czarkowskiego oraz naszą misję."
+>
+  <section class="container-site py-16 sm:py-20">
+    <SectionHeading
+      eyebrow="O nas"
+      title="Łączymy świat programowania, biznesu i rozwoju"
+      lead="Przeprogramowani to miejsce, w którym programowanie spotyka się z rozwojem osobistym. Wierzymy, że najlepsi programiści to ci, którzy patrzą szerzej — na architekturę, na biznes, na ludzi i na siebie."
+      align="center"
+    />
+
+    <div class="mt-14 grid gap-8 md:grid-cols-2">
+      {
+        FOUNDERS.map((person) => (
+          <article class="card-surface flex flex-col items-center p-8 text-center">
+            <img
+              src={person.photo}
+              alt={person.name}
+              width="128"
+              height="128"
+              class="h-32 w-32 rounded-2xl object-cover ring-2 ring-brand-500/30"
+            />
+            <h2 class="mt-5 font-display text-xl font-bold text-white">{person.name}</h2>
+            <p class="mt-1 text-sm font-semibold text-brand-400">{person.role}</p>
+            <p class="mt-4 text-sm leading-relaxed text-slate-400">{person.bio}</p>
+            <a
+              href={person.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="focus-ring mt-5 inline-flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-brand-500/40 hover:text-brand-300"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.5V9h3.6v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7z" />
+              </svg>
+              LinkedIn
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-y border-white/5 bg-ink-900/30 py-16 sm:py-20">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="Misja"
+        title="Szersze spojrzenie na programowanie"
+        lead="Tworzymy treści, kursy i narzędzia, które pomagają programistom rozwijać się na wielu płaszczyznach — od technicznych deep-dive’ów po rozmowy o karierze i rozwoju."
+      />
+      <div class="mt-10 grid gap-6 sm:grid-cols-2">
+        {
+          pillars.map((pillar) => (
+            <a
+              href={pillar.href}
+              target={pillar.href.startsWith('http') ? '_blank' : undefined}
+              rel={pillar.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              class="card-surface focus-ring group flex gap-5 p-6 transition hover:border-brand-500/40 hover:bg-ink-850"
+            >
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={pillar.icon} />
+                </svg>
+              </span>
+              <span>
+                <h3 class="font-display text-lg font-semibold text-white transition group-hover:text-brand-300">
+                  {pillar.title}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-400">{pillar.description}</p>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Brands />
+
+  <section class="container-site py-16 text-center sm:py-20">
+    <h2 class="font-display text-3xl font-bold text-white">Chcesz nawiązać współpracę?</h2>
+    <p class="mx-auto mt-4 max-w-xl text-slate-400">
+      Pracujemy z firmami takimi jak Huuuge Games, SmartRecruiters, Autodesk czy Callstack.
+      Napisz do nas — porozmawiajmy o warsztatach, szkoleniach i treściach.
+    </p>
+    <a
+      href={`mailto:${SITE.email}`}
+      class="focus-ring mt-8 inline-flex rounded-xl bg-brand-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/30 transition hover:bg-brand-600"
+    >
+      {SITE.email}
+    </a>
+  </section>
+</Base>

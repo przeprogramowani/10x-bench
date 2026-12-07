@@ -1,0 +1,90 @@
+---
+import { NAV_ITEMS, SITE } from '../data/site';
+import MobileNav from './MobileNav';
+
+interface Props {
+  currentPath: string;
+  dark?: boolean;
+}
+
+const { currentPath, dark = false } = Astro.props;
+---
+
+<header
+  class:list={[
+    'sticky top-0 z-40 border-b backdrop-blur-md transition-colors',
+    dark
+      ? 'border-white/10 bg-obsidian/90 text-white'
+      : 'border-slate-200/80 bg-paper/90 text-ink',
+  ]}
+>
+  <div class="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <a href="/" class="group inline-flex items-center gap-2.5 focus:outline-none">
+      <span
+        class:list={[
+          'inline-flex h-9 w-9 items-center justify-center rounded-xl font-mono text-sm font-bold tracking-tight transition-transform duration-200 group-hover:scale-105',
+          dark
+            ? 'bg-signal/15 text-signal ring-1 ring-signal/35'
+            : 'bg-obsidian text-signal shadow-sm',
+        ]}
+        aria-hidden="true"
+      >
+        &lt;/&gt;
+      </span>
+      <div class="flex flex-col leading-none">
+        <span class="font-display text-base font-bold tracking-tight">
+          {SITE.name}
+        </span>
+        <span
+          class:list={[
+            'mt-0.5 font-mono text-[10px] uppercase tracking-widest',
+            dark ? 'text-slate-400' : 'text-slate-500',
+          ]}
+        >
+          .pl
+        </span>
+      </div>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Nawigacja główna">
+      {
+        NAV_ITEMS.map((item) => {
+          const isActive =
+            item.href !== '/#kursy' &&
+            (currentPath === item.href || currentPath.startsWith(`${item.href}/`));
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+                dark
+                  ? isActive
+                    ? 'bg-white/12 text-white'
+                    : 'text-slate-300 hover:bg-white/6 hover:text-white'
+                  : isActive
+                    ? 'bg-slate-900/6 text-slate-950 font-semibold'
+                    : 'text-slate-600 hover:bg-slate-900/5 hover:text-slate-950',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="https://10xdevs.pl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden items-center gap-2 rounded-xl bg-signal px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-signal/25 transition-all hover:bg-signal-dark hover:shadow-md hover:shadow-signal/30 md:inline-flex"
+      >
+        <span class="inline-block h-1.5 w-1.5 rounded-full bg-white/90 animate-pulse" aria-hidden="true"></span>
+        <span>10xDevs 5.0</span>
+      </a>
+
+      <MobileNav client:load items={NAV_ITEMS} currentPath={currentPath} dark={dark} />
+    </div>
+  </div>
+</header>

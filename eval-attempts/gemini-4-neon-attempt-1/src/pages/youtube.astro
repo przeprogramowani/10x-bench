@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import YouTubeGallery from '../components/YouTubeGallery';
+import { YOUTUBE_CHANNEL, YOUTUBE_VIDEOS, getYouTubeThumb, getYouTubeWatchUrl } from '../data/youtube';
+
+const spotlight = YOUTUBE_VIDEOS[0];
+---
+
+<BaseLayout
+  title="YouTube — Przeprogramowani | Ostatnie filmy o AI, 10xDevs i programowaniu"
+  description="Najnowsze filmy z kanału YouTube @Przeprogramowani — agenci AI, workflow 10xDevs, architektura, code review i nowoczesna inżynieria oprogramowania."
+>
+  {/* Page Header with Spotlight Video */}
+  <section class="relative overflow-hidden bg-[#0B0E14] text-[#FAF9F6] bg-tech-grid-dark">
+    <div
+      class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full opacity-20 blur-[120px]"
+      style="background: radial-gradient(circle, #FF5A1F 0%, rgba(255,90,31,0) 70%);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8">
+      <nav aria-label="Breadcrumb" class="font-mono text-xs text-slate-400">
+        <a href="/" class="transition-colors hover:text-white">Strona główna</a>
+        <span class="mx-2 text-slate-600">/</span>
+        <span class="text-[#FF8A5B]">YouTube</span>
+      </nav>
+
+      <div class="mt-6 grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#FF8A5B]">
+            Kanał {YOUTUBE_CHANNEL.handle}
+          </p>
+          <h1 class="mt-2 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+            Ostatnie filmy na YouTube
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-slate-300">
+            {YOUTUBE_CHANNEL.tagline}. Analizy narzędzi AI, fragmenty 10xDevs, wywiady z ekspertami oraz konkretne case studies z codziennej pracy nad kodem.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              href={YOUTUBE_CHANNEL.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl bg-[#FF5A1F] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#E04710]"
+            >
+              <span>Subskrybuj kanał na YouTube</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={YOUTUBE_CHANNEL.videosUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              <span>Pełna lista filmów</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Featured Latest Video */}
+        <div class="lg:col-span-6">
+          <a
+            href={getYouTubeWatchUrl(spotlight.id)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group block overflow-hidden rounded-2xl border border-white/15 bg-[#131822] shadow-2xl"
+          >
+            <div class="relative aspect-video w-full overflow-hidden">
+              <img
+                src={getYouTubeThumb(spotlight.id)}
+                alt={spotlight.title}
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+              <span class="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#FF5A1F] px-3 py-1 font-mono text-[11px] font-semibold text-white">
+                Najnowszy film · {spotlight.publishedLabel}
+              </span>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#0B0E14] shadow-xl transition-transform duration-200 group-hover:scale-110">
+                  <svg class="ml-0.5 h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="6 4 20 12 6 20 6 4" />
+                  </svg>
+                </span>
+              </div>
+              <div class="absolute bottom-3.5 left-4 right-4">
+                <p class="font-display text-sm font-bold text-white sm:text-base">
+                  {spotlight.title}
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Interactive Video Archive */}
+  <section class="bg-[#FAF9F6] py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#FF5A1F]">
+            Biblioteka wideo
+          </p>
+          <h2 class="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#0B0E14] sm:text-3xl">
+            Przeglądaj i odtwarzaj materiały
+          </h2>
+        </div>
+        <p class="font-mono text-xs text-slate-500">
+          Kliknij dowolny film, aby odtworzyć go bezpośrednio na stronie
+        </p>
+      </div>
+
+      <YouTubeGallery client:load />
+    </div>
+  </section>
+</BaseLayout>

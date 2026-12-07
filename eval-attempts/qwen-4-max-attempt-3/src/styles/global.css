@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+
+  --color-night-950: #07070f;
+  --color-night-900: #0b0b16;
+  --color-night-800: #121220;
+  --color-night-700: #1b1b2e;
+  --color-night-600: #262640;
+
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+
+  --color-glow-400: #e879f9;
+  --color-glow-500: #d946ef;
+
+  --animate-fade-up: fade-up 0.7s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-night-950 font-sans text-slate-300 antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand-500/40 text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-400;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-2xl bg-night-900/80 ring-1 ring-white/10 backdrop-blur-sm;
+  }
+
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-1 hover:ring-brand-500/50 hover:shadow-[0_8px_40px_-12px_rgba(139,92,246,0.35)];
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-brand-600 to-glow-500 text-white shadow-lg shadow-brand-600/30 hover:brightness-110 hover:shadow-brand-500/40;
+  }
+
+  .btn-ghost {
+    @apply btn bg-white/5 text-slate-200 ring-1 ring-white/15 hover:bg-white/10 hover:text-white;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold tracking-[0.2em] text-brand-400 uppercase;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-300 via-brand-400 to-glow-400 bg-clip-text text-transparent;
+  }
+
+  .link-underline {
+    @apply underline decoration-brand-500/50 decoration-2 underline-offset-4 transition hover:decoration-brand-400;
+  }
+}
+
+/* Subtelna siatka w hero */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+}

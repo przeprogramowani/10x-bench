@@ -1,0 +1,64 @@
+$ npm ci --no-audit --no-fundnpm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 299 packages in 4s
+npm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   workerd@1.20261201.1 (postinstall: node install.js)
+npm warn install-scripts   workerd@1.20261203.1 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0]$ npm run build
+> przeprogramowani-pl@1.0.0 build
+> astro build
+
+22:18:37 [@astrojs/cloudflare] Enabling compile-time image optimization. Images will be pre-optimized at build time.
+22:18:37 [@astrojs/cloudflare] Enabling sessions with Cloudflare KV with the "SESSION" KV binding.
+22:18:37 [types] Generated 84ms
+22:18:37 [build] output: "static"
+22:18:37 [build] mode: "static"
+22:18:37 [build] directory: /private/var/folders/6b/ksxb7zsj41g2rv611f9b94gm0000gn/T/10xbench-deploy-8FPGGD/site/dist/
+22:18:37 [build] adapter: @astrojs/cloudflare
+22:18:37 [build] Collecting build info...
+22:18:37 [build] ✓ Completed in 113ms.
+22:18:37 [build] Building static entrypoints...
+22:18:37 [WARN] [vite] [plugin @tailwindcss/vite:generate:build] [SOURCEMAP_BROKEN] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help: https://rolldown.rs/guide/troubleshooting#warning-sourcemap-is-likely-to-be-incorrect
+
+22:18:37 [vite] ✓ built in 244ms
+22:18:37 [vite] ✓ built in 116ms
+22:18:37 [build] Rearranging server assets...
+Default inspector port 9229 not available, using 9236 instead
+
+
+ generating static routes 
+22:18:38   ├─ /o-nas/index.html (+13ms) 
+22:18:38   ├─ /podcast/index.html (+296ms) 
+22:18:38   ├─ /youtube/index.html (+182ms) 
+22:18:38   ├─ /index.html (+77ms) 
+22:18:38 ✓ Completed in 985ms.
+
+22:18:38 [build] ✓ Completed in 1.39s.
+22:18:38 [@astrojs/cloudflare] Injected immutable Cache-Control for /_astro/* into _headers.
+22:18:38 [build] 4 page(s) built in 1.50s
+22:18:38 [build] Complete!
+[exit 0]$ "/var/folders/6b/ksxb7zsj41g2rv611f9b94gm0000gn/T/10xbench-wrangler-4.146.0/node_modules/.bin/wrangler" deploy --dry-run --outdir "/var/folders/6b/ksxb7zsj41g2rv611f9b94gm0000gn/T/10xbench-deploy-8FPGGD/out"
+ ⛅️ wrangler 4.146.0 (update available 4.171.1)
+───────────────────────────────────────────────
+Using redirected Wrangler configuration.
+ - Configuration being used: "dist/client/wrangler.json"
+ - Original user's configuration: "wrangler.jsonc"
+ - Deploy configuration file: ".wrangler/deploy/config.json"
+▲ [WARNING] Processing dist/client/wrangler.json configuration:
+
+    - Unexpected fields found in top-level field: "realtimekit","oidc_tokens"
+
+
+There is a newer version of Wrangler available (current: 4.146.0, latest: 4.171.1). Try upgrading, as it might support this configuration option.
+✨ Read 28 files from the assets directory /private/var/folders/6b/ksxb7zsj41g2rv611f9b94gm0000gn/T/10xbench-deploy-8FPGGD/site/dist/client
+Total Upload: 0.34 KiB / gzip: 0.24 KiB
+Your Worker has access to the following bindings:
+Binding             Resource          
+env.SESSION         KV Namespace      
+
+--dry-run: exiting now.
+[exit 0]

@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PodcastBrowser from '../components/PodcastBrowser';
+import { PODCAST_SERIES } from '../data/podcasts';
+import { SOCIAL_LINKS } from '../data/site';
+
+const shows = Object.values(PODCAST_SERIES);
+---
+
+<BaseLayout
+  title="Podcast — Przeprogramowani | Opanuj.AI Podcast i Przeprogramowani ft. Gość"
+  description="Słuchaj najnowszych odcinków Opanuj.AI Podcast oraz Przeprogramowani ft. Gość — rozmowy o AI-Native engineering, LLM, architekturze i karierze w IT."
+>
+  {/* Page Header */}
+  <section class="relative overflow-hidden bg-[#0B0E14] text-[#FAF9F6] bg-tech-grid-dark">
+    <div
+      class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full opacity-20 blur-[120px]"
+      style="background: radial-gradient(circle, #FF5A1F 0%, rgba(255,90,31,0) 70%);"
+      aria-hidden="true"
+    ></div>
+    <div class="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8">
+      <nav aria-label="Breadcrumb" class="font-mono text-xs text-slate-400">
+        <a href="/" class="transition-colors hover:text-white">Strona główna</a>
+        <span class="mx-2 text-slate-600">/</span>
+        <span class="text-[#FF8A5B]">Podcast</span>
+      </nav>
+
+      <h1 class="mt-5 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+        Podcasty o technologii, AI i programowaniu
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        Dwie autorskie audycje — <strong class="text-white">Opanuj.AI Podcast</strong> oraz <strong class="text-white">Przeprogramowani ft. Gość</strong>. Ponad 7 800 słuchaczy na Spotify i Apple Podcasts.
+      </p>
+
+      {/* Platform pills */}
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a
+          href={SOCIAL_LINKS.spotifyOpanujAI}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl bg-[#FF5A1F] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#E04710]"
+        >
+          <span>Spotify · Opanuj.AI</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={SOCIAL_LINKS.spotifyMain}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+        >
+          <span>Spotify · Przeprogramowani</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={SOCIAL_LINKS.applePodcasts}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+        >
+          <span>Apple Podcasts</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* Two Shows Overview */}
+  <section class="border-b border-[#E5E2D9] bg-[#F2F0E9]/65 py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 lg:grid-cols-2">
+        {shows.map((show) => (
+          <div class="flex flex-col gap-5 rounded-2xl border border-[#E5E2D9] bg-white p-6 shadow-sm sm:flex-row sm:items-center">
+            <img
+              src={show.cover}
+              alt={show.name}
+              class="h-28 w-28 shrink-0 rounded-2xl border border-[#E5E2D9] object-cover"
+            />
+            <div>
+              <span class="font-mono text-xs font-semibold text-[#FF5A1F]">
+                {show.listeners}
+              </span>
+              <h2 class="mt-1 font-display text-xl font-bold text-[#0B0E14]">
+                {show.name}
+              </h2>
+              <p class="mt-2 text-sm leading-relaxed text-[#4B5563]">
+                {show.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Interactive Episodes Browser */}
+  <section class="bg-[#FAF9F6] py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#FF5A1F]">
+          Archiwum najnowszych nagrań
+        </p>
+        <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-[#0B0E14] sm:text-3xl">
+          Ostatnie odcinki
+        </h2>
+      </div>
+
+      <PodcastBrowser client:load />
+    </div>
+  </section>
+</BaseLayout>

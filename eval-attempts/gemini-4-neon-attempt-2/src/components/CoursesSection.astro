@@ -1,0 +1,157 @@
+---
+import { COURSES } from '../data/site';
+
+const accentStyles = {
+  ai: {
+    border: 'border-ai/35 hover:border-ai/60',
+    badge: 'border-ai/30 bg-ai/10 text-ai',
+    dot: 'bg-ai',
+    cta: 'bg-ai text-zinc-950 hover:bg-sky-300 shadow-lg shadow-ai/20',
+    glow: 'from-ai/15 via-transparent to-transparent',
+  },
+  brand: {
+    border: 'border-white/10 hover:border-brand/50',
+    badge: 'border-brand/30 bg-brand/10 text-brand-hover',
+    dot: 'bg-brand',
+    cta: 'bg-white/10 text-white hover:bg-brand border border-white/10 hover:border-brand',
+    glow: 'from-brand/10 via-transparent to-transparent',
+  },
+  typescript: {
+    border: 'border-white/10 hover:border-indigo-400/50',
+    badge: 'border-indigo-400/30 bg-indigo-500/10 text-indigo-300',
+    dot: 'bg-indigo-400',
+    cta: 'bg-white/10 text-white hover:bg-indigo-500 border border-white/10 hover:border-indigo-500',
+    glow: 'from-indigo-500/10 via-transparent to-transparent',
+  },
+} as const;
+---
+
+<section id="kursy" class="relative py-20 sm:py-28">
+  <div class="mx-auto max-w-screen-xl px-4 sm:px-6">
+    <!-- Section Header -->
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+          Programy edukacyjne
+        </p>
+        <h2 class="mt-3 font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          Edukacja technologiczna na poziomie produkcyjnym
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
+          Praktyczne programy stworzone przez inżynierów z doświadczeniem w globalnych firmach
+          produktowych — od nowoczesnego Frontendu i TypeScriptu po AI-Native Software Engineering.
+        </p>
+      </div>
+
+      <a
+        href="https://opanuj.ai"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-white/20 hover:bg-white/10 hover:text-white md:self-auto"
+      >
+        <span>Darmowe materiały i 10xFoundations</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <!-- Courses Grid -->
+    <div class="mt-12 grid gap-6 lg:grid-cols-3">
+      {
+        COURSES.map((course) => {
+          const style = accentStyles[course.accent];
+          return (
+            <article
+              class:list={[
+                'group relative flex flex-col overflow-hidden rounded-3xl border bg-surface p-7 transition duration-300 hover:-translate-y-1 sm:p-8',
+                style.border,
+              ]}
+            >
+              <!-- Subtle top gradient wash -->
+              <div
+                aria-hidden="true"
+                class={`pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b ${style.glow}`}
+              />
+
+              <div class="relative flex flex-1 flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span
+                    class={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-semibold ${style.badge}`}
+                  >
+                    <span class={`h-1.5 w-1.5 rounded-full ${style.dot}`} aria-hidden="true" />
+                    {course.badge}
+                  </span>
+                  <span class="whitespace-nowrap font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                    {course.category}
+                  </span>
+                </div>
+
+                <h3 class="mt-6 font-heading text-2xl font-extrabold tracking-tight text-white">
+                  {course.title}
+                </h3>
+                <p class="mt-1.5 text-sm font-medium text-zinc-300">{course.subtitle}</p>
+
+                <p class="mt-4 text-sm leading-relaxed text-zinc-400">{course.description}</p>
+
+                <!-- Highlights -->
+                <ul class="mt-6 space-y-2.5 text-sm text-zinc-300">
+                  {course.highlights.map((point) => (
+                    <li class="flex items-start gap-2.5">
+                      <svg
+                        class="mt-1 h-4 w-4 shrink-0 text-emerald-400"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                      <span class="leading-snug">{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <!-- Tech Stack Pills -->
+                <div class="mt-6 flex flex-wrap gap-1.5 pb-8">
+                  {course.techStack.map((tag) => (
+                    <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-zinc-300">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <!-- Footer CTA -->
+                <div class="mt-auto border-t border-white/10 pt-6">
+                  <p class="mb-4 font-mono text-xs text-zinc-400">{course.stats}</p>
+                  <a
+                    href={course.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition ${style.cta}`}
+                  >
+                    <span>{course.ctaLabel}</span>
+                    <svg
+                      class="h-4 w-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import BrandsStrip from '../components/BrandsStrip.astro';
+
+const founders = [
+  {
+    name: 'Przemek Smyrdek',
+    role: 'Co-founder, Przeprogramowani',
+    photo: '/img/przemek.webp',
+    bio: 'Autor programów edukacyjnych, kursów i podcastów. Lead Engineer i Manager w DAZN i Cabify. Full-stack developer (.NET/C#, Java, Node.js, Angular, TypeScript). Prelegent na 4Developers, ReactiveConf i InfoShare. Kontrybutor Open Source (CursorLens, openapi-typescript).',
+    linkedin: 'https://www.linkedin.com/in/psmyrdek/',
+  },
+  {
+    name: 'Marcin Czarkowski',
+    role: 'Co-founder, Przeprogramowani',
+    photo: '/img/marcin.webp',
+    bio: 'Lead techniczny Platformy Frontendowej w SmartRecruiters z ponad 10-letnim doświadczeniem. Entuzjasta neurobiologii, tworzący materiały edukacyjne w oparciu o badania nad uczeniem się. Twórca Opanuj AI Podcast — najpopularniejszego technicznego podcastu o LLM w Polsce. Specjalista TypeScript, React, Node.js.',
+    linkedin: 'https://www.linkedin.com/in/mkczarkowski/',
+  },
+];
+
+const stats = [
+  { value: '7 lat', label: 'na rynku edukacji technologicznej' },
+  { value: '8100+', label: 'absolwentów programu 10xDevs' },
+  { value: '7800+', label: 'słuchaczy naszych podcastów' },
+  { value: '15 000+', label: 'programistów w społeczności' },
+];
+
+const values = [
+  {
+    title: 'Szersze spojrzenie',
+    description:
+      'Najlepsi programiści patrzą szerzej — na architekturę, na biznes, na ludzi i na siebie. Uczymy właśnie takiego myślenia.',
+    icon: 'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z M12 9.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z',
+  },
+  {
+    title: 'Praktyka ponad teorię',
+    description:
+      'Każdy program opieramy na realnych projektach produkcyjnych, ćwiczeniach i code review — nie na slajdach.',
+    icon: 'M8 6l-6 6 6 6 M16 6l6 6-6 6',
+  },
+  {
+    title: 'Rzetelność w epoce AI',
+    description:
+      'Nie kolorujemy rzeczywistości. Oceniamy możliwości AI na chłodno — z szansami i ryzykami, jakie niesie ta technologia.',
+    icon: 'M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z M9 12l2 2 4-4',
+  },
+];
+---
+
+<Base
+  title="O nas — Przeprogramowani"
+  description="Przeprogramowani to Przemek Smyrdek i Marcin Czarkowski — łączymy świat programowania, biznesu i rozwoju. Poznaj naszą misję i działalność edukacyjną."
+>
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-32 left-1/2 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-brand-600/15 blur-3xl" aria-hidden="true"></div>
+    <div class="container-page relative py-16 sm:py-20">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brand-400">O nas</p>
+      <h1 class="mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+        Łączymy świat programowania, biznesu i rozwoju
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-400">
+        Przeprogramowani to miejsce, w którym programowanie spotyka się z rozwojem
+        osobistym. Tworzymy treści, kursy i narzędzia, które pomagają programistom
+        rozwijać się na wielu płaszczyznach — od technicznych deep-dive'ów po
+        rozmowy o karierze.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-page pb-16" aria-labelledby="founders-heading">
+    <h2 id="founders-heading" class="sr-only">Założyciele</h2>
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        founders.map((founder) => (
+          <article class="card-surface flex flex-col gap-5 p-6 sm:flex-row sm:p-8">
+            <img
+              src={founder.photo}
+              alt={founder.name}
+              loading="lazy"
+              decoding="async"
+              class="h-28 w-28 shrink-0 rounded-2xl border border-white/10 object-cover"
+            />
+            <div>
+              <h3 class="font-display text-xl font-semibold text-white">{founder.name}</h3>
+              <p class="mt-0.5 text-sm font-medium text-brand-300">{founder.role}</p>
+              <p class="mt-3 text-sm leading-relaxed text-slate-400">{founder.bio}</p>
+              <a
+                href={founder.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="focus-ring mt-4 inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:border-brand-500/50"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.09h4.56V23H.22V8.09zM8.34 8.09h4.37v2.04h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v8.33h-4.55v-7.38c0-1.76-.03-4.03-2.46-4.03-2.46 0-2.84 1.92-2.84 3.9V23H8.34V8.09z" />
+                </svg>
+                LinkedIn
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-y border-white/5 bg-ink-900/60 py-14" aria-label="Nasze liczby">
+    <div class="container-page grid grid-cols-2 gap-8 lg:grid-cols-4">
+      {
+        stats.map((stat) => (
+          <div class="text-center">
+            <p class="font-display text-3xl font-bold text-gradient sm:text-4xl">{stat.value}</p>
+            <p class="mt-2 text-sm text-slate-400">{stat.label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-page py-16 sm:py-20" aria-labelledby="values-heading">
+    <SectionHeading
+      eyebrow="Nasze wartości"
+      title="Jak podchodzimy do edukacji"
+      description="Wierzymy, że najlepsi programiści to ci, którzy patrzą szerzej. Dlatego nasze programy łączą technologię z procesem, biznesem i ludźmi."
+    />
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        values.map((value) => (
+          <article class="card-surface p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d={value.icon} stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3 class="mt-4 font-display text-lg font-semibold text-white">{value.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">{value.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <BrandsStrip />
+
+  <section class="container-page py-16 text-center sm:py-20" aria-labelledby="contact-heading">
+    <h2 id="contact-heading" class="font-display text-3xl font-bold text-white">
+      Chcesz nawiązać współpracę?
+    </h2>
+    <p class="mx-auto mt-3 max-w-xl text-slate-400">
+      Szkolenia dla zespołów, warsztaty AI, partnerstwa i prelekcje — napisz do nas,
+      odpowiadamy szybko.
+    </p>
+    <a
+      href="mailto:kontakt@przeprogramowani.pl"
+      class="focus-ring mt-7 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 px-7 py-3.5 text-base font-semibold text-white shadow-xl shadow-brand-600/30 transition hover:brightness-110"
+    >
+      kontakt@przeprogramowani.pl
+    </a>
+  </section>
+</Base>

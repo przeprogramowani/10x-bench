@@ -1,0 +1,69 @@
+---
+import { SOCIAL_LINKS } from '../data/site';
+---
+
+<section class="bg-[#FAF9F6] py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0B0E14] p-8 text-[#FAF9F6] shadow-xl bg-tech-grid-dark sm:p-12">
+      <div
+        class="pointer-events-none absolute -right-20 -bottom-24 h-72 w-72 rounded-full opacity-25 blur-[100px]"
+        style="background: radial-gradient(circle, #FF5A1F 0%, rgba(255,90,31,0) 70%);"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#FF8A5B]">
+            Przeprogramowany Newsletter · Format 3-2-1
+          </p>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Co piątek konkretna dawka wiedzy dla programisty
+          </h2>
+          <p class="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            Bez spamu i bez lania wody. Raz w tygodniu dzielimy się sprawdzonymi linkami, narzędziami AI oraz materiałami rozwojowymi, które sami przetestowaliśmy.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-4">
+            <a
+              href={SOCIAL_LINKS.substack}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl bg-[#FF5A1F] px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#E04710]"
+            >
+              <span>Zapisz się za darmo na Substack</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/o-nas"
+              class="inline-flex items-center gap-2 text-sm font-medium text-slate-300 transition-colors hover:text-white"
+            >
+              <span>Poznaj autorów projektu</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 lg:col-span-5">
+          <div class="rounded-2xl border border-white/10 bg-[#131822]/90 p-5 text-center">
+            <div class="font-display text-4xl font-extrabold text-[#FF5A1F]">3</div>
+            <p class="mt-2 text-xs font-medium leading-snug text-slate-300">
+              rekomendacje techniczne
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-[#131822]/90 p-5 text-center">
+            <div class="font-display text-4xl font-extrabold text-white">2</div>
+            <p class="mt-2 text-xs font-medium leading-snug text-slate-300">
+              rekomendacje rozwojowe
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-[#131822]/90 p-5 text-center">
+            <div class="font-display text-4xl font-extrabold text-white">1</div>
+            <p class="mt-2 text-xs font-medium leading-snug text-slate-300">
+              bonus niespodzianka
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

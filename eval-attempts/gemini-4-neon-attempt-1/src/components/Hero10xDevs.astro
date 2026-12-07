@@ -1,0 +1,153 @@
+---
+import { HERO_10XDEVS } from '../data/courses';
+import { TRUSTED_COMPANIES } from '../data/site';
+---
+
+<section class="relative overflow-hidden bg-[#0B0E14] text-[#FAF9F6] bg-tech-grid-dark">
+  {/* Refined architectural ambient glow */}
+  <div
+    class="pointer-events-none absolute -right-32 -top-32 h-[520px] w-[520px] rounded-full opacity-25 blur-[130px]"
+    style="background: radial-gradient(circle, #FF5A1F 0%, rgba(255,90,31,0) 70%);"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute -left-24 bottom-0 h-[360px] w-[360px] rounded-full opacity-15 blur-[120px]"
+    style="background: radial-gradient(circle, #2563EB 0%, rgba(37,99,235,0) 70%);"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20">
+    <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
+      {/* Left column: 10xDevs Flagship Copy & CTAs */}
+      <div class="lg:col-span-7">
+        <div class="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-sm">
+          <span class="h-2 w-2 rounded-full bg-[#FF5A1F] animate-live-dot" aria-hidden="true"></span>
+          <span class="font-mono tracking-tight">{HERO_10XDEVS.statusPill}</span>
+        </div>
+
+        <p class="mt-6 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#FF8A5B]">
+          {HERO_10XDEVS.eyebrow}
+        </p>
+
+        <h1 class="mt-3 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+          <span class="text-[#FF5A1F]">{HERO_10XDEVS.title}</span>
+          <span class="block mt-1.5 text-[#FAF9F6]">{HERO_10XDEVS.headline}</span>
+        </h1>
+
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          {HERO_10XDEVS.description}
+        </p>
+
+        {/* CTAs */}
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a
+            href={HERO_10XDEVS.ctaPrimary.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#FF5A1F]/20 transition-all hover:bg-[#E04710] hover:-translate-y-0.5 sm:text-base"
+          >
+            <span>{HERO_10XDEVS.ctaPrimary.label}</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+            </svg>
+          </a>
+          <a
+            href={HERO_10XDEVS.ctaSecondary.href}
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-slate-100 transition-colors hover:border-white/30 hover:bg-white/[0.08] sm:text-base"
+          >
+            <span>{HERO_10XDEVS.ctaSecondary.label}</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14" /><path d="m19 12-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+
+        {/* Key Proof Stats */}
+        <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-8 sm:gap-6">
+          {HERO_10XDEVS.stats.map((stat) => (
+            <div>
+              <dt class="text-xs font-medium text-slate-400 sm:text-sm">{stat.label}</dt>
+              <dd class="mt-1 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      {/* Right column: 10xWorkflow Architectural Spec Card */}
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border border-white/12 bg-[#131822]/90 p-6 shadow-2xl backdrop-blur-sm sm:p-7">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div class="flex items-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#FF5A1F]" aria-hidden="true"></span>
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-200">
+                10xWorkflow · Program 5.0
+              </span>
+            </div>
+            <span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[11px] text-slate-400">
+              10xdevs.pl
+            </span>
+          </div>
+
+          <div class="mt-5 space-y-4">
+            {HERO_10XDEVS.pillars.map((pillar) => (
+              <div class="rounded-xl border border-white/8 bg-white/[0.025] p-4 transition-colors hover:border-white/15">
+                <div class="flex items-start gap-3">
+                  <span class="mt-0.5 font-mono text-xs font-bold text-[#FF8A5B]">
+                    {pillar.code}
+                  </span>
+                  <div>
+                    <h2 class="font-display text-sm font-semibold text-white">
+                      {pillar.title}
+                    </h2>
+                    <p class="mt-1 text-xs leading-relaxed text-slate-400">
+                      {pillar.detail}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Terminal snippet */}
+          <div class="mt-5 rounded-xl border border-white/10 bg-[#0B0E14] px-4 py-3 font-mono text-xs text-slate-300">
+            <div class="flex items-center justify-between text-[11px] text-slate-500">
+              <span>10xCLI · Open Source</span>
+              <span>Claude · Cursor · Codex</span>
+            </div>
+            <div class="mt-1.5 flex items-center gap-2 overflow-x-auto whitespace-nowrap">
+              <span class="text-[#FF5A1F]">$</span>
+              <code class="text-slate-100">npm i -g @przeprogramowani/10x-cli</code>
+            </div>
+          </div>
+
+          {/* Mini Graduate Quote */}
+          <blockquote class="mt-5 border-t border-white/10 pt-4">
+            <p class="text-xs italic leading-relaxed text-slate-300">
+              „{HERO_10XDEVS.testimonials[0].quote}”
+            </p>
+            <footer class="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+              <span class="font-medium text-slate-200">{HERO_10XDEVS.testimonials[0].author}</span>
+              <span>{HERO_10XDEVS.testimonials[0].role}</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+
+    {/* Trusted Companies Strip */}
+    <div class="mt-14 border-t border-white/10 pt-8">
+      <p class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-400">
+        Zaufali nam programiści i zespoły z:
+      </p>
+      <div class="mt-4 flex flex-wrap items-center gap-x-7 gap-y-3">
+        {TRUSTED_COMPANIES.map((company) => (
+          <span class="font-display text-sm font-semibold tracking-tight text-slate-400 transition-colors hover:text-slate-200">
+            {company}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

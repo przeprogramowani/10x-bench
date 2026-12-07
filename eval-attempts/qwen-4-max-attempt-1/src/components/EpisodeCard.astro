@@ -1,0 +1,67 @@
+---
+import type { Episode } from '../lib/rss';
+import { formatDate, formatDuration } from '../lib/format';
+
+interface Props {
+  episode: Episode;
+  showName?: string;
+}
+
+const { episode, showName } = Astro.props;
+const duration = formatDuration(episode.duration);
+---
+
+<article class="card-surface group flex gap-4 p-4 transition hover:border-brand-500/40 sm:gap-5 sm:p-5">
+  <img
+    src={episode.image ?? '/img/podcast-przeprogramowani.jpg'}
+    alt=""
+    loading="lazy"
+    decoding="async"
+    class="h-20 w-20 shrink-0 rounded-xl object-cover sm:h-24 sm:w-24"
+  />
+  <div class="min-w-0 flex-1">
+    {
+      showName && (
+        <p class="mb-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-400">
+          {showName}
+        </p>
+      )
+    }
+    <h3 class="line-clamp-2 font-display text-base font-semibold leading-snug text-white">
+      <a
+        href={episode.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="focus-ring rounded transition group-hover:text-brand-300"
+      >
+        {episode.title}
+      </a>
+    </h3>
+    <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-400">
+      {episode.description}
+    </p>
+    <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+      <time datetime={episode.published}>{formatDate(episode.published)}</time>
+      {
+        duration && (
+          <span class="inline-flex items-center gap-1 font-mono">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.4" />
+              <path d="M8 4.8V8l2.2 1.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+            {duration}
+          </span>
+        )
+      }
+      <a
+        href={episode.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="focus-ring ml-auto inline-flex items-center gap-1 rounded font-semibold text-accent-400 hover:text-accent-300"
+      >
+        Słuchaj
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</article>

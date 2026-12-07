@@ -1,0 +1,27 @@
+---
+import { BRANDS } from '../data/site';
+
+const loop = [...BRANDS, ...BRANDS];
+---
+
+<section class="border-y border-white/5 bg-night-900/40 py-10" aria-label="Firmy, które nam zaufały">
+  <div class="container-px">
+    <p class="eyebrow text-center text-zinc-500">
+      Zaufali nam · 7 lat na rynku edukacji technologicznej
+    </p>
+  </div>
+  <div class="mask-fade-x mt-7 overflow-hidden">
+    <div class="animate-marquee flex w-max items-center gap-14 pr-14">
+      {
+        loop.map((brand, i) => (
+          <span
+            class="whitespace-nowrap font-display text-lg font-semibold text-zinc-600 transition-colors hover:text-zinc-300"
+            aria-hidden={i >= BRANDS.length ? 'true' : undefined}
+          >
+            {brand}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</section>

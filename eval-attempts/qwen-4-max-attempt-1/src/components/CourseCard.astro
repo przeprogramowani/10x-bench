@@ -1,0 +1,85 @@
+---
+interface Props {
+  tag: string;
+  tagClass?: string;
+  title: string;
+  description: string;
+  highlights: string[];
+  href: string;
+  cta: string;
+  image: string;
+  imageAlt: string;
+  featured?: boolean;
+}
+
+const {
+  tag,
+  tagClass = 'bg-brand-500/15 text-brand-300 border-brand-500/30',
+  title,
+  description,
+  highlights,
+  href,
+  cta,
+  image,
+  imageAlt,
+  featured = false,
+} = Astro.props;
+---
+
+<article
+  class:list={[
+    'card-surface group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-600/10',
+    featured && 'border-brand-500/40 ring-1 ring-brand-500/30',
+  ]}
+>
+  <div class="relative aspect-[16/9] overflow-hidden">
+    <img
+      src={image}
+      alt={imageAlt}
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+    />
+    <span
+      class:list={[
+        'absolute left-3 top-3 rounded-full border px-3 py-1 text-xs font-semibold backdrop-blur-sm',
+        tagClass,
+      ]}
+    >
+      {tag}
+    </span>
+  </div>
+
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="font-display text-xl font-semibold text-white">{title}</h3>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">{description}</p>
+
+    <ul class="mt-4 space-y-2">
+      {
+        highlights.map((item) => (
+          <li class="flex items-start gap-2 text-sm text-slate-300">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent-400" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8.5l3.5 3.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class:list={[
+        'focus-ring mt-6 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition',
+        featured
+          ? 'bg-gradient-to-r from-brand-600 to-brand-500 text-white shadow-lg shadow-brand-600/25 hover:brightness-110'
+          : 'border border-white/15 bg-white/5 text-white hover:border-brand-500/50 hover:bg-brand-500/10',
+      ]}
+    >
+      {cta}
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 — Nie znaleziono strony | Przeprogramowani"
+  description="Strona, której szukasz, nie została znaleziona."
+>
+  <section class="flex min-h-[65vh] items-center justify-center bg-[#FAF9F6] px-4 py-20">
+    <div class="max-w-md text-center">
+      <p class="font-mono text-sm font-bold text-[#FF5A1F]">404 · NOT FOUND</p>
+      <h1 class="mt-3 font-display text-4xl font-extrabold tracking-tight text-[#0B0E14]">
+        Nie znaleziono strony
+      </h1>
+      <p class="mt-3 text-sm leading-relaxed text-[#4B5563]">
+        Wygląda na to, że ten adres nie istnieje lub został przeniesiony. Wróć na stronę główną albo przejdź do kursów, podcastu i YouTube.
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a
+          href="/"
+          class="rounded-xl bg-[#0B0E14] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#FF5A1F]"
+        >
+          Strona główna
+        </a>
+        <a
+          href="/podcast"
+          class="rounded-xl border border-[#E5E2D9] bg-white px-5 py-3 text-sm font-semibold text-[#0B0E14] transition-colors hover:border-[#0B0E14]"
+        >
+          Podcast
+        </a>
+        <a
+          href="/youtube"
+          class="rounded-xl border border-[#E5E2D9] bg-white px-5 py-3 text-sm font-semibold text-[#0B0E14] transition-colors hover:border-[#0B0E14]"
+        >
+          YouTube
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

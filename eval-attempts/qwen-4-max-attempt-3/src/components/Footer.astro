@@ -1,0 +1,94 @@
+---
+import { SITE, NAV, SOCIALS, LINKS } from '../data/site';
+import SocialIcon from './SocialIcon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/5 bg-night-900/50">
+  <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <a href="/" class="flex items-center gap-2.5">
+        <img src="/favicon.svg" alt="" width="32" height="32" class="h-8 w-8" loading="lazy" />
+        <span class="font-display text-lg font-bold text-white">Przeprogramowani</span>
+      </a>
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+        {SITE.tagline}. Kursy, podcasty i treści dla programistów, którzy patrzą szerzej.
+      </p>
+      <div class="mt-5 flex gap-2">
+        {
+          SOCIALS.map((social) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.name}
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 ring-1 ring-white/10 transition hover:bg-brand-500/15 hover:text-brand-300 hover:ring-brand-500/40"
+            >
+              <SocialIcon name={social.icon} class="h-4.5 w-4.5" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <nav aria-label="Na skróty">
+      <h3 class="text-sm font-semibold tracking-wide text-white uppercase">Na skróty</h3>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        {
+          NAV.map((link) => (
+            <li>
+              <a href={link.href} class="text-slate-400 transition hover:text-brand-300">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href={LINKS.blog} target="_blank" rel="noopener noreferrer" class="text-slate-400 transition hover:text-brand-300">
+            Blog ↗
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Programy i narzędzia">
+      <h3 class="text-sm font-semibold tracking-wide text-white uppercase">Programy</h3>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li><a href={LINKS.tenXDevs} target="_blank" rel="noopener noreferrer" class="text-slate-400 transition hover:text-brand-300">10xDevs ↗</a></li>
+        <li><a href={LINKS.opanujFrontend} target="_blank" rel="noopener noreferrer" class="text-slate-400 transition hover:text-brand-300">Opanuj Frontend ↗</a></li>
+        <li><a href={LINKS.opanujTypeScript} target="_blank" rel="noopener noreferrer" class="text-slate-400 transition hover:text-brand-300">Opanuj TypeScript ↗</a></li>
+        <li><a href={LINKS.opanujAI} target="_blank" rel="noopener noreferrer" class="text-slate-400 transition hover:text-brand-300">Opanuj.AI ↗</a></li>
+        <li><a href={LINKS.tenXBench} target="_blank" rel="noopener noreferrer" class="text-slate-400 transition hover:text-brand-300">10xBench.ai ↗</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h3 class="text-sm font-semibold tracking-wide text-white uppercase">Kontakt</h3>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li>
+          <a href={`mailto:${SITE.email}`} class="text-slate-400 transition hover:text-brand-300">
+            {SITE.email}
+          </a>
+        </li>
+        <li>
+          <a href={SITE.newsletterUrl} target="_blank" rel="noopener noreferrer" class="text-slate-400 transition hover:text-brand-300">
+            Newsletter 3-2-1 ↗
+          </a>
+        </li>
+        <li class="pt-2 text-slate-500">
+          Chcesz nawiązać współpracę?
+          <br />
+          Napisz do nas — odpowiadamy.
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/5">
+    <div class="container-page flex flex-col items-center justify-between gap-2 py-6 text-xs text-slate-500 sm:flex-row">
+      <p>© {year} Przeprogramowani.pl — {SITE.tagline}</p>
+      <p>Astro · React · Tailwind · Cloudflare Pages</p>
+    </div>
+  </div>
+</footer>

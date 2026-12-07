@@ -1,0 +1,141 @@
+---
+import { PODCAST_EPISODES, PODCAST_SERIES } from '../data/podcasts';
+import { YOUTUBE_VIDEOS, getYouTubeThumb, getYouTubeWatchUrl } from '../data/youtube';
+
+const latestVideos = YOUTUBE_VIDEOS.slice(0, 3);
+const latestEpisodes = [
+  ...PODCAST_EPISODES.filter((e) => e.series === 'opanuj-ai').slice(0, 2),
+  ...PODCAST_EPISODES.filter((e) => e.series === 'przeprogramowani').slice(0, 2),
+];
+---
+
+{/* Latest YouTube Preview */}
+<section class="border-b border-[#E5E2D9] bg-[#F2F0E9]/65 py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#FF5A1F]">
+          YouTube · @Przeprogramowani
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-[#0B0E14] sm:text-4xl">
+          Ostatnie filmy na kanale
+        </h2>
+      </div>
+      <a
+        href="/youtube"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-[#0B0E14] transition-colors hover:text-[#FF5A1F]"
+      >
+        <span>Wszystkie filmy i odtwarzacz</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {latestVideos.map((video) => (
+        <a
+          href={getYouTubeWatchUrl(video.id)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex flex-col overflow-hidden rounded-2xl border border-[#E5E2D9] bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+        >
+          <div class="relative aspect-video w-full overflow-hidden bg-[#0B0E14]">
+            <img
+              src={getYouTubeThumb(video.id)}
+              alt={video.title}
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <span class="absolute left-3 top-3 rounded-md bg-[#0B0E14]/85 px-2.5 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-sm">
+              {video.category}
+            </span>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#FF5A1F] text-white shadow-lg transition-transform duration-200 group-hover:scale-110">
+                <svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-1 flex-col justify-between p-5">
+            <div>
+              <div class="flex items-center gap-2 font-mono text-[11px] text-slate-500">
+                <span>{video.publishedLabel}</span>
+                <span>·</span>
+                <span>{video.views} wyśw.</span>
+              </div>
+              <h3 class="mt-2 font-display text-base font-bold leading-snug text-[#0B0E14] transition-colors group-hover:text-[#FF5A1F]">
+                {video.title}
+              </h3>
+              <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-[#4B5563]">
+                {video.description}
+              </p>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* Latest Podcast Preview */}
+<section class="border-b border-[#E5E2D9] bg-[#FAF9F6] py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#FF5A1F]">
+          Audio · Ponad 7 800 stałych słuchaczy
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-[#0B0E14] sm:text-4xl">
+          Najnowsze odcinki podcastów
+        </h2>
+      </div>
+      <a
+        href="/podcast"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-[#0B0E14] transition-colors hover:text-[#FF5A1F]"
+      >
+        <span>Wszystkie odcinki i serie</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      {latestEpisodes.map((episode) => {
+        const show = PODCAST_SERIES[episode.series];
+        return (
+          <a
+            href={episode.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex gap-4 rounded-2xl border border-[#E5E2D9] bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0B0E14]/25 hover:shadow-md"
+          >
+            <img
+              src={show.cover}
+              alt={show.name}
+              loading="lazy"
+              class="h-20 w-20 shrink-0 rounded-xl border border-[#E5E2D9] object-cover sm:h-24 sm:w-24"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] font-semibold text-[#FF5A1F]">
+                  {show.name}
+                </span>
+                <span class="font-mono text-[11px] text-slate-400">·</span>
+                <span class="rounded bg-[#F2F0E9] px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-700">
+                  {episode.duration}
+                </span>
+              </div>
+              <h3 class="mt-1.5 font-display text-base font-bold leading-snug text-[#0B0E14] transition-colors group-hover:text-[#FF5A1F]">
+                {episode.title}
+              </h3>
+              <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#4B5563]">
+                {episode.description}
+              </p>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>

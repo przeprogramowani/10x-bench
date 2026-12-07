@@ -1,0 +1,102 @@
+---
+import { NAV_ITEMS, SITE } from '@/data/site';
+import MobileMenu from './MobileMenu';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  if (href.startsWith('/#')) return false;
+  return currentPath.startsWith(href);
+}
+---
+
+<div class="border-b border-slate-800/80 bg-[#090e1a]/95 text-xs sm:text-sm">
+  <div class="mx-auto flex max-w-7xl items-center justify-center gap-2.5 px-4 py-2 text-center">
+    <span class="relative flex h-2 w-2 shrink-0">
+      <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75"></span>
+      <span class="relative inline-flex h-2 w-2 rounded-full bg-brand"></span>
+    </span>
+    <span class="text-slate-300">
+      Nowa edycja <strong class="font-semibold text-white">10xDevs 5.0</strong> — AI-Native Software Engineering już wiosną 2027
+    </span>
+    <a
+      href={SITE.socials.tenXDevs}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-1 font-semibold text-brand transition hover:text-brand-hover whitespace-nowrap"
+    >
+      Lista oczekujących <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</div>
+
+<header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#060911]/85 backdrop-blur-xl">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <a
+      href="/"
+      class="group flex items-center gap-2.5 text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-lg"
+    >
+      <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/90 font-mono text-sm font-bold tracking-tight transition group-hover:border-brand/50">
+        <span class="text-brand">&lt;</span><span class="text-teal-accent">/</span><span class="text-brand">&gt;</span>
+      </span>
+      <div class="flex flex-col leading-none">
+        <span class="font-heading text-base font-bold tracking-tight text-white">
+          Przeprogramowani
+        </span>
+        <span class="font-mono text-[10px] tracking-wider text-slate-400 uppercase mt-0.5">
+          przeprogramowani.pl
+        </span>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-1" aria-label="Nawigacja główna">
+      {NAV_ITEMS.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'rounded-lg px-3.5 py-2 text-sm font-medium transition',
+              active
+                ? 'bg-slate-800/90 text-white shadow-inner shadow-white/5'
+                : 'text-slate-300 hover:bg-slate-800/50 hover:text-white',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="hidden lg:flex items-center gap-3">
+      <a
+        href={SITE.socials.newsletter}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:text-white"
+      >
+        Newsletter 3-2-1
+      </a>
+      <a
+        href={SITE.socials.tenXDevs}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand/20 transition hover:bg-brand-hover"
+      >
+        <span>10xDevs</span>
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7" />
+          <path d="M7 7h10v10" />
+        </svg>
+      </a>
+    </div>
+
+    <MobileMenu client:load items={NAV_ITEMS} currentPath={currentPath} />
+  </div>
+</header>

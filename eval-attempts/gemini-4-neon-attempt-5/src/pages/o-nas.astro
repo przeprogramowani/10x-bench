@@ -1,0 +1,194 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import TrustedBy from '@/components/TrustedBy.astro';
+import { FOUNDERS, SITE, VALUES } from '@/data/site';
+
+const IMPACT_STATS = [
+  { value: '7+ lat', label: 'na rynku edukacji technologicznej' },
+  { value: '8 100+', label: 'absolwentów 10xDevs' },
+  { value: '7 800+', label: 'słuchaczy naszych podcastów' },
+  { value: '~400', label: 'absolwentów Opanuj Frontend' },
+];
+---
+
+<Layout
+  title="O nas — Przeprogramowani | Przemek Smyrdek i Marcin Czarkowski"
+  description="Kim jesteśmy? Przeprogramowani to miejsce, w którym programowanie spotyka się z architekturą, biznesem i rozwojem osobistym."
+  canonicalPath="/o-nas"
+>
+  <!-- Page Hero -->
+  <section class="relative overflow-hidden border-b border-slate-800/80 bg-grid-subtle py-16 sm:py-22">
+    <div
+      class="pointer-events-none absolute -top-24 left-1/3 h-80 w-96 rounded-full bg-brand/12 blur-[120px]"
+      aria-hidden="true"
+    />
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 font-mono text-xs text-slate-400">
+        <a href="/" class="transition hover:text-white">Strona główna</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-200" aria-current="page">O nas</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 rounded-full border border-teal-accent/30 bg-teal-accent/10 px-3 py-1 font-mono text-xs font-semibold text-teal-accent">
+          Szersze spojrzenie na programowanie
+        </span>
+        <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+          Łączymy świat programowania, biznesu i rozwoju
+        </h1>
+        <p class="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
+          Przeprogramowani to inicjatywa, w której wierzymy, że najlepsi inżynierowie oprogramowania
+          patrzą dalej niż sam kod — na architekturę systemów, produkt, zespół i ciągłe doskonalenie
+          warsztatu w epoce AI.
+        </p>
+      </div>
+
+      <dl class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {IMPACT_STATS.map((stat) => (
+          <div class="surface-card rounded-2xl p-5">
+            <dd class="font-heading text-2xl font-extrabold text-white sm:text-3xl">
+              {stat.value}
+            </dd>
+            <dt class="mt-1 text-xs text-slate-400 sm:text-sm">{stat.label}</dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Founders -->
+  <section class="py-18 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="font-mono text-xs font-semibold tracking-wider text-brand uppercase">
+          Twórcy projektu
+        </span>
+        <h2 class="mt-2 text-3xl font-extrabold text-white sm:text-4xl">
+          Poznaj założycieli Przeprogramowanych
+        </h2>
+      </div>
+
+      <div class="mt-10 grid gap-8 lg:grid-cols-2">
+        {FOUNDERS.map((founder) => (
+          <article class="surface-card relative flex flex-col overflow-hidden rounded-3xl p-7 sm:p-9">
+            <div class="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+              <div class="relative shrink-0">
+                <div
+                  class="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-brand/40 to-teal-accent/40 blur-sm"
+                  aria-hidden="true"
+                />
+                <img
+                  src={founder.image}
+                  alt={founder.name}
+                  width="128"
+                  height="128"
+                  loading="lazy"
+                  class="relative h-28 w-28 rounded-2xl border border-slate-700/80 bg-slate-900 object-cover sm:h-32 sm:w-32"
+                />
+              </div>
+              <div>
+                <h3 class="text-2xl font-extrabold text-white">{founder.name}</h3>
+                <p class="mt-1 font-mono text-xs font-semibold text-teal-accent uppercase">
+                  {founder.role}
+                </p>
+                <a
+                  href={founder.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-ts-blue/60 hover:text-white"
+                >
+                  <span>LinkedIn</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <p class="mt-6 text-sm leading-relaxed text-slate-300 sm:text-base">
+              {founder.bio}
+            </p>
+
+            <ul class="mt-5 space-y-2 border-t border-slate-800/80 pt-5 text-sm text-slate-300">
+              {founder.experience.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <blockquote class="mt-6 rounded-2xl border border-slate-800 bg-slate-950/70 p-4 text-sm italic text-slate-300">
+              „{founder.quote}”
+            </blockquote>
+
+            <div class="mt-5 flex flex-wrap gap-2">
+              {founder.skills.map((skill) => (
+                <span class="rounded-lg border border-slate-800 bg-slate-900/70 px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Values & Mission -->
+  <section class="border-t border-slate-800/80 bg-[#080c16]/70 py-18 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="font-mono text-xs font-semibold tracking-wider text-teal-accent uppercase">
+          Filozofia i wartości
+        </span>
+        <h2 class="mt-2 text-3xl font-extrabold text-white sm:text-4xl">
+          Jak budujemy materiały i programy edukacyjne
+        </h2>
+      </div>
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {VALUES.map((val) => (
+          <div class="surface-card rounded-2xl p-6">
+            <span class="font-mono text-xs font-bold text-brand">{val.number}</span>
+            <h3 class="mt-3 text-lg font-bold text-white">{val.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">{val.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Trusted By -->
+  <TrustedBy />
+
+  <!-- Contact CTA -->
+  <section class="py-18 sm:py-24">
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+      <div class="surface-card rounded-3xl p-8 sm:p-12">
+        <span class="font-mono text-xs font-semibold tracking-wider text-brand uppercase">
+          Współpraca i szkolenia dedykowane
+        </span>
+        <h2 class="mt-3 text-3xl font-extrabold text-white sm:text-4xl">
+          Chcesz porozmawiać o współpracy lub szkoleniu dla zespołu?
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-base text-slate-400">
+          Pomagamy zespołom inżynierskim wdrażać AI-Native Software Engineering, nowoczesny
+          TypeScript oraz dobre praktyki frontendowe. Napisz do nas bezpośrednio.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href={`mailto:${SITE.email}`}
+            class="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 font-mono text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-hover"
+          >
+            {SITE.email}
+          </a>
+          <a
+            href="/#kursy"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white"
+          >
+            Zobacz programy szkoleniowe
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

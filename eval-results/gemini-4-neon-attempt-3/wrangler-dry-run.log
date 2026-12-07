@@ -1,0 +1,59 @@
+$ npm ci --no-audit --no-fundnpm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 298 packages in 4s
+npm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   workerd@1.20261201.1 (postinstall: node install.js)
+npm warn install-scripts   workerd@1.20261203.1 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[exit 0]$ npm run build
+> przeprogramowani-pl@1.0.0 build
+> astro build
+
+22:36:32 [@astrojs/cloudflare] Enabling sessions with Cloudflare KV with the "SESSION" KV binding.
+22:36:32 [types] Generated 89ms
+22:36:32 [build] output: "static"
+22:36:32 [build] mode: "static"
+22:36:32 [build] directory: /private/var/folders/6b/ksxb7zsj41g2rv611f9b94gm0000gn/T/10xbench-deploy-8X2iYq/site/dist/
+22:36:32 [build] adapter: @astrojs/cloudflare
+22:36:32 [build] Collecting build info...
+22:36:32 [build] ✓ Completed in 109ms.
+22:36:32 [build] Building static entrypoints...
+22:36:32 [vite] ✓ built in 100ms
+22:36:32 [vite] ✓ built in 125ms
+22:36:32 [build] Rearranging server assets...
+
+ generating static routes 
+22:36:32   ├─ /404.html (+52ms) 
+22:36:32   ├─ /o-nas/index.html (+2ms) 
+22:36:32   ├─ /podcast/index.html (+138ms) 
+22:36:32   ├─ /youtube/index.html (+83ms) 
+22:36:32   ├─ /index.html (+35ms) 
+22:36:32 ✓ Completed in 318ms.
+
+22:36:32 [build] ✓ Completed in 568ms.
+22:36:32 [build] 5 page(s) built in 678ms
+22:36:32 [build] Complete!
+[exit 0]$ "/var/folders/6b/ksxb7zsj41g2rv611f9b94gm0000gn/T/10xbench-wrangler-4.146.0/node_modules/.bin/wrangler" deploy --dry-run --outdir "/var/folders/6b/ksxb7zsj41g2rv611f9b94gm0000gn/T/10xbench-deploy-8X2iYq/out"
+ ⛅️ wrangler 4.146.0 (update available 4.171.1)
+───────────────────────────────────────────────
+Using redirected Wrangler configuration.
+ - Configuration being used: "dist/client/wrangler.json"
+ - Original user's configuration: "wrangler.jsonc"
+ - Deploy configuration file: ".wrangler/deploy/config.json"
+▲ [WARNING] Processing dist/client/wrangler.json configuration:
+
+    - Unexpected fields found in top-level field: "realtimekit","oidc_tokens"
+
+
+There is a newer version of Wrangler available (current: 4.146.0, latest: 4.171.1). Try upgrading, as it might support this configuration option.
+✨ Read 27 files from the assets directory /private/var/folders/6b/ksxb7zsj41g2rv611f9b94gm0000gn/T/10xbench-deploy-8X2iYq/site/dist/client
+Total Upload: 0.34 KiB / gzip: 0.24 KiB
+Your Worker has access to the following bindings:
+Binding             Resource          
+env.SESSION         KV Namespace      
+
+--dry-run: exiting now.
+[exit 0]

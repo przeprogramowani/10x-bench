@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Sora", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #FAF9F6;
+  --color-paper-muted: #F2F0E9;
+  --color-border-warm: #E5E2D9;
+  --color-ink: #0B0E14;
+  --color-ink-soft: #131822;
+  --color-ink-muted: #4B5563;
+  --color-accent: #FF5A1F;
+  --color-accent-hover: #E04710;
+  --color-cobalt: #2563EB;
+  --color-ts: #0284C7;
+  --color-emerald: #059669;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: rgba(255, 90, 31, 0.18);
+    color: var(--color-ink);
+  }
+}
+
+.bg-tech-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-tech-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 14, 20, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 14, 20, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes subtle-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.18);
+  }
+}
+
+.animate-live-dot {
+  animation: subtle-pulse 2.4s ease-in-out infinite;
+}

@@ -1,0 +1,86 @@
+---
+import { featuredCourse } from '../data/courses';
+import { LINKS } from '../data/site';
+
+const course = featuredCourse;
+---
+
+<section class="relative overflow-hidden">
+  <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div
+    class="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[720px] -translate-x-1/2 rounded-full bg-brand-600/20 blur-[140px]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-page relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:py-24">
+    <div class="animate-fade-up">
+      <span class="chip bg-brand-500/15 text-brand-300 ring-1 ring-brand-500/30">
+        <span class="h-1.5 w-1.5 rounded-full bg-glow-400"></span>
+        Flagowy program · 10xDevs
+      </span>
+
+      <h1 class="font-display mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+        AI-Native<br />
+        <span class="text-gradient">Software Engineering</span>
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-400">
+        Nowe oblicze programowania z wykorzystaniem Generatywnego AI. Techniki i narzędzia
+        pozwalające świadomie stosować AI w całym cyklu wytwarzania oprogramowania — od
+        wymagań po utrzymanie.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={LINKS.tenXDevs} target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Poznaj 10xDevs
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/kursy" class="btn-ghost">Wszystkie kursy</a>
+      </div>
+
+      <dl class="mt-10 grid max-w-md grid-cols-3 gap-4">
+        {
+          course.stats.map((stat) => (
+            <div>
+              <dt class="sr-only">{stat.label}</dt>
+              <dd class="font-display text-2xl font-bold text-white sm:text-3xl">{stat.value}</dd>
+              <dd class="mt-1 text-xs leading-snug text-slate-500">{stat.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="relative animate-fade-up [animation-delay:150ms]">
+      <div
+        class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-brand-600/30 via-transparent to-glow-500/30 blur-2xl"
+        aria-hidden="true"
+      >
+      </div>
+      <figure class="card relative overflow-hidden">
+        <img
+          src={course.image}
+          alt={course.imageAlt}
+          width="960"
+          height="640"
+          class="aspect-[3/2] w-full object-cover"
+          fetchpriority="high"
+        />
+        <figcaption class="flex items-center justify-between gap-4 border-t border-white/5 px-5 py-4">
+          <span class="text-sm font-medium text-slate-300">
+            Ponad <strong class="text-white">8100 programistów</strong> przeszło przez ten program
+          </span>
+          <a
+            href={LINKS.tenXDevs}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 text-sm font-semibold text-brand-300 transition hover:text-brand-200"
+          >
+            10xdevs.pl ↗
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

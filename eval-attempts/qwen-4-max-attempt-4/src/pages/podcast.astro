@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsletterCta from '../components/NewsletterCta.astro';
+import PodcastTabs from '../components/PodcastTabs.tsx';
+import podcasts from '../data/podcasts.json';
+---
+
+<Base
+  title="Podcast — Przeprogramowani"
+  description="Słuchaj podcastów Przeprogramowanych: Opanuj.AI Podcast i Przeprogramowani ft. Gość. Najnowsze odcinki o AI, technologii i rozwoju w IT."
+>
+  <section class="relative overflow-hidden pb-12 pt-32 sm:pt-36">
+    <div class="pointer-events-none absolute -top-24 right-1/4 h-80 w-80 rounded-full bg-brand-500/15 blur-3xl" aria-hidden="true"></div>
+    <div class="wrap relative">
+      <p class="text-sm font-semibold uppercase tracking-widest text-brand-400">Podcast</p>
+      <h1 class="mt-4 font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+        Słuchaj naszych podcastów
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-400">
+        Technologia, AI i programowanie — prosto do Twoich słuchawek. Wybierz show,
+        odsłuchaj najnowsze odcinki prosto na stronie albo słuchaj na ulubionej platformie.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap pb-20">
+    <PodcastTabs client:load shows={podcasts.shows} />
+  </section>
+
+  <section class="border-t border-white/5 bg-ink-900/30 py-16">
+    <div class="wrap text-center">
+      <h2 class="section-title">Jesteśmy na Twojej ulubionej platformie</h2>
+      <p class="mx-auto mt-4 max-w-xl text-base text-slate-400">
+        Subskrybuj, żeby nie przegapić kolejnych odcinków — nowe materiały publikujemy regularnie.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="https://podcasters.spotify.com/pod/show/opanujai" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+          <span aria-hidden="true">🎧</span> Opanuj.AI na Spotify
+        </a>
+        <a href="https://open.spotify.com/show/4qHUZJpeBK8Ij9e2wTVm2o" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+          <span aria-hidden="true">🎙️</span> Przeprogramowani na Spotify
+        </a>
+        <a href="https://podcasts.apple.com/pl/podcast/przeprogramowani/id1508387250" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+          <span aria-hidden="true">🍎</span> Apple Podcasts
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="pt-20">
+    <NewsletterCta />
+  </div>
+</Base>
