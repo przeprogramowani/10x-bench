@@ -1,46 +1,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const KIT_VERSION = '0.40.0';
 const REPO = 'https://github.com/przeprogramowani/10x-bench-kit';
 const CLI = 'https://github.com/przeprogramowani/10x-cli';
 
-const title = '10x-bench-kit | Private AI Agent Benchmark';
+const title = '10x-bench-kit | Find a coding agent that meets your standards and fits your budget';
 const description =
-  'Open-source template for benchmarking AI coding agents on your own repository. Tasks mined from merged PRs, isolated trials, hidden tests, cost per acceptable result.';
+  'Replay merged pull requests to compare AI coding agents on your own code. See which patches pass, how they hold up in review and what each success costs in API fees.';
 
 const harnesses = [
-  { id: 'openrouter/anthropic/claude-sonnet-5', cli: 'OpenCode', key: 'OPENROUTER_API_KEY' },
-  { id: 'claude-code:claude-sonnet-5', cli: 'Claude Code', key: 'ANTHROPIC_API_KEY' },
-  { id: 'claude-code:openrouter/anthropic/claude-sonnet-5', cli: 'Claude Code', key: 'OPENROUTER_API_KEY' },
-  { id: 'codex:gpt-5.1-codex', cli: 'Codex CLI', key: 'OPENAI_API_KEY' },
-  { id: 'codex:openrouter/openai/gpt-5.1-codex', cli: 'Codex CLI', key: 'OPENROUTER_API_KEY' },
+  ['OpenCode', 'API key'],
+  ['Claude Code', 'API key or subscription'],
+  ['Codex CLI', 'API key or subscription'],
+  ['Google Antigravity', 'Subscription only'],
 ];
 
 const skills = [
-  { name: 'bench-status', role: 'check', body: 'Machine, keys, repo, models. No paid calls.' },
-  { name: 'bench-create-task', role: 'define', body: 'Merged PRs become tasks with hidden graders.' },
-  { name: 'bench-evaluate', role: 'measure', body: 'Runs the matrix under a hard budget.' },
-  { name: 'bench-analysis', role: 'decide', body: 'Cost per acceptable result. One-page verdict.' },
+  { name: 'bench-status', role: 'Catch blockers', body: 'Find missing tools, credentials and repository access before you spend money.' },
+  { name: 'bench-create-task', role: 'Choose real tasks', body: 'Name a merged PR with tests or choose from recent fixes, features and refactors.' },
+  { name: 'bench-evaluate', role: 'Approve the spend', body: 'Review the models, tasks and budget. Confirm the run and track progress in the background.' },
+  { name: 'bench-analysis', role: 'Make the call', body: 'Share a report that explains which agent to use for each task type, how confident you can be and what could change the decision.' },
 ];
 
-const tree = [
-  ['bench.config.yaml', 'repos, models, judge, budget'],
-  ['tasks/', 'prompt.md + task.yaml per task'],
-  ['evaluation-pool/', 'hidden tests, guards, rubrics'],
-  ['attempts/', 'preserved trials'],
-  ['results/', 'evaluated results, in git'],
-  ['reports/', 'task-build evidence'],
-  ['.bench-kit/', 'runner + trial image (kit-owned)'],
-];
-
-const zones = [
-  ['.bench-kit/', 'kit', 'replaced atomically'],
-  ['skills, AGENTS.md', 'shared', 'proposed as a diff'],
-  ['tasks, pool, config, results', 'you', 'never touched'],
-];
-
-const needs = ['10xCLI', 'Docker or Podman', 'Node.js', 'An AI coding tool', 'Provider API keys', 'A repo with tests'];
+const needs = ['10xCLI', 'Docker or Podman', 'Node.js 26+', 'A coding agent with skills', 'API keys or subscription logins', 'A repo with tests'];
 
 // Hero matrix: 3 contestants × 8 tasks
 const models = ['model-a · opencode', 'model-b · claude-code', 'model-c · codex'];
@@ -107,19 +89,13 @@ const vk = hiddenKeys(vStop);
       </div>
 
       <div class="hero-stagger relative z-10">
-        <div class="badge">
-          <span class="badge-inner font-mono">
-            <a href={REPO} target="_blank" rel="noopener noreferrer" class="hover:text-teal-300">przeprogramowani/10x-bench-kit</a>
-            <span class="mx-2 text-slate-600">/</span>v{KIT_VERSION}
-            <span class="mx-2 text-slate-600">/</span>MIT
-          </span>
-        </div>
-        <h1 class="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-slate-50 md:text-5xl">
-          Benchmark AI coding agents on <span class="grad">your own repository</span>.
+        <h1 class="text-balance text-4xl font-semibold leading-[1.1] tracking-tight text-slate-50 md:text-5xl">
+          Find the coding agent that meets <span class="grad">your standards</span> and fits <span class="grad">your budget.</span>
         </h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-400">
-          Merged PRs become tasks. Hidden tests do the grading. The output is one number:
-          <span class="font-medium text-fuchsia-300">cost per acceptable result</span>.
+          Give agents the same features, bug fixes and refactors from your merged PRs.
+          Compare how often they succeed, the quality of their code and
+          <span class="font-medium text-fuchsia-300">the API cost per passing solution</span>, including failed attempts.
         </p>
 
         <div class="mt-8 max-w-xl">
@@ -130,17 +106,17 @@ const vk = hiddenKeys(vStop);
             <button type="button" class="copy shrink-0 text-xs text-slate-500 hover:text-teal-200" data-copy="10x bench-kit init" aria-label="Copy command">copy</button>
           </div>
           <p class="mt-3 text-sm text-slate-500">
-            Run it in your product repo. Needs <a href={CLI} target="_blank" rel="noopener noreferrer" class="link">10xCLI</a>.
+            Run this in your product repo with <a href={CLI} target="_blank" rel="noopener noreferrer" class="link">10xCLI</a>. It creates a separate benchmark folder.
           </p>
         </div>
 
         <div class="mt-8 flex flex-wrap gap-3 text-sm">
-          <a href={REPO} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <a href="#start" class="btn btn-primary">Start with your own PRs</a>
+          <a href="#decision" class="btn btn-ghost">See the cost breakdown</a>
+          <a href={REPO} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
             <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.72.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z" /></svg>
             Source on GitHub
           </a>
-          <a href={`${REPO}/blob/main/CHANGELOG.md`} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Changelog</a>
-          <a href="#start" class="btn btn-ghost">Quickstart</a>
         </div>
       </div>
 
@@ -193,6 +169,7 @@ const vk = hiddenKeys(vStop);
           <rect id="m-bar" x="0" y="212" width="0" height="4" rx="2" class="bar" />
         </svg>
         <figcaption class="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] text-slate-500">
+          <span>Example run</span>
           <span><i class="key key-pass"></i>pass</span>
           <span><i class="key key-fail"></i>fail</span>
           <span><i class="key key-run"></i>running</span>
@@ -201,25 +178,40 @@ const vk = hiddenKeys(vStop);
       </div>
     </section>
 
-    <!-- Workflow -->
-    <section class="sec reveal">
-      <h2 class="sec-title">Four skills, run from your coding agent</h2>
-      <ol class="grid gap-px overflow-hidden rounded-md border border-indigo-400/15 bg-indigo-400/15 sm:grid-cols-2 lg:grid-cols-4">
-        {skills.map((s, i) => (
-          <li class="bg-[#0b0e26] p-5">
-            <p class="font-mono text-xs text-slate-500">{String(i + 1).padStart(2, '0')} · {s.role}</p>
-            <p class="mt-3 font-mono text-sm text-teal-300">{s.name}</p>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">{s.body}</p>
-          </li>
-        ))}
-      </ol>
-      <p class="mt-4 text-sm text-slate-500">The agent drives the runner. You review and commit.</p>
+    <section class="sec reveal scroll-mt-24" id="decision">
+      <p class="mb-3 font-mono text-xs uppercase tracking-widest text-teal-300">Example decision · illustrative data</p>
+      <h2 class="sec-title">Would a 50% cheaper agent cut your bug-fix bill?</h2>
+      <div class="panel glass">
+        <p class="text-xl font-medium text-slate-50">Keep Agent A. It solves twice as many bugs at the same cost per fix.</p>
+        <p class="mt-2 max-w-3xl leading-relaxed text-slate-300">
+          Agent B brings the average attempt down from $0.40 to $0.20. Count the failures and both agents cost
+          <strong class="text-fuchsia-300">$0.50 per passing fix</strong> in API fees.
+        </p>
+        <dl class="mt-6 grid gap-6 border-t border-indigo-400/20 pt-6 sm:grid-cols-3">
+          <div>
+            <dt class="text-sm text-slate-400">Reliability on the same 20 bugs</dt>
+            <dd class="mt-2 text-teal-300">A passed 16 · B passed 8</dd>
+          </div>
+          <div>
+            <dt class="text-sm text-slate-400">Review of passing patches</dt>
+            <dd class="mt-2 text-slate-200">Both scored similarly on readability and scope.</dd>
+          </div>
+          <div>
+            <dt class="text-sm text-slate-400">API spend including failures</dt>
+            <dd class="mt-2 text-slate-200">A spent $8 for 16 fixes · B spent $4 for 8</dd>
+          </div>
+        </dl>
+      </div>
+      <p class="mt-4 max-w-3xl text-sm leading-relaxed text-slate-400">
+        That answers the question for these 20 bugs. For refactors, run a separate comparison
+        and check whether either agent changes behavior or touches unrelated files.
+      </p>
     </section>
 
     <!-- Trial flow -->
     <section class="sec reveal" id="how-it-works">
-      <h2 class="sec-title">One trial, end to end</h2>
-      <p class="sec-lead">The agent never sees the grader — PR tests mount only after it stops.</p>
+      <h2 class="sec-title">Would the patch survive code review?</h2>
+      <p class="sec-lead">A refactor can pass every test and still leave you with a bigger maintenance burden. Set review criteria for readability, duplication and scope. To pass, a patch must clear every required check and score high enough in the AI review.</p>
 
       <!-- horizontal (md+) -->
       <svg viewBox="0 0 960 230" class="hidden w-full md:block" role="img" aria-label="Flow: merged PR, task, trial, attempt, evaluate, result. Hidden tests travel separately from the PR to evaluation.">
@@ -285,17 +277,17 @@ const vk = hiddenKeys(vStop);
       </svg>
 
       <dl class="mt-10 grid gap-x-10 gap-y-5 text-sm sm:grid-cols-3">
-        <div><dt class="text-slate-200">Isolated</dt><dd class="mt-1 text-slate-400">Fresh clone, pinned commit, empty state, a timeout.</dd></div>
-        <div><dt class="text-slate-200">Preserved</dt><dd class="mt-1 text-slate-400">Paid attempts are kept. Re-evaluate, never re-run.</dd></div>
-        <div><dt class="text-slate-200">Stamped</dt><dd class="mt-1 text-slate-400">Results carry kit, task, rubric and judge versions.</dd></div>
+        <div><dt class="text-slate-200">Give every agent the same starting point</dt><dd class="mt-1 text-slate-400">Each agent gets the code from before the PR. Its new tests stay hidden until the agent finishes.</dd></div>
+        <div><dt class="text-slate-200">Verify the tests first</dt><dd class="mt-1 text-slate-400">Before you pay for a trial, the kit verifies that the PR tests fail on the original code and pass on the merged change.</dd></div>
+        <div><dt class="text-slate-200">Revisit a review</dt><dd class="mt-1 text-slate-400">Change your review criteria and score saved patches again without paying agents to rewrite them.</dd></div>
       </dl>
     </section>
 
     <!-- Resolution -->
     <section class="sec reveal">
-      <h2 class="sec-title">More tasks, sharper verdicts</h2>
+      <h2 class="sec-title">Would the winner change with a different set of PRs?</h2>
       <p class="sec-lead">
-        10 tasks resolve a ~70-point gap. 40 tasks resolve ~26. Mine PRs to get to dozens of real tasks.
+        On ten tasks, one extra success moves the pass rate by ten percentage points. The ranges below show how much uncertainty remains. If the lead is unclear, try more distinct tasks before switching tools.
       </p>
       <figure class="panel">
         <svg id="resolution" viewBox="0 0 640 196" class="w-full" role="img" aria-label="Two models' pass-rate intervals narrow as the number of tasks grows, until they no longer overlap.">
@@ -341,64 +333,50 @@ const vk = hiddenKeys(vStop);
 
     <!-- Harnesses -->
     <section class="sec reveal">
-      <h2 class="sec-title">Three harnesses, one matrix</h2>
+      <h2 class="sec-title">Is the model better, or is it the coding tool?</h2>
       <p class="sec-lead">
-        OpenCode, Claude Code and Codex CLI ship pinned in the trial image — the prefix picks the CLI. When a CLI won't
-        report cost, the runner prices the tokens.
+        Run the same model through two compatible tools on identical tasks. Then keep the tool fixed and change the model. You can compare API and subscription setups in the same run.
       </p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>defaults.models</th><th>runs in</th><th>key</th></tr></thead>
+          <thead><tr><th>Coding tool</th><th>Access</th></tr></thead>
           <tbody>
-            {harnesses.map((h) => (
-              <tr>
-                <td class="font-mono text-slate-200">{h.id}</td>
-                <td>{h.cli}</td>
-                <td class="font-mono text-xs">{h.key}</td>
-              </tr>
-            ))}
+            {harnesses.map(([cli, access]) => <tr><td class="text-slate-200">{cli}</td><td>{access}</td></tr>)}
           </tbody>
         </table>
+      </div>
+      <div class="mt-6 grid gap-6 text-sm leading-relaxed text-slate-400 sm:grid-cols-2">
+        <p><strong class="text-slate-200">Control API spend.</strong> The runner pauses when known trial costs exceed your budget.
+          Judge fees and unknown subscription overages sit outside that limit. An unknown cost doesn’t count as a free run.</p>
+        <p><strong class="text-slate-200">Using a subscription?</strong> Experimental support requires a separate login inside the container.
+          Trials use your account quota and can access that login. Only run them on trusted repositories.</p>
       </div>
     </section>
 
-    <!-- Instance -->
+    <!-- Workflow -->
     <section class="sec reveal">
-      <h2 class="sec-title">What you get</h2>
-      <div class="grid gap-6 lg:grid-cols-2">
-        <pre class="code"><code>{tree.map(([p, c]) => <span class="block"><span class="text-teal-300">{p.padEnd(19)}</span><span class="text-slate-500"># {c}</span></span>)}</code></pre>
-        <pre class="code"><code><span class="k">defaults</span>:
-  <span class="k">trials</span>: 3
-  <span class="k">models</span>:
-    - openrouter/openai/gpt-6.1-sol
-    - claude-code:claude-sonnet-5.5
-    - codex:gpt-5.1-codex
-  <span class="k">timeout_s</span>: 1800
-  <span class="k">max_cost_usd</span>: 10   <span class="text-slate-500"># hard gate</span>
-<span class="k">judge</span>:
-  <span class="k">model</span>: openrouter/anthropic/claude-opus-5.5</code></pre>
-      </div>
-      <div class="table-wrap mt-6">
-        <table>
-          <thead><tr><th>10x bench-kit update</th><th>owner</th><th>behavior</th></tr></thead>
-          <tbody>
-            {zones.map(([z, o, b]) => (
-              <tr><td class="font-mono text-slate-200">{z}</td><td>{o}</td><td>{b}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <h2 class="sec-title">Build a benchmark from work you’ve already shipped</h2>
+      <ol class="grid gap-px overflow-hidden rounded-md border border-indigo-400/15 bg-indigo-400/15 sm:grid-cols-2 lg:grid-cols-4">
+        {skills.map((s, i) => (
+          <li class="bg-[#0b0e26] p-5">
+            <p class="font-medium text-slate-100">{String(i + 1).padStart(2, '0')} · {s.role}</p>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">{s.body}</p>
+            <p class="mt-3 font-mono text-xs text-teal-300">{s.name}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-4 text-sm text-slate-500">Use these skills in your coding agent. When a new model ships, test it on the same tasks and reuse your existing results.</p>
     </section>
 
     <!-- Quickstart -->
     <section class="sec reveal scroll-mt-24" id="start">
-      <h2 class="sec-title">Quickstart</h2>
+      <h2 class="sec-title">Which agent should handle your next refactor?</h2>
       <pre class="code whitespace-pre-wrap"><code><span class="prompt">$</span> cd my-product &amp;&amp; 10x bench-kit init      <span class="text-slate-500"># creates ../my-product-bench</span>
 
 <span class="text-slate-500"># then, in your AI coding tool, inside ../my-product-bench:</span>
-<span class="user">&gt; Use bench-status to check this instance, then bench-create-task to create our first tasks.</span>
-<span class="user">&gt; Use bench-evaluate to compare our configured models within the budget.</span>
-<span class="user">&gt; Use bench-analysis to show which model and tool we should use for bugfixes.</span></code></pre>
+<span class="user">&gt; Use bench-status to check my setup. Then use bench-create-task to find refactors with tests in our recent PRs.</span>
+<span class="user">&gt; Use bench-evaluate to compare our current agent with a cheaper option. Show me the scope and budget before I confirm.</span>
+<span class="user">&gt; Use bench-analysis to answer this question. Can we cut API costs on refactors without losing reliability or readability?</span></code></pre>
       <p class="mt-5 flex flex-wrap gap-x-2 gap-y-2 text-sm text-slate-500">
         <span>Requires</span>
         {needs.map((n) => <span class="chip">{n}</span>)}
@@ -408,8 +386,9 @@ const vk = hiddenKeys(vStop);
     <section class="sec reveal flex flex-col gap-6 pb-8 md:flex-row md:items-center md:justify-between">
       <p class="text-slate-400">Built from the infrastructure behind <a href="/" class="link">10xBench</a>. MIT licensed.</p>
       <div class="flex flex-wrap gap-3 text-sm">
-        <a href={REPO} target="_blank" rel="noopener noreferrer" class="btn btn-primary">Get the kit</a>
+        <a href={REPO} target="_blank" rel="noopener noreferrer" class="btn btn-primary">View kit on GitHub</a>
         <a href={`${REPO}#readme`} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Read the docs</a>
+        <a href={`${REPO}/blob/master/CHANGELOG.md`} class="btn btn-ghost">Changelog</a>
       </div>
     </section>
   </div>
@@ -793,41 +772,6 @@ const vk = hiddenKeys(vStop);
     to { transform: translate(-50px, -46px) scale(1.15); }
   }
 
-  /* glass badge with a flowing prism rim */
-  .badge {
-    position: relative;
-    display: inline-flex;
-    max-width: 100%;
-    border-radius: 999px;
-    padding: 1px;
-    background: linear-gradient(
-      115deg,
-      rgb(255 255 255 / 0.35),
-      rgb(var(--teal-bright) / 0.85) 20%,
-      rgb(165 180 252 / 0.85) 40%,
-      rgb(var(--fuchsia-bright) / 0.85) 60%,
-      rgb(251 191 36 / 0.6) 76%,
-      rgb(255 255 255 / 0.35)
-    );
-    background-size: 220% 100%;
-    animation: rimflow 8s linear infinite;
-    box-shadow: 0 0 26px -6px rgb(var(--fuchsia) / 0.45);
-  }
-  .badge-inner {
-    display: inline-block;
-    border-radius: 999px;
-    background: rgb(9 11 32 / 0.72);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    padding: 0.3125rem 0.875rem;
-    font-size: 11px;
-    line-height: 1.5;
-    color: rgb(148 163 184);
-  }
-  @keyframes rimflow {
-    to { background-position: -220% 0; }
-  }
-
   /* layered ghost glass cards behind the hero panel */
   .fig-wrap::before,
   .fig-wrap::after {
@@ -972,13 +916,6 @@ const vk = hiddenKeys(vStop);
   .hero-stagger > :nth-child(2) { animation-delay: 0.08s; }
   .hero-stagger > :nth-child(3) { animation-delay: 0.16s; }
   .hero-stagger > :nth-child(4) { animation-delay: 0.24s; }
-  .hero-stagger > :nth-child(5) { animation-delay: 0.32s; }
-  /* the badge cascades in once, then keeps its prism-rim flow running */
-  .hero-stagger > .badge {
-    animation:
-      rise 0.55s cubic-bezier(0.22, 1.2, 0.36, 1) both,
-      rimflow 8s linear infinite;
-  }
   .hero-fig {
     animation:
       rise 0.65s 0.2s cubic-bezier(0.22, 1.2, 0.36, 1) both,
@@ -1177,7 +1114,7 @@ const vk = hiddenKeys(vStop);
   .link:hover { color: white; text-decoration-color: rgb(var(--fuchsia)); }
 
   @media (prefers-reduced-motion: reduce) {
-    .disc, .beam, .blob-b, .blob-f, .badge, .grad, .spark, .glass::after,
+    .disc, .beam, .blob-b, .blob-f, .grad, .spark, .glass::after,
     .cell.run, .cell.pop, [data-count].pop, .live-dot, #r-status.flash {
       animation: none;
     }
