@@ -11,8 +11,8 @@ const usd = (n: number) => `$${n.toFixed(2)}`;
 const maxCost = Math.max(...study.models.map((m) => m.cost_per_accepted));
 const costRatio = Math.round(b.cost_per_accepted / a.cost_per_accepted);
 
-const title = 'Case study: choosing the AI model that researches our codebase | 10xBench';
-const description = `${study.headline} We tested both on research questions our engineers had already answered.`;
+const title = 'Case study: how we picked the AI model that researches our codebase';
+const description = `${study.headline} We tested both on 3 research questions our engineers had already answered.`;
 
 const figures = [
   {
@@ -42,7 +42,15 @@ const figures = [
 ];
 ---
 
-<Layout title={title} description={description}>
+<Layout
+  title={title}
+  description={description}
+  type="article"
+  image="/og/10xworkflow.png"
+  imageWidth={1200}
+  imageHeight={630}
+  imageAlt={`Case study: ${a.name} accepted ${a.accepted} of ${a.of} research results at ${usd(a.cost_per_accepted)} each; ${b.name} ${b.accepted} of ${b.of} at ${usd(b.cost_per_accepted)}.`}
+>
   <div class="kit mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
     <!-- Hero -->
     <section class="relative isolate grid items-center gap-12 pt-6 pb-16 md:pt-12 md:pb-20 lg:grid-cols-[1fr_27rem]">
