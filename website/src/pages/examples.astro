@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import data from '../data/10xworkflow.json';
+import data from '../data/examples.json';
 import '../styles/kit.css';
 
 const study = data.studies[0];
@@ -46,7 +46,7 @@ const figures = [
   title={title}
   description={description}
   type="article"
-  image="/og/10xworkflow.png"
+  image="/og/examples.png"
   imageWidth={1200}
   imageHeight={630}
   imageAlt={`Case study: ${a.name} accepted ${a.accepted} of ${a.of} research results at ${usd(a.cost_per_accepted)} each; ${b.name} ${b.accepted} of ${b.of} at ${usd(b.cost_per_accepted)}.`}
@@ -63,7 +63,7 @@ const figures = [
       </div>
 
       <div class="hero-stagger relative z-10">
-        <p class="eyebrow">Case study · 10xWorkflow · {study.date}</p>
+        <p class="eyebrow">Case study · {study.date}</p>
         <h1 class="mt-4 text-balance text-4xl font-semibold leading-[1.1] tracking-tight text-slate-50 md:text-5xl">
           How we picked the AI model that <span class="grad">researches our codebase.</span>
         </h1>
