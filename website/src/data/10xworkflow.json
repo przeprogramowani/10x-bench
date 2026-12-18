@@ -1,0 +1,95 @@
+{
+  "studies": [
+    {
+      "id": "2026-12-research",
+      "status": "closed",
+      "date": "December 2026",
+      "kind": "Codebase research",
+      "question": "Which AI model should research our codebase before we change it?",
+      "headline": "Gemini 4 Neon matches Claude Opus 5.5 on codebase research, at about a fourteenth of the cost.",
+      "summary": "Gemini delivered an acceptable result every time. Opus's accepted documents scored a little higher, but three of its nine were rejected.",
+      "runs": 18,
+      "attempts_per_task": 3,
+      "report": "/10xworkflow/2026-12-research/",
+      "models": [
+        {
+          "name": "Gemini 4 Neon",
+          "via": "Antigravity, subscription",
+          "tone": "teal",
+          "accepted": 9,
+          "of": 9,
+          "findings_pct": 92,
+          "quality": 86,
+          "cost_per_accepted": 0.87
+        },
+        {
+          "name": "Claude Opus 5.5",
+          "via": "Claude Code, subscription",
+          "tone": "fuchsia",
+          "accepted": 6,
+          "of": 9,
+          "findings_pct": 88,
+          "quality": 92,
+          "cost_per_accepted": 12.47
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Reliable AI lesson translation",
+          "ask": "Why do AI translations fail as a whole, and how could they retry, resume, or run from the command line?",
+          "results": [
+            { "accepted": 3, "findings_pct": 100 },
+            { "accepted": 3, "findings_pct": 100 }
+          ]
+        },
+        {
+          "title": "Keeping semantic search in sync with the CMS",
+          "ask": "Where is lesson content changed, and how could the search index stay up to date?",
+          "results": [
+            { "accepted": 3, "findings_pct": 89 },
+            { "accepted": 2, "findings_pct": 74 }
+          ]
+        },
+        {
+          "title": "Course-editor permissions in the CMS",
+          "ask": "What would it take to let admins grant chosen people editing rights to specific courses only?",
+          "results": [
+            { "accepted": 3, "findings_pct": 87 },
+            { "accepted": 1, "findings_pct": 93 }
+          ]
+        }
+      ],
+      "rejections": [
+        {
+          "count": 2,
+          "model": "Claude Opus 5.5",
+          "task": "Course-editor permissions in the CMS",
+          "why": "Shortened the file paths it was told to cite in full, so most references point to files that don't exist. The research itself was rated 90–98."
+        },
+        {
+          "count": 1,
+          "model": "Claude Opus 5.5",
+          "task": "Keeping semantic search in sync with the CMS",
+          "why": "A factual error: it linked saving course settings to a visibility change the CMS never makes. Scored 68, just under the 70 bar."
+        }
+      ],
+      "certainty": [
+        "Gemini came out ahead on two tasks and tied on the third. Opus did not win any task.",
+        "Three tasks show a direction but don't prove it. A gap this size needs about 29 tasks to confirm.",
+        "Opus's quality edge (92 against 86) is within the judge's normal variation, so treat it as a tie.",
+        "This covers research only. It says nothing yet about writing or fixing code."
+      ],
+      "recommendation": [
+        "Use Gemini 4 Neon as the default model for codebase research, as a provisional choice.",
+        "Keep Claude Opus 5.5 where the depth of the write-up matters most, and tell it to keep full file paths.",
+        "Revisit once more research tasks are added, and before applying it to coding work."
+      ],
+      "method": "3 research tasks taken from past changes in the przeprogramowani-edu repository; each model ran each task 3 times in an isolated copy of the codebase. An independent model (GPT-6.1 Sol) judged every write-up against a checklist of the findings our engineers made, and an automatic check verified the document's format and file references. Costs are API-list equivalents; both models actually ran on fixed-price subscriptions."
+    }
+  ],
+  "next": [
+    { "title": "Coding tasks", "body": "Three plan-driven features from the same platform, already built. Next: run Gemini 4 Neon and Claude Opus 5.5 on them." },
+    { "title": "More models", "body": "Each new model runs on the same tasks, so the comparison grows without starting over." },
+    { "title": "More research tasks", "body": "About 26 more are needed before the research result stops being provisional." }
+  ]
+}
