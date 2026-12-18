@@ -2,16 +2,28 @@
 interface Props {
   title: string;
   description?: string;
+  /** Social card, a path under public/ (1200×630 recommended). */
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  type?: 'website' | 'article';
 }
 
 const {
   title,
   description = 'See how leading LLMs perform when asked to one-shot a real production website in Astro, React, Tailwind and Cloudflare. Compare scores, screenshots and code across every model.',
+  image = '10xbench.jpeg',
+  imageAlt = '10xBench - LLM coding benchmark',
+  imageWidth = 1376,
+  imageHeight = 768,
+  type = 'website',
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL('https://10xbench.ai');
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
-const ogImage = new URL('10xbench.jpeg', siteUrl).href;
+const ogImage = new URL(image.replace(/^\//, ''), siteUrl).href;
+const imageType = image.endsWith('.png') ? 'image/png' : 'image/jpeg';
 ---
 
 <!doctype html>
@@ -28,20 +40,23 @@ const ogImage = new URL('10xbench.jpeg', siteUrl).href;
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="10xBench" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1034" />
-    <meta property="og:image:height" content="575" />
-    <meta property="og:image:alt" content="10xBench - LLM coding benchmark" />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content={imageType} />
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
+    <meta property="og:image:alt" content={imageAlt} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
