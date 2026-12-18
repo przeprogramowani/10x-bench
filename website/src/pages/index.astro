@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ResultsDashboard from '../components/ResultsDashboard';
 import resultsData from '../data/results.json';
 import screenshotHashes from '../data/screenshot-hashes.json';
+import '../styles/kit.css';
 
 const title = '10xBench — LLM Coding Benchmark in Astro, React, Tailwind & Cloudflare';
 const description = 'See how leading LLMs perform when each gets a single shot at building a real production website in Astro, React, Tailwind and Cloudflare. Compare scores, screenshots and generated code side by side.';
@@ -23,24 +24,46 @@ const sortedResults = [...resultsData.results].sort((a, b) => {
   // If same model family, sort by attempt number (ascending)
   return a.attemptNumber - b.attemptNumber;
 });
+
+const modelCount = resultsData.modelAverages.length;
+const updated = new Date(resultsData.generatedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
 <Layout title={title} description={description}>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Hero Section -->
-    <div class="mb-12">
-      <h1 class="text-2xl md:text-4xl font-bold text-slate-100 mb-4">10x Bench v2 Results</h1>
-      <p class="text-lg text-slate-300 mb-2">
-        See how LLMs perform at coding the Przeprogramowani.pl website in Astro + React + Tailwind + Cloudflare stack.
+  <div class="kit home max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Hero -->
+    <section class="relative isolate pt-2 pb-12 md:pt-6 md:pb-14">
+      <div class="aurora" aria-hidden="true">
+        <span class="hero-dots"></span>
+        <span class="disc"></span>
+        <span class="blob blob-b"></span>
+        <span class="beam"></span>
+      </div>
+      <div class="hero-stagger relative z-10 max-w-3xl">
+        <p class="eyebrow">LLM coding benchmark · one-shot website</p>
+        <h1 class="mt-4 text-balance text-4xl font-semibold leading-[1.1] tracking-tight text-slate-50 md:text-5xl">
+          Which model can <span class="grad">one&#8209;shot a real website?</span>
+        </h1>
+        <p class="mt-5 text-lg leading-relaxed text-slate-400">
+          See how LLMs perform at coding the Przeprogramowani.pl website in Astro + React + Tailwind + Cloudflare stack.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2 text-sm">
+          <span class="chip">{resultsData.totalAttempts} evaluated attempts</span>
+          <span class="chip">{modelCount} models</span>
+          <span class="chip">Updated {updated}</span>
+        </div>
+        <div class="mt-7 flex flex-wrap gap-3 text-sm">
+          <a href="#results" class="btn btn-primary">See the results</a>
+          <a href="/benchmark" class="btn btn-ghost">How it's scored</a>
+          <a href="/kit" class="btn btn-ghost">Benchmark your own code</a>
+        </div>
+      </div>
+      <p class="relative z-10 mt-8 max-w-3xl border-l-2 border-teal-300/40 pl-4 text-sm leading-relaxed text-slate-400">
+        Scoring: the tech stack is graded against the latest stable majors on npm at each attempt's run date (does the model research current releases?), and Cloudflare readiness is a separate criterion that requires the adapter only for on-demand rendering. All attempts were re-scored, out of 10 points (the two stack criteria are worth 0.5 each).
       </p>
-      <p class="text-sm text-slate-400 mb-2">
-        v2 scoring: the tech stack is graded against the latest stable majors on npm at each attempt's run date (does the model research current releases?), and Cloudflare readiness is a separate criterion that requires the adapter only for on-demand rendering. All attempts were re-scored, out of 10 points (the two stack criteria are worth 0.5 each).
-      </p>
-      <p class="text-sm text-slate-400">
-        {resultsData.totalAttempts} evaluated attempts • Last updated {new Date(resultsData.generatedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-      </p>
-    </div>
+    </section>
 
+    <div id="results" class="scroll-mt-24"></div>
     <!-- Results Dashboard with "Only latest models" toggle -->
     <ResultsDashboard
       client:load
@@ -52,3 +75,16 @@ const sortedResults = [...resultsData.results].sort((a, b) => {
 
   </div>
 </Layout>
+
+<style is:global>
+  /* gentle kit look for the React dashboard, without touching its components */
+  .kit.home .bg-slate-800 {
+    background-color: rgb(8 10 30 / 0.6);
+  }
+  .kit.home .border-slate-700 {
+    border-color: rgb(129 140 248 / 0.18);
+  }
+  .kit.home .hover\:bg-slate-700:hover {
+    background-color: rgb(129 140 248 / 0.08);
+  }
+</style>
