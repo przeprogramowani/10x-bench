@@ -1,0 +1,324 @@
+/* Shared visual language of the /kit page, for other pages wrapped in
+   <div class="kit">. Everything is scoped under .kit so it can't leak into
+   the results pages. kit.astro still carries its own scoped copy. */
+
+.kit {
+  --teal: 45 212 191;
+  --teal-bright: 94 234 212;
+  --coral: 255 107 107;
+  --fuchsia: 217 70 239;
+  --fuchsia-bright: 232 121 249;
+  --line: 129 140 248;
+  --ink: 8 10 30;
+  overflow-x: clip;
+}
+
+.kit code {
+  background: rgb(var(--line) / 0.12);
+  color: rgb(var(--teal-bright));
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+  font-size: 0.875em;
+}
+
+.kit .sec {
+  border-top: 1px solid rgb(var(--line) / 0.14);
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+.kit .sec-title {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgb(241 245 249);
+  margin-bottom: 1.25rem;
+}
+.kit .sec-title::before {
+  content: '';
+  flex: none;
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(var(--teal)), rgb(var(--fuchsia)));
+}
+.kit .sec-lead {
+  max-width: 40rem;
+  color: rgb(148 163 184);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+.kit .eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgb(var(--teal-bright));
+}
+
+.kit .panel {
+  border: 1px solid rgb(var(--line) / 0.16);
+  border-radius: 12px;
+  background: rgb(var(--ink) / 0.6);
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+/* hero light field */
+.kit .aurora {
+  position: absolute;
+  inset: -4% -8% -14%;
+  pointer-events: none;
+  z-index: -1;
+  -webkit-mask-image: radial-gradient(115% 92% at 64% 16%, rgb(0 0 0 / 0.95) 36%, transparent 80%);
+  mask-image: radial-gradient(115% 92% at 64% 16%, rgb(0 0 0 / 0.95) 36%, transparent 80%);
+}
+.kit .hero-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1.6px);
+  background-size: 26px 26px;
+}
+.kit .blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+}
+.kit .disc {
+  position: absolute;
+  top: 1%;
+  right: 1%;
+  width: min(420px, 85%);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    rgb(var(--teal) / 0.55),
+    rgb(56 189 248 / 0.45),
+    rgb(129 140 248 / 0.5),
+    rgb(var(--fuchsia) / 0.55),
+    rgb(251 146 60 / 0.4),
+    rgb(244 63 94 / 0.45),
+    rgb(var(--teal) / 0.55)
+  );
+  filter: blur(80px);
+  opacity: 0.42;
+  animation: kit-spin 36s linear infinite;
+}
+.kit .blob-b {
+  top: 30%;
+  left: 0;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgb(var(--teal) / 0.2), transparent 65%);
+  animation: kit-drift-b 17s ease-in-out infinite alternate;
+}
+.kit .blob-f {
+  bottom: 2%;
+  right: 14%;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgb(var(--fuchsia) / 0.22), transparent 66%);
+  animation: kit-drift-f 15s ease-in-out infinite alternate;
+}
+.kit .beam {
+  position: absolute;
+  top: 14%;
+  left: -22%;
+  width: 150%;
+  height: 120px;
+  transform: rotate(-15deg);
+  background: linear-gradient(
+    90deg,
+    transparent 12%,
+    rgb(255 255 255 / 0.05) 40%,
+    rgb(var(--teal-bright) / 0.07) 52%,
+    rgb(var(--fuchsia-bright) / 0.06) 62%,
+    transparent 86%
+  );
+  filter: blur(8px);
+  animation: kit-glide 16s ease-in-out infinite alternate;
+}
+@keyframes kit-spin { to { transform: rotate(1turn); } }
+@keyframes kit-glide { to { transform: rotate(-15deg) translateX(7%); } }
+@keyframes kit-drift-b { to { transform: translate(60px, -40px) scale(1.18); } }
+@keyframes kit-drift-f { to { transform: translate(-50px, -46px) scale(1.15); } }
+
+/* ghost glass cards behind the hero panel */
+.kit .fig-wrap::before,
+.kit .fig-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  z-index: -1;
+  pointer-events: none;
+}
+.kit .fig-wrap::before {
+  transform: rotate(2deg) translate(10px, 14px);
+  border: 1px solid rgb(var(--line) / 0.16);
+  background: linear-gradient(160deg, rgb(var(--line) / 0.08), rgb(var(--fuchsia) / 0.05));
+  box-shadow: 0 34px 60px -34px rgb(0 0 0 / 0.65);
+}
+.kit .fig-wrap::after {
+  transform: rotate(-1.5deg) translate(-7px, 8px);
+  border: 1px solid rgb(var(--teal) / 0.14);
+  background: rgb(var(--line) / 0.05);
+}
+
+.kit .spark {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  color: rgb(255 255 255 / 0.85);
+  background:
+    linear-gradient(to bottom, transparent, currentColor) 50% 0 / 1.5px 50% no-repeat,
+    linear-gradient(to top, transparent, currentColor) 50% 100% / 1.5px 50% no-repeat,
+    linear-gradient(to right, transparent, currentColor) 0 50% / 50% 1.5px no-repeat,
+    linear-gradient(to left, transparent, currentColor) 100% 50% / 50% 1.5px no-repeat;
+  filter: drop-shadow(0 0 6px currentColor);
+  opacity: 0;
+  animation: kit-twinkle 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.kit .spark.s1 { top: -9px; right: 28px; }
+.kit .spark.s2 { left: -12px; top: 42%; color: rgb(var(--teal-bright)); animation-delay: 2.1s; }
+.kit .spark.s3 { right: 14px; bottom: -11px; color: rgb(var(--fuchsia-bright)); animation-delay: 4s; }
+@keyframes kit-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1) rotate(24deg); }
+}
+
+.kit .glass {
+  position: relative;
+  overflow: hidden;
+  border-color: rgb(var(--line) / 0.22);
+  background:
+    repeating-linear-gradient(115deg, rgb(255 255 255 / 0.02) 0 1px, transparent 1px 9px),
+    radial-gradient(140% 90% at 85% -10%, rgb(var(--fuchsia) / 0.1), transparent 55%),
+    radial-gradient(120% 80% at 0% 110%, rgb(var(--teal) / 0.06), transparent 55%),
+    linear-gradient(160deg, rgb(var(--line) / 0.12), rgb(var(--fuchsia) / 0.06) 45%, rgb(var(--ink) / 0.45) 75%);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow:
+    0 24px 60px -24px rgb(0 0 0 / 0.7),
+    0 0 50px -12px rgb(var(--fuchsia) / 0.28),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+.kit .glass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 0.5),
+    rgb(var(--teal-bright) / 0.55) 42%,
+    rgb(var(--fuchsia-bright) / 0.5) 68%,
+    transparent
+  );
+  pointer-events: none;
+}
+.kit .glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgb(var(--teal-bright) / 0.07) 45%,
+    rgb(255 255 255 / 0.12) 50%,
+    rgb(var(--fuchsia-bright) / 0.07) 55%,
+    transparent 62%
+  );
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  animation: kit-sweep 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes kit-sweep {
+  0%, 55% { background-position: 130% 0; }
+  80%, 100% { background-position: -60% 0; }
+}
+
+.kit .grad {
+  background: linear-gradient(90deg, rgb(var(--teal-bright)), rgb(var(--fuchsia-bright)), rgb(165 180 252), rgb(var(--teal-bright)));
+  background-size: 250% 100%;
+  animation: kit-gradflow 8s ease-in-out infinite alternate;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@keyframes kit-gradflow { to { background-position: 100% 0; } }
+
+.kit .hero-stagger > * { animation: kit-rise 0.55s cubic-bezier(0.22, 1.2, 0.36, 1) both; }
+.kit .hero-stagger > :nth-child(2) { animation-delay: 0.08s; }
+.kit .hero-stagger > :nth-child(3) { animation-delay: 0.16s; }
+.kit .hero-stagger > :nth-child(4) { animation-delay: 0.24s; }
+.kit .hero-stagger > :nth-child(5) { animation-delay: 0.32s; }
+.kit .hero-fig {
+  animation:
+    kit-rise 0.65s 0.2s cubic-bezier(0.22, 1.2, 0.36, 1) both,
+    kit-float 9s ease-in-out 1.2s infinite alternate;
+}
+@keyframes kit-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes kit-float { to { transform: translateY(-7px); } }
+
+.kit .reveal {
+  opacity: 0;
+  transform: translateY(18px) scale(0.995);
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+.kit .reveal.in { opacity: 1; transform: none; }
+
+.kit .chip {
+  border: 1px solid rgb(var(--line) / 0.2);
+  border-radius: 999px;
+  padding: 0.125rem 0.625rem;
+  color: rgb(203 213 225);
+  font-size: 0.8125rem;
+}
+
+.kit .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 6px;
+  padding: 0.5rem 0.875rem;
+  font-weight: 500;
+  transition: transform 0.15s, box-shadow 0.2s, background-position 0.4s ease, background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.kit .btn:hover { transform: translateY(-1px); }
+.kit .btn:active { transform: translateY(0) scale(0.97); }
+.kit .btn-primary {
+  background-image: linear-gradient(120deg, rgb(var(--teal)) 0%, rgb(var(--teal-bright)) 30%, rgb(var(--fuchsia)) 75%);
+  background-size: 200% 100%;
+  background-position: 0% 0;
+  color: rgb(6 12 24);
+  font-weight: 600;
+  box-shadow: 0 6px 24px -8px rgb(var(--teal) / 0.55);
+}
+.kit .btn-primary:hover { background-position: 100% 0; box-shadow: 0 10px 30px -8px rgb(var(--fuchsia) / 0.55); }
+.kit .btn-ghost { border: 1px solid rgb(var(--line) / 0.3); color: rgb(203 213 225); }
+.kit .btn-ghost:hover { border-color: rgb(var(--fuchsia) / 0.7); color: white; }
+.kit .link {
+  color: rgb(var(--teal-bright));
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--teal) / 0.4);
+  text-underline-offset: 3px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+.kit .link:hover { color: white; text-decoration-color: rgb(var(--fuchsia)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .kit .disc, .kit .beam, .kit .blob-b, .kit .blob-f, .kit .grad, .kit .spark, .kit .glass::after { animation: none; }
+  .kit .reveal { opacity: 1; transform: none; transition: none; }
+  .kit .hero-stagger > *, .kit .hero-fig { animation: none; }
+  .kit .spark { opacity: 0.55; }
+  .kit .btn:hover, .kit .btn:active { transform: none; }
+}
