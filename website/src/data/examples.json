@@ -2,13 +2,13 @@
   "studies": [
     {
       "id": "2026-12-research",
-      "status": "closed",
+      "status": "updated",
       "date": "December 2026",
       "kind": "Codebase research",
       "question": "Which AI model should research our codebase before we change it?",
-      "headline": "Gemini 4 Neon matches Claude Opus 5.5 on codebase research, at about a fourteenth of the cost.",
-      "summary": "Gemini delivered an acceptable result every time. Opus's accepted documents scored a little higher, but three of its nine were rejected.",
-      "runs": 18,
+      "headline": "Gemini 4 Neon stays the pick for codebase research; GLM 5.4 lands level with Claude Opus 5.5.",
+      "summary": "Gemini delivered an acceptable result every time. GLM 5.4, added this round, had 7 of 9 accepted and Claude Opus 5.5 6 of 9; their accepted documents scored a little higher than Gemini's, within judging noise.",
+      "runs": 27,
       "attempts_per_task": 3,
       "report": "/examples/2026-12-research/",
       "models": [
@@ -21,6 +21,16 @@
           "findings_pct": 92,
           "quality": 86,
           "cost_per_accepted": 0.87
+        },
+        {
+          "name": "GLM 5.4",
+          "via": "OpenCode, API key",
+          "tone": "amber",
+          "accepted": 7,
+          "of": 9,
+          "findings_pct": 84,
+          "quality": 87,
+          "cost_per_accepted": 10.1
         },
         {
           "name": "Claude Opus 5.5",
@@ -44,6 +54,10 @@
             },
             {
               "accepted": 3,
+              "findings_pct": 92
+            },
+            {
+              "accepted": 3,
               "findings_pct": 100
             }
           ]
@@ -58,6 +72,10 @@
             },
             {
               "accepted": 2,
+              "findings_pct": 72
+            },
+            {
+              "accepted": 2,
               "findings_pct": 74
             }
           ]
@@ -69,6 +87,10 @@
             {
               "accepted": 3,
               "findings_pct": 87
+            },
+            {
+              "accepted": 2,
+              "findings_pct": 89
             },
             {
               "accepted": 1,
@@ -86,33 +108,163 @@
         },
         {
           "count": 1,
+          "model": "GLM 5.4",
+          "task": "Course-editor permissions in the CMS",
+          "why": "The same mistake: shortened file paths, so most references don't resolve. The research itself was rated 90."
+        },
+        {
+          "count": 1,
           "model": "Claude Opus 5.5",
           "task": "Keeping semantic search in sync with the CMS",
           "why": "A factual error: it linked saving course settings to a visibility change the CMS never makes. Scored 68, just under the 70 bar."
+        },
+        {
+          "count": 1,
+          "model": "GLM 5.4",
+          "task": "Keeping semantic search in sync with the CMS",
+          "why": "Missed that renaming a course changes the address of every lesson in it. Scored 69.5, narrowly under the 70 bar."
         }
       ],
       "certainty": [
-        "Gemini came out ahead on two tasks and tied on the third. Opus did not win any task.",
-        "Three tasks show a direction but don't prove it. A gap this size needs about 29 tasks to confirm.",
-        "Opus's quality edge (92 against 86) is within the judge's normal variation, so treat it as a tie.",
-        "This covers research only. It says nothing yet about writing or fixing code."
+        "Gemini was more reliable than each rival on two tasks and tied on the third. Neither Opus nor GLM beat it on any task.",
+        "Three tasks show a direction but don't prove it. A gap this size needs about 50 tasks to confirm.",
+        "Opus's and GLM's quality edge (92 and 87 against 86) is within the judge's normal variation, so treat it as a tie.",
+        "This covers research only. Implementation planning is a separate study, below."
       ],
       "recommendation": [
         "Use Gemini 4 Neon as the default model for codebase research, as a provisional choice.",
-        "Keep Claude Opus 5.5 where the depth of the write-up matters most, and tell it to keep full file paths.",
-        "Revisit once more research tasks are added, and before applying it to coding work."
+        "GLM 5.4 is a credible alternative on a pay-per-use key, at the level of Claude Opus 5.5. Tell either one to keep full file paths.",
+        "Revisit once more research tasks are added."
       ],
-      "method": "3 research tasks taken from past changes in the przeprogramowani-edu repository; each model ran each task 3 times in an isolated copy of the codebase. An independent model (GPT-6.1 Sol) judged every write-up against a checklist of the findings our engineers made, and an automatic check verified the document's format and file references. Costs are API-list equivalents; both models actually ran on fixed-price subscriptions."
+      "method": "3 research tasks taken from past changes in the przeprogramowani-edu repository; each model ran each task 3 times in an isolated copy of the codebase. An independent model (GPT-6.1 Sol) judged every write-up against a checklist of the findings our engineers made, and an automatic check verified the document's format and file references. Gemini and Opus ran on fixed-price subscriptions (costs are API-list equivalents); GLM 5.4 ran on a pay-per-use API key (real spend).",
+      "findings_label": "Key findings found",
+      "cost_note": "Rejected attempts included. Gemini and Opus: API-list equivalent (both ran on subscriptions); GLM: real API spend.",
+      "hero_cost_caption": "API-list equivalent for subscriptions · GLM: real API spend",
+      "tasks_title": "Three questions we had already answered",
+      "tasks_lead": "Each task is a real question our team researched before a past change. Every model got the code from before that change, and a judge compared its write-up with the findings our engineers made.",
+      "decided_title": "What we decided",
+      "decided_note": "Provisional: it holds for these model versions and these tasks."
+    },
+    {
+      "id": "2026-12-planning",
+      "status": "in progress",
+      "status_note": "Claude Opus 5.5 vs GLM 5.4, Gemini 4 Neon still running",
+      "date": "December 2026",
+      "kind": "Implementation planning",
+      "question": "Which AI model should write the implementation plan, straight from a task description?",
+      "headline": "Claude Opus 5.5 and GLM 5.4 are level on implementation planning, so far.",
+      "summary": "Each model got only a task description from three real product changes, with no research step and no one to answer questions, and planned each change three times. GLM 5.4 had 8 of 9 plans accepted, Claude Opus 5.5 7 of 9. Gemini 4 Neon has run 1 of its 9 attempts so far: its weekly subscription limit ran out.",
+      "runs": 18,
+      "attempts_per_task": 3,
+      "report": "/examples/2026-12-planning/",
+      "findings_label": "Key findings covered",
+      "cost_note": "Rejected attempts included. Opus: API-list equivalent (ran on a subscription); GLM: real API spend.",
+      "tasks_title": "Three changes we had already planned",
+      "tasks_lead": "Each task is a real change our team planned with the 10x-plan skill. Every model got the code from before that change and only the task description, and a judge checked the plan against the facts in the code and the quality of its decisions, phases and success criteria.",
+      "decided_title": "What we decided so far",
+      "decided_note": "Interim: Gemini 4 Neon's 8 remaining attempts run after its quota resets.",
+      "models": [
+        {
+          "name": "GLM 5.4",
+          "via": "OpenCode, API key",
+          "tone": "amber",
+          "accepted": 8,
+          "of": 9,
+          "findings_pct": 87,
+          "quality": 81,
+          "cost_per_accepted": 5.55
+        },
+        {
+          "name": "Claude Opus 5.5",
+          "via": "Claude Code, subscription",
+          "tone": "fuchsia",
+          "accepted": 7,
+          "of": 9,
+          "findings_pct": 87,
+          "quality": 77,
+          "cost_per_accepted": 4.75
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Admin analytics dashboard in the CMS",
+          "ask": "How do we give admins a page in the CMS over the daily activity snapshots, honestly marking the days we can't count exactly?",
+          "results": [
+            {
+              "accepted": 3,
+              "findings_pct": 91
+            },
+            {
+              "accepted": 1,
+              "findings_pct": 85
+            }
+          ]
+        },
+        {
+          "title": "Per-user sign-in for the CMS command-line tool",
+          "ask": "How do we replace the tool's shared production database login with per-user sign-in, limited to each editor's own courses?",
+          "results": [
+            {
+              "accepted": 3,
+              "findings_pct": 85
+            },
+            {
+              "accepted": 3,
+              "findings_pct": 90
+            }
+          ]
+        },
+        {
+          "title": "Deleting notifications from the bell",
+          "ask": "How should learners delete notifications from the bell popover?",
+          "results": [
+            {
+              "accepted": 2,
+              "findings_pct": 87
+            },
+            {
+              "accepted": 3,
+              "findings_pct": 85
+            }
+          ]
+        }
+      ],
+      "rejections": [
+        {
+          "count": 2,
+          "model": "Claude Opus 5.5",
+          "task": "Admin analytics dashboard in the CMS",
+          "why": "Ignored a fixed requirement of the brief: it gated the page on a different admin check than the one the team asked for, on purpose and with a reason. Scored 65–67."
+        },
+        {
+          "count": 1,
+          "model": "GLM 5.4",
+          "task": "Deleting notifications from the bell",
+          "why": "Left a core finding half covered: how the bell keeps its list and unread count right while older pages or a refresh are in flight. Scored 67."
+        }
+      ],
+      "certainty": [
+        "Each model was more reliable on one task and they tied on the third, so reliability is a tie.",
+        "GLM's quality edge (81 against 77) is within the judge's normal variation, so treat it as a tie too.",
+        "Both of Opus's rejections are the same deliberate choice on one task, not weak plans.",
+        "Three tasks are a hypothesis about planning, not a finding."
+      ],
+      "recommendation": [
+        "No change yet: both write plans an engineer can implement from. On an existing Claude Code subscription, Opus adds no cost per plan; GLM costs real API money for each one.",
+        "Tell any planning model to treat the decisions stated in the brief as fixed. That alone would have saved both of Opus's rejections.",
+        "Revisit once Gemini 4 Neon has finished and more planning tasks are added."
+      ],
+      "method": "3 planning tasks from past changes in the przeprogramowani-edu repository, each given as a task description with the repository's 10x-plan skill and no human in the loop; each model ran each task 3 times in an isolated copy of the codebase. GPT-6.1 Sol judged every plan against a checklist of facts about the code and the quality of its decisions, phasing and success criteria; an automatic check verified the plan's structure and that the files it cites exist."
     }
   ],
   "next": [
     {
-      "title": "More models",
-      "body": "Each new model runs on the same research tasks, so the comparison grows without starting over."
+      "title": "Gemini 4 Neon on planning",
+      "body": "Its remaining 8 planning attempts run once its weekly subscription limit resets; the planning result is interim until then."
     },
     {
-      "title": "More research tasks",
-      "body": "About 26 more are needed before the research result stops being provisional."
+      "title": "More tasks and models",
+      "body": "About 47 more research tasks are needed before that result stops being provisional. Each new model runs on the tasks already measured, so the comparison grows without starting over."
     }
   ]
 }

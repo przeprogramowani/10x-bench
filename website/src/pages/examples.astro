@@ -2,44 +2,26 @@
 import Layout from '../layouts/Layout.astro';
 import data from '../data/examples.json';
 import '../styles/kit.css';
+import StudySections from '../components/examples/StudySections.astro';
 
+// studies[0] is the featured study (hero); a study with status "in progress"
+// is shown below it as interim results.
 const study = data.studies[0];
-const [a, b] = study.models;
-const tone = (t: string) => (t === 'teal' ? 'tone-teal' : 'tone-fuchsia');
+const interim = data.studies.find((s) => s.status === 'in progress');
+const [a, ...rivals] = study.models;
+const tone = (t: string) => `tone-${t}`;
 const pct = (n: number, d: number) => Math.round((100 * n) / d);
 const usd = (n: number) => `$${n.toFixed(2)}`;
 const maxCost = Math.max(...study.models.map((m) => m.cost_per_accepted));
-const costRatio = Math.round(b.cost_per_accepted / a.cost_per_accepted);
+const words = ['', 'one', 'two', 'three', 'four', 'five', 'six'];
+const count = words[study.models.length] ?? String(study.models.length);
+const rivalNames = rivals.map((m) => m.name).join(' and ');
+const cheapestRival = Math.min(...rivals.map((m) => m.cost_per_accepted));
+const costRatio = Math.round(cheapestRival / a.cost_per_accepted);
 
 const title = 'Case study: how we picked the AI model that researches our codebase';
-const description = `${study.headline} We tested both on 3 research questions our engineers had already answered.`;
+const description = `${study.headline} We tested ${count} models on 3 research questions our engineers had already answered.`;
 
-const figures = [
-  {
-    label: 'Accepted results',
-    note: 'Met every requirement and scored 70+ with the judge.',
-    value: (m: (typeof study.models)[number]) => `${m.accepted}/${m.of}`,
-    bar: (m: (typeof study.models)[number]) => pct(m.accepted, m.of),
-  },
-  {
-    label: 'Key findings found',
-    note: 'Share of what our engineers found; a partial finding counts as half.',
-    value: (m: (typeof study.models)[number]) => `${m.findings_pct}%`,
-    bar: (m: (typeof study.models)[number]) => m.findings_pct,
-  },
-  {
-    label: 'Quality of accepted work',
-    note: 'Judge score out of 100. Gaps under 10 points are noise.',
-    value: (m: (typeof study.models)[number]) => `${m.quality}`,
-    bar: (m: (typeof study.models)[number]) => m.quality,
-  },
-  {
-    label: 'Cost per accepted result',
-    note: 'API-list equivalent, rejected attempts included.',
-    value: (m: (typeof study.models)[number]) => usd(m.cost_per_accepted),
-    bar: (m: (typeof study.models)[number]) => Math.max(2, (100 * m.cost_per_accepted) / maxCost),
-  },
-];
 ---
 
 <Layout
@@ -49,7 +31,7 @@ const figures = [
   image="/og/examples.png"
   imageWidth={1200}
   imageHeight={630}
-  imageAlt={`Case study: ${a.name} accepted ${a.accepted} of ${a.of} research results at ${usd(a.cost_per_accepted)} each; ${b.name} ${b.accepted} of ${b.of} at ${usd(b.cost_per_accepted)}.`}
+  imageAlt={`Case study: ${study.models.map((m) => `${m.name} accepted ${m.accepted} of ${m.of} research results at ${usd(m.cost_per_accepted)} each`).join('; ')}.`}
 >
   <div class="kit mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
     <!-- Hero -->
@@ -69,16 +51,16 @@ const figures = [
         </h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-400">
           Before we change our learning platform, an AI agent researches the code first.
-          We gave two models three questions our engineers had already answered, three times each,
+          We gave {count} models three questions our engineers had already answered, three times each,
           and checked what they found, how often the write-up was usable and
           <span class="font-medium text-fuchsia-300">what each usable answer cost</span>.
         </p>
         <p class="mt-5 max-w-xl text-slate-200">
           The short answer: <strong class="text-teal-300">{a.name}</strong> was as reliable and as thorough as
-          {b.name}, at about a {costRatio === 14 ? 'fourteenth' : `1/${costRatio}`} of the cost.
+          {rivalNames}, at about a {costRatio === 12 ? 'twelfth' : costRatio === 14 ? 'fourteenth' : `1/${costRatio}`} of the cost or less.
         </p>
         <div class="mt-8 flex flex-wrap gap-3 text-sm">
-          <a href="#result" class="btn btn-primary">See the result</a>
+          <a href={`#${study.id}-result`} class="btn btn-primary">See the result</a>
           <a href={study.report} class="btn btn-ghost">Full report</a>
           <a href="/kit" class="btn btn-ghost">Run this on your code</a>
         </div>
@@ -88,7 +70,7 @@ const figures = [
         <i class="spark s1" aria-hidden="true"></i>
         <i class="spark s2" aria-hidden="true"></i>
         <i class="spark s3" aria-hidden="true"></i>
-        <figure class="panel glass hero-fig" aria-label={`${a.name} against ${b.name}: accepted results and cost per accepted result.`}>
+        <figure class="panel glass hero-fig" aria-label={`${study.models.map((m) => m.name).join(', ')}: accepted results and cost per accepted result.`}>
           <p class="font-mono text-xs text-slate-500">{study.runs} runs · {study.tasks.length} tasks · {study.attempts_per_task} attempts each</p>
 
           <p class="mt-5 text-sm text-slate-400">Accepted results</p>
@@ -108,110 +90,24 @@ const figures = [
               <span class="num">{usd(m.cost_per_accepted)}</span>
             </div>
           ))}
-          <figcaption class="mt-4 font-mono text-[11px] text-slate-500">API-list equivalent · both ran on subscriptions</figcaption>
+          <figcaption class="mt-4 font-mono text-[11px] text-slate-500">{study.hero_cost_caption}</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Result -->
-    <section class="sec reveal scroll-mt-24" id="result">
-      <p class="eyebrow mb-3">The question</p>
-      <h2 class="sec-title">{study.question}</h2>
-      <div class="panel glass">
-        <p class="text-xl font-medium text-slate-50">{study.headline}</p>
-        <p class="mt-2 max-w-3xl leading-relaxed text-slate-300">{study.summary}</p>
-        <dl class="mt-6 grid gap-6 border-t border-indigo-400/20 pt-6 sm:grid-cols-2 lg:grid-cols-4">
-          {figures.map((f) => (
-            <div>
-              <dt class="text-sm text-slate-400">{f.label}</dt>
-              <dd class="mt-3 space-y-2">
-                {study.models.map((m) => (
-                  <div class={`mini ${tone(m.tone)}`}>
-                    <div class="flex items-baseline justify-between gap-3">
-                      <span class="text-sm text-slate-300">{m.name}</span>
-                      <span class="font-mono text-slate-100">{f.value(m)}</span>
-                    </div>
-                    <span class="track"><span class="fill" style={`--w:${f.bar(m)}%`}></span></span>
-                  </div>
-                ))}
-              </dd>
-              <p class="mt-2 text-xs leading-relaxed text-slate-500">{f.note}</p>
-            </div>
-          ))}
-        </dl>
-      </div>
-      <p class="mt-4 max-w-3xl text-sm leading-relaxed text-slate-400">
-        Access: {study.models.map((m) => `${m.name} through ${m.via}`).join('; ')}.
-      </p>
-    </section>
+    <StudySections study={study} />
 
-    <!-- Tasks -->
-    <section class="sec reveal">
-      <h2 class="sec-title">Three questions we had already answered</h2>
-      <p class="sec-lead">
-        Each task is a real question our team researched before a past change. Every model got the code from before that change,
-        and a judge compared its write-up with the findings our engineers made.
-      </p>
-      <div class="grid gap-4 md:grid-cols-3">
-        {study.tasks.map((t) => (
-          <article class="panel flex flex-col">
-            <h3 class="font-medium text-slate-100">{t.title}</h3>
-            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-400">“{t.ask}”</p>
-            <div class="mt-5 space-y-3">
-              {t.results.map((r, i) => (
-                <div class={`mini ${tone(study.models[i].tone)}`}>
-                  <div class="flex items-baseline justify-between gap-3 text-sm">
-                    <span class="text-slate-300">{study.models[i].name}</span>
-                    <span class="font-mono text-slate-200">{r.accepted}/{study.attempts_per_task} · {r.findings_pct}%</span>
-                  </div>
-                  <span class="track"><span class="fill" style={`--w:${r.findings_pct}%`}></span></span>
-                </div>
-              ))}
-            </div>
-            <p class="mt-3 font-mono text-[11px] text-slate-500">accepted · key findings found</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <!-- Rejections -->
-    <section class="sec reveal">
-      <h2 class="sec-title">Why some results were rejected</h2>
-      <p class="sec-lead">A result counts only if it meets every stated requirement and the judge scores it 70 or above. A generous score can't make up for a broken requirement.</p>
-      <ul class="space-y-3">
-        {study.rejections.map((r) => (
-          <li class="panel flex gap-4">
-            <span class="reject font-mono">{r.count}×</span>
-            <div>
-              <p class="text-slate-200">{r.model} <span class="text-slate-500">· {r.task}</span></p>
-              <p class="mt-1 text-sm leading-relaxed text-slate-400">{r.why}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <!-- Certainty + recommendation -->
-    <section class="sec reveal grid gap-10 md:grid-cols-2">
-      <div>
-        <h2 class="sec-title">How sure we are</h2>
-        <ul class="list space-y-3 text-sm leading-relaxed text-slate-300">
-          {study.certainty.map((c) => <li>{c}</li>)}
-        </ul>
-      </div>
-      <div>
-        <h2 class="sec-title">What we decided</h2>
-        <ol class="space-y-3">
-          {study.recommendation.map((r, i) => (
-            <li class="flex gap-3 text-sm leading-relaxed text-slate-300">
-              <span class="step font-mono">{String(i + 1).padStart(2, '0')}</span>
-              <span>{r}</span>
-            </li>
-          ))}
-        </ol>
-        <p class="mt-5 text-xs text-slate-500">Provisional: it holds for these model versions and these tasks.</p>
-      </div>
-    </section>
+    {interim && (
+      <section class="sec reveal scroll-mt-24" id="in-progress">
+        <p class="eyebrow mb-3">In progress · {interim.date}</p>
+        <h2 class="sec-title">{interim.kind}: {interim.status_note}</h2>
+        <p class="sec-lead">
+          Interim results, updated as the runs finish.
+          <a href={interim.report} class="link">Full interim report</a>
+        </p>
+      </section>
+    )}
+    {interim && <StudySections study={interim} />}
 
     <!-- What's next -->
     <section class="sec reveal">
@@ -232,14 +128,16 @@ const figures = [
           <li class="flex flex-wrap items-center gap-3 text-sm">
             <span class="chip">{s.status}</span>
             <span class="text-slate-200">{s.kind} · {s.date}</span>
-            <a href={s.report} class="link">full report</a>
+            <a href={s.report} class="link">{s.status === 'in progress' ? 'interim report' : 'full report'}</a>
           </li>
         ))}
       </ul>
     </section>
 
     <section class="sec reveal flex flex-col gap-6 pb-8 md:flex-row md:items-center md:justify-between">
-      <p class="max-w-2xl text-sm leading-relaxed text-slate-500"><strong class="text-slate-400">Method.</strong> {study.method}</p>
+      <div class="max-w-2xl space-y-2 text-sm leading-relaxed text-slate-500">
+        {data.studies.map((s) => <p><strong class="text-slate-400">Method · {s.kind}.</strong> {s.method}</p>)}
+      </div>
       <div class="flex shrink-0 flex-wrap gap-3 text-sm">
         <a href="/kit" class="btn btn-primary">Benchmark your own code</a>
       </div>
@@ -268,13 +166,14 @@ const figures = [
   }
 </script>
 
-<style>
+<style is:global>
   .tone-teal { --c: var(--teal); --cb: var(--teal-bright); }
   .tone-fuchsia { --c: var(--fuchsia); --cb: var(--fuchsia-bright); }
+  .tone-amber { --c: 251 191 36; --cb: 252 211 77; }
 
   .hbar {
     display: grid;
-    grid-template-columns: 7.5rem 1fr 3.5rem;
+    grid-template-columns: 7.75rem 1fr 3.5rem;
     align-items: center;
     gap: 0.75rem;
     margin-top: 0.6rem;
