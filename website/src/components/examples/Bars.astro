@@ -1,0 +1,32 @@
+---
+// Two bar charts of one case study: usable results and cost per usable result.
+interface Model { name: string; tone: string; accepted: number; of: number; cost_per_accepted: number }
+interface Props { models: Model[]; compact?: boolean }
+const { models, compact = false } = Astro.props;
+const pct = (n: number, d: number) => Math.round((100 * n) / d);
+const usd = (n: number) => `$${n.toFixed(2)}`;
+const maxCost = Math.max(...models.map((m) => m.cost_per_accepted));
+---
+
+<div class={`grid gap-8 ${compact ? '' : 'md:grid-cols-2 md:gap-10'}`}>
+  <div>
+    <p class="text-sm text-slate-400">Usable results <span class="text-slate-500">· out of {models[0].of} tries</span></p>
+    {models.map((m) => (
+      <div class={`hbar tone-${m.tone}`}>
+        <span class="who">{m.name}</span>
+        <span class="track"><span class="fill" style={`--w:${pct(m.accepted, m.of)}%`}></span></span>
+        <span class="num">{m.accepted}/{m.of}</span>
+      </div>
+    ))}
+  </div>
+  <div>
+    <p class="text-sm text-slate-400">Cost per usable result</p>
+    {models.map((m) => (
+      <div class={`hbar tone-${m.tone}`}>
+        <span class="who">{m.name}</span>
+        <span class="track"><span class="fill" style={`--w:${Math.max(2, (100 * m.cost_per_accepted) / maxCost)}%`}></span></span>
+        <span class="num">{usd(m.cost_per_accepted)}</span>
+      </div>
+    ))}
+  </div>
+</div>

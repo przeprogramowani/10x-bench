@@ -1,41 +1,28 @@
 ---
+// /examples: the list of case studies. Each study in src/data/examples.json is
+// one job an AI agent does for us, with its own page at /examples/<slug>/.
 import Layout from '../layouts/Layout.astro';
 import data from '../data/examples.json';
 import '../styles/kit.css';
-import StudySections from '../components/examples/StudySections.astro';
+import '../styles/examples.css';
+import Bars from '../components/examples/Bars.astro';
+import Reveal from '../components/examples/Reveal.astro';
 
-// studies[0] is the featured study (hero); every later study is shown below
-// it, labelled "In progress" (interim results) or as a further study.
-const study = data.studies[0];
-const others = data.studies.slice(1);
-const [a, ...rivals] = study.models;
-const tone = (t: string) => `tone-${t}`;
-const pct = (n: number, d: number) => Math.round((100 * n) / d);
+const studies = data.studies;
 const usd = (n: number) => `$${n.toFixed(2)}`;
-const maxCost = Math.max(...study.models.map((m) => m.cost_per_accepted));
-const words = ['', 'one', 'two', 'three', 'four', 'five', 'six'];
-const count = words[study.models.length] ?? String(study.models.length);
-const rivalNames = rivals.map((m) => m.name).join(' and ');
-const cheapestRival = Math.min(...rivals.map((m) => m.cost_per_accepted));
-const costRatio = Math.round(cheapestRival / a.cost_per_accepted);
+const ratio = (s: (typeof studies)[number]) => {
+  const [pick, ...rivals] = s.models;
+  return Math.round(Math.min(...rivals.map((m) => m.cost_per_accepted)) / pick.cost_per_accepted);
+};
+const modelNames = [...new Set(studies.flatMap((s) => s.models.map((m) => m.name)))];
 
-const title = 'Case study: how we picked the AI model that researches our codebase';
-const description = `${study.headline} We tested ${count} models on 3 research questions our engineers had already answered.`;
-
+const title = 'Case studies: which AI model gets which job on our team';
+const description = `We test ${modelNames.join(', ')} on our own past work. ${studies.map((s) => `${s.job}: ${s.models[0].name}, ${usd(s.models[0].cost_per_accepted)} per usable result`).join('. ')}.`;
 ---
 
-<Layout
-  title={title}
-  description={description}
-  type="article"
-  image="/og/examples.png"
-  imageWidth={1200}
-  imageHeight={630}
-  imageAlt={`Case study: ${study.models.map((m) => `${m.name} accepted ${m.accepted} of ${m.of} research results at ${usd(m.cost_per_accepted)} each`).join('; ')}.`}
->
+<Layout title={title} description={description} type="article" image="/og/examples.png" imageWidth={1200} imageHeight={630} imageAlt={description}>
   <div class="kit mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    <!-- Hero -->
-    <section class="relative isolate grid items-center gap-12 pt-6 pb-16 md:pt-12 md:pb-20 lg:grid-cols-[1fr_27rem]">
+    <section class="relative isolate pt-6 pb-12 md:pt-12 md:pb-16">
       <div class="aurora" aria-hidden="true">
         <span class="hero-dots"></span>
         <span class="disc"></span>
@@ -43,190 +30,51 @@ const description = `${study.headline} We tested ${count} models on 3 research q
         <span class="blob blob-f"></span>
         <span class="beam"></span>
       </div>
-
-      <div class="hero-stagger relative z-10">
-        <p class="eyebrow">Case study · {study.date}</p>
+      <div class="hero-stagger relative z-10 max-w-3xl">
+        <p class="eyebrow">Case studies · {studies[0].date}</p>
         <h1 class="mt-4 text-balance text-4xl font-semibold leading-[1.1] tracking-tight text-slate-50 md:text-5xl">
-          How we picked the AI model that <span class="grad">researches our codebase.</span>
+          Which AI model gets <span class="grad">which job on our team.</span>
         </h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-400">
-          Before we change our learning platform, an AI agent researches the code first.
-          We gave {count} models three questions our engineers had already answered, three times each,
-          and checked what they found, how often the write-up was usable and
-          <span class="font-medium text-fuchsia-300">what each usable answer cost</span>.
+          We give AI models work our engineers have already done, and count
+          <span class="font-medium text-fuchsia-300">how often the result is usable and what it costs</span>.
+          One case study per job.
         </p>
-        <p class="mt-5 max-w-xl text-slate-200">
-          The short answer: <strong class="text-teal-300">{a.name}</strong> was as reliable and as thorough as
-          {rivalNames}, at about a {costRatio === 12 ? 'twelfth' : costRatio === 14 ? 'fourteenth' : `1/${costRatio}`} of the cost or less.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3 text-sm">
-          <a href={`#${study.id}-result`} class="btn btn-primary">See the result</a>
-          <a href={study.report} class="btn btn-ghost">Full report</a>
-          <a href="/kit" class="btn btn-ghost">Run this on your code</a>
-        </div>
-      </div>
-
-      <div class="fig-wrap relative z-10">
-        <i class="spark s1" aria-hidden="true"></i>
-        <i class="spark s2" aria-hidden="true"></i>
-        <i class="spark s3" aria-hidden="true"></i>
-        <figure class="panel glass hero-fig" aria-label={`${study.models.map((m) => m.name).join(', ')}: accepted results and cost per accepted result.`}>
-          <p class="font-mono text-xs text-slate-500">{study.runs} runs · {study.tasks.length} tasks · {study.attempts_per_task} attempts each</p>
-
-          <p class="mt-5 text-sm text-slate-400">Accepted results</p>
-          {study.models.map((m) => (
-            <div class={`hbar ${tone(m.tone)}`}>
-              <span class="who">{m.name}</span>
-              <span class="track"><span class="fill" style={`--w:${pct(m.accepted, m.of)}%`}></span></span>
-              <span class="num">{m.accepted}/{m.of}</span>
-            </div>
-          ))}
-
-          <p class="mt-5 text-sm text-slate-400">Cost per accepted result</p>
-          {study.models.map((m) => (
-            <div class={`hbar ${tone(m.tone)}`}>
-              <span class="who">{m.name}</span>
-              <span class="track"><span class="fill" style={`--w:${Math.max(2, (100 * m.cost_per_accepted) / maxCost)}%`}></span></span>
-              <span class="num">{usd(m.cost_per_accepted)}</span>
-            </div>
-          ))}
-          <figcaption class="mt-4 font-mono text-[11px] text-slate-500">{study.hero_cost_caption}</figcaption>
-        </figure>
       </div>
     </section>
 
-    <StudySections study={study} />
+    <section class="grid gap-6 pb-4 md:grid-cols-2">
+      {studies.map((s) => (
+        <a href={`/examples/${s.slug}/`} class="panel glass case reveal flex flex-col">
+          <p class="eyebrow">{s.job}{s.status === 'in progress' ? ' · in progress' : ''}</p>
+          <p class="mt-3 text-xl font-medium leading-snug text-slate-50">{s.takeaway}</p>
+          <div class="mt-6 flex-1"><Bars models={s.models} compact /></div>
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <span class="pill tone-teal"><strong>{s.models[0].name}</strong> gets the job</span>
+            {ratio(s) >= 2 && <span class="pill tone-teal">{ratio(s)}× cheaper</span>}
+            <span class="ml-auto text-sm text-teal-300">Read the case study →</span>
+          </div>
+        </a>
+      ))}
+    </section>
 
-    {others.map((s) => {
-      const live = s.status === 'in progress';
-      return (
-        <>
-          <section class="sec reveal scroll-mt-24" id={s.id}>
-            <p class="eyebrow mb-3">{live ? 'In progress' : s.kind} · {s.date}</p>
-            <h2 class="sec-title">{live ? `${s.kind}: ${s.status_note}` : s.headline}</h2>
-            <p class="sec-lead">
-              {live ? 'Interim results, updated as the runs finish.' : s.summary}
-              {' '}<a href={s.report} class="link">{live ? 'Full interim report' : 'Full report'}</a>
-            </p>
-          </section>
-          <StudySections study={s} />
-        </>
-      );
-    })}
-
-    <!-- What's next -->
     <section class="sec reveal">
-      <h2 class="sec-title">This page keeps growing</h2>
-      <p class="sec-lead">We add models and tasks to the same benchmark over time. Every new model runs on the tasks already measured, so earlier results stay comparable.</p>
-      <ol class="grid gap-px overflow-hidden rounded-md border border-indigo-400/15 bg-indigo-400/15 sm:grid-cols-2">
-        {data.next.map((n) => (
+      <h2 class="sec-title">How we test</h2>
+      <ol class="grid gap-px overflow-hidden rounded-md border border-indigo-400/15 bg-indigo-400/15 sm:grid-cols-3">
+        {data.how.map((h, i) => (
           <li class="bg-[#0b0e26] p-5">
-            <p class="font-medium text-slate-100">{n.title}</p>
-            <p class="mt-3 text-sm leading-relaxed text-slate-400">{n.body}</p>
+            <p class="step font-mono text-sm">{String(i + 1).padStart(2, '0')}</p>
+            <p class="mt-2 font-medium text-slate-100">{h.title}</p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">{h.body}</p>
           </li>
         ))}
       </ol>
-
-      <h3 class="mt-10 text-sm font-medium text-slate-300">Milestones</h3>
-      <ul class="mt-3 space-y-2">
-        {data.studies.map((s) => (
-          <li class="flex flex-wrap items-center gap-3 text-sm">
-            <span class="chip">{s.status}</span>
-            <span class="text-slate-200">{s.kind} · {s.date}</span>
-            <a href={s.report} class="link">{s.status === 'in progress' ? 'interim report' : 'full report'}</a>
-          </li>
-        ))}
-      </ul>
     </section>
 
     <section class="sec reveal flex flex-col gap-6 pb-8 md:flex-row md:items-center md:justify-between">
-      <div class="max-w-2xl space-y-2 text-sm leading-relaxed text-slate-500">
-        {data.studies.map((s) => <p><strong class="text-slate-400">Method · {s.kind}.</strong> {s.method}</p>)}
-      </div>
-      <div class="flex shrink-0 flex-wrap gap-3 text-sm">
-        <a href="/kit" class="btn btn-primary">Benchmark your own code</a>
-      </div>
+      <p class="max-w-xl text-slate-300">Every new model runs on the same tasks, so the results stay comparable as we add models and jobs.</p>
+      <a href="/kit" class="btn btn-primary shrink-0">Benchmark your own code</a>
     </section>
   </div>
 </Layout>
-
-<script>
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const els = document.querySelectorAll('.kit .reveal, .kit .hero-fig');
-  if (reduced) {
-    els.forEach((el) => el.classList.add('in'));
-  } else {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-            io.unobserve(e.target);
-          }
-        }
-      },
-      { threshold: 0.12 }
-    );
-    els.forEach((el) => io.observe(el));
-  }
-</script>
-
-<style is:global>
-  .tone-teal { --c: var(--teal); --cb: var(--teal-bright); }
-  .tone-fuchsia { --c: var(--fuchsia); --cb: var(--fuchsia-bright); }
-  .tone-amber { --c: 251 191 36; --cb: 252 211 77; }
-
-  .hbar {
-    display: grid;
-    grid-template-columns: 7.75rem 1fr 3.5rem;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: 0.6rem;
-    font-size: 0.8125rem;
-  }
-  .hbar .who { color: rgb(203 213 225); white-space: nowrap; }
-  .hbar .num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: rgb(241 245 249); }
-
-  .track {
-    position: relative;
-    display: block;
-    height: 8px;
-    border-radius: 4px;
-    background: rgb(var(--line) / 0.14);
-    overflow: hidden;
-  }
-  .mini .track { height: 4px; margin-top: 0.35rem; }
-  .fill {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 0;
-    border-radius: inherit;
-    background: linear-gradient(90deg, rgb(var(--c) / 0.75), rgb(var(--cb)));
-    box-shadow: 0 0 10px rgb(var(--c) / 0.5);
-    transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
-  }
-  .in .fill { width: var(--w); }
-
-  .reject {
-    flex: none;
-    width: 2.5rem;
-    color: rgb(var(--coral));
-    font-size: 1.125rem;
-  }
-  .step { flex: none; color: rgb(var(--teal-bright)); }
-  .list li { position: relative; padding-left: 1.1rem; }
-  .list li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.6em;
-    width: 6px;
-    height: 6px;
-    border-radius: 2px;
-    background: linear-gradient(135deg, rgb(var(--teal)), rgb(var(--fuchsia)));
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .fill { transition: none; }
-  }
-</style>
+<Reveal />

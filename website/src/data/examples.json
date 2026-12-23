@@ -143,7 +143,13 @@
       "tasks_title": "Three questions we had already answered",
       "tasks_lead": "Each task is a real question our team researched before a past change. Every model got the code from before that change, and a judge compared its write-up with the findings our engineers made.",
       "decided_title": "What we decided",
-      "decided_note": "Provisional: it holds for these model versions and these tasks."
+      "decided_note": "Provisional: it holds for these model versions and these tasks.",
+      "job": "Researching the codebase",
+      "job_short": "Research",
+      "job_lead": "Before we change anything, an agent maps the code: what exists, where, and what the change will touch.",
+      "takeaway": "Gemini 4 Neon got it right every single time, at a fraction of the price.",
+      "tip": "If you use GLM or Opus here, tell them to cite full file paths: that alone caused three of their five rejections.",
+      "slug": "research"
     },
     {
       "id": "2026-12-planning",
@@ -284,7 +290,13 @@
         "Tell any planning model to treat the decisions stated in the brief as fixed. That alone would have saved both of Opus's rejections.",
         "Add two or more planning tasks before treating this as settled."
       ],
-      "method": "3 planning tasks from past changes in the przeprogramowani-edu repository, each given as a task description with the repository's 10x-plan skill and no human in the loop; each model ran each task 3 times in an isolated copy of the codebase. GPT-6.1 Sol judged every plan against a checklist of facts about the code and the quality of its decisions, phasing and success criteria; an automatic check verified the plan's structure and that the files it cites exist."
+      "method": "3 planning tasks from past changes in the przeprogramowani-edu repository, each given as a task description with the repository's 10x-plan skill and no human in the loop; each model ran each task 3 times in an isolated copy of the codebase. GPT-6.1 Sol judged every plan against a checklist of facts about the code and the quality of its decisions, phasing and success criteria; an automatic check verified the plan's structure and that the files it cites exist.",
+      "job": "Planning a change",
+      "job_short": "Planning",
+      "job_lead": "From a short task description, an agent writes a step-by-step plan an engineer can build from.",
+      "takeaway": "Gemini 4 Neon wrote the best plans and was as reliable as GLM, for about a third of the price.",
+      "tip": "Tell any planning model to treat decisions in the brief as fixed: that alone would have saved both of Opus's rejections.",
+      "slug": "planning"
     }
   ],
   "next": [
@@ -295,6 +307,20 @@
     {
       "title": "More tasks and models",
       "body": "About 47 more research tasks are needed before that result stops being provisional. Each new model runs on the tasks already measured, so the comparison grows without starting over."
+    }
+  ],
+  "how": [
+    {
+      "title": "Real work, not puzzles",
+      "body": "Each task is something our team already did, so we know what a good answer looks like."
+    },
+    {
+      "title": "Every model, three tries",
+      "body": "Each model does each task three times in its own copy of our code. One lucky run doesn't count."
+    },
+    {
+      "title": "Usable or not",
+      "body": "Automatic checks and an independent AI judge accept or reject each result. We then count what each usable result cost."
     }
   ]
 }
