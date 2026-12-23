@@ -7,16 +7,17 @@ run on the przeprogramowani-edu bench instance
 
 - `src/pages/examples.astro` — the page.
 - `src/data/examples.json` — its content. `studies[0]` is the featured study
-  (the hero and the first set of sections); a study with `status: "in progress"`
-  is shown below it as interim results. Every study is listed under Milestones.
+  (the hero and the first set of sections); every later study is shown below
+  it, as interim results when its `status` is `"in progress"`, otherwise with
+  its headline and summary. Every study is listed under Milestones.
   `next` lists what is coming. Studies take any number of models; `tone` is
   `teal`, `fuchsia` or `amber`.
 - `src/components/examples/StudySections.astro` — one study's sections.
 - `public/examples/<yyyy-mm>-<milestone>/index.html` — the full executive
   report of each closed milestone, frozen, linked as "Full report".
   `2026-12-research/`: codebase research, Gemini 4 Neon vs GLM 5.4 vs Claude
-  Opus 5.5. `2026-12-planning/`: implementation planning, interim (Claude Opus
-  5.5 vs GLM 5.4; Gemini 4 Neon still running).
+  Opus 5.5. `2026-12-planning/`: implementation planning, Gemini 4 Neon vs GLM
+  5.4 vs Claude Opus 5.5.
 
 ## Adding models, tasks or a milestone
 

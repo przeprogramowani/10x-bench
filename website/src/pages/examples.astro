@@ -4,10 +4,10 @@ import data from '../data/examples.json';
 import '../styles/kit.css';
 import StudySections from '../components/examples/StudySections.astro';
 
-// studies[0] is the featured study (hero); a study with status "in progress"
-// is shown below it as interim results.
+// studies[0] is the featured study (hero); every later study is shown below
+// it, labelled "In progress" (interim results) or as a further study.
 const study = data.studies[0];
-const interim = data.studies.find((s) => s.status === 'in progress');
+const others = data.studies.slice(1);
 const [a, ...rivals] = study.models;
 const tone = (t: string) => `tone-${t}`;
 const pct = (n: number, d: number) => Math.round((100 * n) / d);
@@ -97,17 +97,22 @@ const description = `${study.headline} We tested ${count} models on 3 research q
 
     <StudySections study={study} />
 
-    {interim && (
-      <section class="sec reveal scroll-mt-24" id="in-progress">
-        <p class="eyebrow mb-3">In progress · {interim.date}</p>
-        <h2 class="sec-title">{interim.kind}: {interim.status_note}</h2>
-        <p class="sec-lead">
-          Interim results, updated as the runs finish.
-          <a href={interim.report} class="link">Full interim report</a>
-        </p>
-      </section>
-    )}
-    {interim && <StudySections study={interim} />}
+    {others.map((s) => {
+      const live = s.status === 'in progress';
+      return (
+        <>
+          <section class="sec reveal scroll-mt-24" id={s.id}>
+            <p class="eyebrow mb-3">{live ? 'In progress' : s.kind} · {s.date}</p>
+            <h2 class="sec-title">{live ? `${s.kind}: ${s.status_note}` : s.headline}</h2>
+            <p class="sec-lead">
+              {live ? 'Interim results, updated as the runs finish.' : s.summary}
+              {' '}<a href={s.report} class="link">{live ? 'Full interim report' : 'Full report'}</a>
+            </p>
+          </section>
+          <StudySections study={s} />
+        </>
+      );
+    })}
 
     <!-- What's next -->
     <section class="sec reveal">

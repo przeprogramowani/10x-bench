@@ -23,7 +23,7 @@ interface Props {
     tasks_title: string;
     tasks_lead: string;
     decided_title: string;
-    decided_note: string;
+    decided_note?: string | null;
     models: Model[];
     tasks: { title: string; ask: string; results: { accepted: number; findings_pct: number }[] }[];
     rejections: { count: number; model: string; task: string; why: string }[];
@@ -158,6 +158,6 @@ const figures = [
         </li>
       ))}
     </ol>
-    <p class="mt-5 text-xs text-slate-500">{study.decided_note}</p>
+    {study.decided_note && <p class="mt-5 text-xs text-slate-500">{study.decided_note}</p>}
   </div>
 </section>

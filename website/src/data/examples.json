@@ -147,23 +147,33 @@
     },
     {
       "id": "2026-12-planning",
-      "status": "in progress",
-      "status_note": "Claude Opus 5.5 vs GLM 5.4, Gemini 4 Neon still running",
+      "status": "new",
+      "status_note": null,
       "date": "December 2026",
       "kind": "Implementation planning",
       "question": "Which AI model should write the implementation plan, straight from a task description?",
-      "headline": "Claude Opus 5.5 and GLM 5.4 are level on implementation planning, so far.",
-      "summary": "Each model got only a task description from three real product changes, with no research step and no one to answer questions, and planned each change three times. GLM 5.4 had 8 of 9 plans accepted, Claude Opus 5.5 7 of 9. Gemini 4 Neon has run 1 of its 9 attempts so far: its weekly subscription limit ran out.",
-      "runs": 18,
+      "headline": "Gemini 4 Neon writes the strongest implementation plans, at a third of the cost or less.",
+      "summary": "Each model got only a task description from three real product changes, with no research step and no one to answer questions, and planned each change three times. Gemini 4 Neon and GLM 5.4 each had 8 of 9 plans accepted, Claude Opus 5.5 7 of 9; Gemini's plans scored highest and cost the least.",
+      "runs": 27,
       "attempts_per_task": 3,
       "report": "/examples/2026-12-planning/",
       "findings_label": "Key findings covered",
-      "cost_note": "Rejected attempts included. Opus: API-list equivalent (ran on a subscription); GLM: real API spend.",
+      "cost_note": "Rejected attempts included. Gemini and Opus: API-list equivalent (ran on subscriptions); GLM: real API spend.",
       "tasks_title": "Three changes we had already planned",
       "tasks_lead": "Each task is a real change our team planned with the 10x-plan skill. Every model got the code from before that change and only the task description, and a judge checked the plan against the facts in the code and the quality of its decisions, phases and success criteria.",
-      "decided_title": "What we decided so far",
-      "decided_note": "Interim: Gemini 4 Neon's 8 remaining attempts run after its quota resets.",
+      "decided_title": "What we decided",
+      "decided_note": null,
       "models": [
+        {
+          "name": "Gemini 4 Neon",
+          "via": "Antigravity, subscription",
+          "tone": "teal",
+          "accepted": 8,
+          "of": 9,
+          "findings_pct": 92,
+          "quality": 87,
+          "cost_per_accepted": 1.49
+        },
         {
           "name": "GLM 5.4",
           "via": "OpenCode, API key",
@@ -192,6 +202,10 @@
           "results": [
             {
               "accepted": 3,
+              "findings_pct": 96
+            },
+            {
+              "accepted": 3,
               "findings_pct": 91
             },
             {
@@ -204,6 +218,10 @@
           "title": "Per-user sign-in for the CMS command-line tool",
           "ask": "How do we replace the tool's shared production database login with per-user sign-in, limited to each editor's own courses?",
           "results": [
+            {
+              "accepted": 2,
+              "findings_pct": 88
+            },
             {
               "accepted": 3,
               "findings_pct": 85
@@ -218,6 +236,10 @@
           "title": "Deleting notifications from the bell",
           "ask": "How should learners delete notifications from the bell popover?",
           "results": [
+            {
+              "accepted": 3,
+              "findings_pct": 92
+            },
             {
               "accepted": 2,
               "findings_pct": 87
@@ -238,29 +260,37 @@
         },
         {
           "count": 1,
+          "model": "Gemini 4 Neon",
+          "task": "Per-user sign-in for the CMS command-line tool",
+          "why": "Described an error type as already existing in the code when it does not, and built its failure handling on it. Scored 62."
+        },
+        {
+          "count": 1,
           "model": "GLM 5.4",
           "task": "Deleting notifications from the bell",
           "why": "Left a core finding half covered: how the bell keeps its list and unread count right while older pages or a refresh are in flight. Scored 67."
         }
       ],
       "certainty": [
-        "Each model was more reliable on one task and they tied on the third, so reliability is a tie.",
-        "GLM's quality edge (81 against 77) is within the judge's normal variation, so treat it as a tie too.",
-        "Both of Opus's rejections are the same deliberate choice on one task, not weak plans.",
+        "Reliability is a tie: Gemini and GLM each lost one plan, Opus two, and no difference holds up across only three tasks.",
+        "Gemini's quality lead (87 against 81 and 77) is within the judge's normal variation: a lead, not a proven gap.",
+        "The cost gap is real: an accepted Gemini plan costs about $1.49 at API list prices, against $4.75 for Opus and $5.55 for GLM.",
+        "Both of Opus's rejections are the same deliberate choice on one task: it swapped the access check the brief asked for.",
         "Three tasks are a hypothesis about planning, not a finding."
       ],
       "recommendation": [
-        "No change yet: both write plans an engineer can implement from. On an existing Claude Code subscription, Opus adds no cost per plan; GLM costs real API money for each one.",
+        "Provisionally route implementation planning to Gemini 4 Neon: as reliable as the others, the best-scoring plans and the lowest cost per accepted plan.",
+        "Keep Claude Opus 5.5 as a fallback where the team already pays for Claude Code. GLM 5.4 matches on reliability but costs real API money for each plan.",
         "Tell any planning model to treat the decisions stated in the brief as fixed. That alone would have saved both of Opus's rejections.",
-        "Revisit once Gemini 4 Neon has finished and more planning tasks are added."
+        "Add two or more planning tasks before treating this as settled."
       ],
       "method": "3 planning tasks from past changes in the przeprogramowani-edu repository, each given as a task description with the repository's 10x-plan skill and no human in the loop; each model ran each task 3 times in an isolated copy of the codebase. GPT-6.1 Sol judged every plan against a checklist of facts about the code and the quality of its decisions, phasing and success criteria; an automatic check verified the plan's structure and that the files it cites exist."
     }
   ],
   "next": [
     {
-      "title": "Gemini 4 Neon on planning",
-      "body": "Its remaining 8 planning attempts run once its weekly subscription limit resets; the planning result is interim until then."
+      "title": "More planning tasks",
+      "body": "Two or more planning tasks would turn the planning result from a hypothesis into a claim about the whole class of work."
     },
     {
       "title": "More tasks and models",
