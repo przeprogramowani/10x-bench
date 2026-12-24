@@ -1,15 +1,19 @@
 # /examples — case study page
 
-`https://10xbench.ai/examples` lists case studies of the model evaluations we
+`https://10xbench.ai/examples` shows case studies of the model evaluations we
 run on the przeprogramowani-edu bench instance
 (`przeprogramowani/przeprogramowani-edu-bench`). It uses the /kit page's look
 (shared styles in `src/styles/kit.css`) and sits in the top navigation.
 
-- `src/pages/examples.astro` — the list of case studies: one card per job
-  (takeaway, two charts, the pick) and "How we test".
-- `src/pages/examples/[slug].astro` — one case study per job at
-  `/examples/<slug>/`: takeaway, charts, tip, tasks; rejections, certainty and
-  method folded under a "details" toggle.
+- `src/pages/examples.astro` — the page, single and without subpages: two
+  cards on top (one per job: takeaway, two charts, the pick) that scroll to
+  the job's section; then one section per job; then "How we test" and the
+  call to action.
+- `src/components/examples/CaseSection.astro` — one job's section, anchored
+  at `#<slug>`: the job, a tip, tasks as dots (the charts stay on the cards); rejections, certainty and
+  method folded under a "details" toggle. The short-lived subpages
+  `/examples/research/` and `/examples/planning/` redirect to these anchors
+  (`public/_redirects`).
 - `src/data/examples.json` — the content. Each entry of `studies` is one job
   (`slug`, `job`, `job_lead`, `takeaway`, `tip`, models, tasks, rejections,
   certainty, method); `models[0]` is the pick. `how` is the three-step method

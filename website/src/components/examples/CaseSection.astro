@@ -1,0 +1,55 @@
+---
+// One case study (one job) as a section of /examples, anchored at #<slug>:
+// what the job is, a tip, the tasks as dots, details folded. The charts live
+// on the cards at the top of the page.
+// Data: an entry of studies[] in src/data/examples.json; models[0] is the pick.
+
+const { s } = Astro.props;
+const pick = s.models[0];
+---
+
+<section class="sec reveal scroll-mt-24" id={s.slug}>
+  <p class="eyebrow mb-3">Case study · {pick.name} gets the job</p>
+  <h2 class="sec-title">{s.job}</h2>
+  <p class="max-w-2xl leading-relaxed text-slate-400">{s.job_lead}</p>
+  <p class="mt-4 max-w-2xl leading-relaxed text-slate-300"><span class="text-teal-300">Tip:</span> {s.tip}</p>
+
+  <p class="mt-8 text-sm text-slate-400">Real work our team had already done. Each model tried each task {s.attempts_per_task} times; a filled dot is a usable result.</p>
+  <div class="mt-4 grid gap-4 md:grid-cols-3">
+    {s.tasks.map((t) => (
+      <article class="panel flex flex-col">
+        <h3 class="font-medium text-slate-100">{t.title}</h3>
+        <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-400">“{t.ask}”</p>
+        <div class="mt-4 space-y-2 text-sm">
+          {t.results.map((r, i) => (
+            <div class={`flex items-center justify-between gap-3 tone-${s.models[i].tone}`}>
+              <span class="text-slate-300">{s.models[i].name}</span>
+              <span class="dots">{Array.from({ length: s.attempts_per_task }, (_, k) => <i class={k < r.accepted ? 'on' : ''}></i>)}</span>
+            </div>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <details class="more mt-6">
+    <summary>Why results were rejected, and how sure we are</summary>
+    <div class="mt-6 grid gap-10 md:grid-cols-2">
+      <ul class="space-y-3 text-sm leading-relaxed text-slate-400">
+        {s.rejections.map((r) => (
+          <li><span class="font-mono text-rose-300">{r.count}×</span> <span class="text-slate-200">{r.model}</span> · {r.task}: {r.why}</li>
+        ))}
+      </ul>
+      <div>
+        <ul class="list space-y-2 text-sm leading-relaxed text-slate-400">
+          {s.certainty.map((c) => <li>{c}</li>)}
+        </ul>
+        <p class="mt-6 text-xs leading-relaxed text-slate-500">
+          {s.models.map((m) => `${m.name}: ${m.findings_pct}% ${s.findings_label.toLowerCase()}, quality ${m.quality}/100`).join(' · ')}.
+          {s.cost_note} Method: {s.method}
+        </p>
+        <p class="mt-3 text-sm"><a href={s.report} class="link">Full report with every number</a></p>
+      </div>
+    </div>
+  </details>
+</section>
